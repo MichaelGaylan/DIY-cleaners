@@ -8,6 +8,9 @@
 ## 🟡 Hold
 
 ## 🟣 Done
+### 1.4.2 · build 2026.11.25-1
+- [x] MAKE-029 · New app icon, Option A "Glow drop" (glowing VYBEON droplet with a white leaf and sparkle on navy) for Home Screen and favicon; options sheet in design/app-icon/ · UI · S · added 2026-11-25
+
 ### 1.4.1 · build 2026.11.18-4
 - [x] MAKE-028 · Dedicated DIY Cleaners Web3Forms key swapped in (was reusing VYBEON Make's) · Build · S · added 2026-11-18
 
@@ -58,4 +61,4 @@
 - MAKE-002 · Recipe library built into VYBEON-make v1.4.0 · UI — wrong repo, overwrote an existing app; reverted (commit df9fb8b)
 
 ---
-Next free ID: MAKE-029
+Next free ID: MAKE-030
