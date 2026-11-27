@@ -8,6 +8,9 @@
 ## 🟡 Hold
 
 ## 🟣 Done
+### 1.4.3 · build 2026.11.27-1
+- [x] MAKE-030 · Bottom tab bar easier to see: bigger icons (38px) and labels, full-contrast text, solid bar so list content no longer shows through, more bottom padding so the last card clears the bar · UI · S · added 2026-11-27
+
 ### 1.4.2 · build 2026.11.25-1
 - [x] MAKE-029 · New app icon, Option A "Glow drop" (glowing VYBEON droplet with a white leaf and sparkle on navy) for Home Screen and favicon; options sheet in design/app-icon/ · UI · S · added 2026-11-25
 
