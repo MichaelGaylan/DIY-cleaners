@@ -118,7 +118,7 @@ details.help p{margin:8px 0 2px;line-height:1.5}
 <linearGradient id="tR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c4ff"/><stop offset=".55" stop-color="#4b6bff"/><stop offset="1" stop-color="#b04dff"/></linearGradient></defs></svg>
 <header><div class="bar"><span class="logo" data-ic="logo"></span><div class="tt"><h1 class="glowtext">DIY Cleaners</h1><span class="tag">SAFE CLEANERS YOU MIX AT HOME</span></div>
  <button class="rb" data-tab="help" aria-label="Help" data-ic="help" data-r="1"></button><button class="rb" data-tab="settings" aria-label="Settings" data-ic="settings" data-r="1"></button></div></header>
-<main id="app"><p class="muted">Loading recipes…</p></main>
+<main id="app"><p class="muted">Loading recipes… · Cargando recetas…</p></main>
 <nav id="nav"><div class="in"><div class="bub"></div>
  <button data-tab="recipes" class="on"><span class="ni" data-ic="recipes"></span>Recipes</button>
  <button data-tab="pantry"><span class="ni" data-ic="pantry"></span>What can I make?</button>
@@ -128,8 +128,8 @@ details.help p{margin:8px 0 2px;line-height:1.5}
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
 <script>
 /* Release info: bump VERSION per release and BUILD per published build (Build Directive) */
-const VERSION="1.4.3",BUILD="2026.11.27-1";
-const CHANGES=[["1.4.3","Bigger, easier-to-see icons and labels in the bottom tab bar, which is now solid so the list no longer shows through it"],["1.4.2","New app icon: a glowing VYBEON droplet with a leaf, for your Home Screen and browser tab"],["1.4.1","Reports now use the DIY Cleaners mailing key"],["1.4.0","Report a problem now sends straight to the VYBEON team from inside the app (no mail app needed), with a problem type and a Copy report text fallback"],["1.3.2","Report a problem email now uses the subject \"Cleaners\""],["1.3.1","Report a problem now sends an email to the VYBEON team instead of a GitHub issue"],["1.3.0","Costs and savings: what each recipe costs to make next to the store-bought product, a running savings total, and prices on the ingredient list. Make it yourself header, Home Screen banner, print button at the bottom of each recipe"],["1.2.0","New icons and title bar, Settings with 8 color themes, safety warning to accept on first open, What can I make? sorted by category, ammonia with its own warning, Report a problem, liquid glass tab bar"],["1.1.1","Recipes open by category; the all-recipes list is gone, and the never-mix banner is back"],["1.1.0","269 recipes: the 250 from the VYBEON Clean book merged with the library (24 duplicates combined, 1 left out), VYBEON look, About and Help"],["1.0.0","First release: 44 recipes, safety tab, What can I make?"]];
+const VERSION="1.5.0",BUILD="2026.11.27-2";
+const CHANGES=[["1.5.0","The whole app in Spanish: recipes, safety warnings, never-mix chart, Help and About. Pick English or Español in Settings"],["1.4.3","Bigger, easier-to-see icons and labels in the bottom tab bar, which is now solid so the list no longer shows through it"],["1.4.2","New app icon: a glowing VYBEON droplet with a leaf, for your Home Screen and browser tab"],["1.4.1","Reports now use the DIY Cleaners mailing key"],["1.4.0","Report a problem now sends straight to the VYBEON team from inside the app (no mail app needed), with a problem type and a Copy report text fallback"],["1.3.2","Report a problem email now uses the subject \"Cleaners\""],["1.3.1","Report a problem now sends an email to the VYBEON team instead of a GitHub issue"],["1.3.0","Costs and savings: what each recipe costs to make next to the store-bought product, a running savings total, and prices on the ingredient list. Make it yourself header, Home Screen banner, print button at the bottom of each recipe"],["1.2.0","New icons and title bar, Settings with 8 color themes, safety warning to accept on first open, What can I make? sorted by category, ammonia with its own warning, Report a problem, liquid glass tab bar"],["1.1.1","Recipes open by category; the all-recipes list is gone, and the never-mix banner is back"],["1.1.0","269 recipes: the 250 from the VYBEON Clean book merged with the library (24 duplicates combined, 1 left out), VYBEON look, About and Help"],["1.0.0","First release: 44 recipes, safety tab, What can I make?"]];
 const GERM={disinfects:["DISINFECT","Kills most germs when made and used exactly as written: a public-health bleach dilution with its full wet contact time, on a surface you cleaned first."],
  sanitizes:["SANITIZE","Reduces germs to safe levels using a published public-health method (bleach dilution, boiling, or a hot wash and dry)."],
  cleans:["CLEANS ONLY","Removes dirt, grease and odor. It makes no germ-kill claim. When someone is sick, follow with a recipe marked Sanitize or Disinfect."],
@@ -166,18 +166,50 @@ const HELP=[["search","Finding a recipe","Pick a category (Kitchen, Bathroom, Gl
  ["pantry","What can I make?","Tick what's in your cupboard. Water is always assumed. Recipes you can make now, and ones that need just one more item, are sorted into categories with a count on each. Tap a category to see them. Ticking ammonia shows a warning first: no recipe here uses it, and it must never meet bleach."],
  ["safety","Safety","The first time you open the app you'll be asked to read the Safety page and accept it. Never mix bleach with anything but water. Use one product at a time and rinse between products. The Safety tab has the never-mix chart, bleach dilutions and emergency numbers."],
  ["saved","Saving and printing","Tap ♡ on a recipe to keep it in Saved. Use Print label to print the recipe for the bottle."],
- ["settings","Settings and color themes","Tap the gear at the top right. Pick one of 8 color themes: VYBEON or the 7 VYBEON ONE swatches. Icons switch to glow tiles on dark themes and light chips on light themes. Settings also has Report a problem and About."],
+ ["settings","Settings and color themes","Tap the gear at the top right. Pick one of 8 color themes: VYBEON or the 7 VYBEON ONE swatches. Icons switch to glow tiles on dark themes and light chips on light themes. Settings also has Language, Report a problem and About."],
  ["nevermix","Reporting a problem","Use Report a problem in Settings, or the button at the bottom of any recipe. Pick a problem type, describe it, and tap Send: it goes straight to the VYBEON team from inside the app, with no mail app or account needed. If sending fails, tap Copy report text and paste it to us. Don't include personal details."],
+ ["settings","Language","Tap the gear, then pick English or Español under Language. The whole app switches, including every recipe and the safety warnings. Your choice is saved on this device."],
  ["install","Install and offline","Add it to your Home Screen to open it like an app: in Safari tap Share, then Add to Home Screen; in Chrome tap ⋮, then Install app. After your first visit it works without a signal."],
  ["about","Costs and savings","Each recipe shows about what it costs to make and what the store-bought product it replaces costs for the same amount. Tap “I made this” to add the difference to the savings card on the Recipes page. Prices are typical US prices and only estimates. Reset savings is in Settings."],
  ["print","Printing a recipe","Open a recipe and tap Print this recipe at the bottom. Tape it to the bottle, or keep it with your supplies."],
- ["data","Your data","Saved recipes, your cupboard list, your savings, your theme and your safety acceptance stay in this browser on this device. Nothing is sent anywhere."]];
-const KEY="diy-cleaning-v1";let S={saved:[],have:[],theme:"vybeon",accepted:null,made:{n:0,saved:0},noBanner:false};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+ ["data","Your data","Saved recipes, your cupboard list, your savings, your theme, your language and your safety acceptance stay in this browser on this device. Nothing is sent anywhere."]];
+/* Spanish (MAKE-031). L(en,es) picks the text for the chosen language; S.lang is "en" (default) or "es". */
+const L=(e,s)=>S.lang==="es"?s:e;
+const CHANGES_ES=[["1.5.0","Toda la app en español: recetas, advertencias de seguridad, tabla de lo que nunca se mezcla, Ayuda y Acerca de. Elige English o Español en Ajustes"],["1.4.3","Íconos y etiquetas más grandes y fáciles de ver en la barra inferior, que ahora es sólida para que la lista ya no se vea a través"],["1.4.2","Nuevo ícono de la app: una gota VYBEON brillante con una hoja, para tu pantalla de inicio y la pestaña del navegador"],["1.4.1","Los reportes ahora usan la clave de correo de DIY Cleaners"],["1.4.0","Reportar un problema ahora se envía directo al equipo VYBEON desde la app (sin app de correo), con tipo de problema y la opción Copiar texto del reporte"],["1.3.2","El correo de Reportar un problema ahora usa el asunto \"Cleaners\""],["1.3.1","Reportar un problema ahora envía un correo al equipo VYBEON en lugar de un issue de GitHub"],["1.3.0","Costos y ahorros: lo que cuesta hacer cada receta junto al producto de tienda, un total de ahorros y precios en la lista de ingredientes. Encabezado Hazlo tú mismo, aviso para la pantalla de inicio y botón para imprimir al final de cada receta"],["1.2.0","Nuevos íconos y barra de título, Ajustes con 8 temas de color, advertencia de seguridad que se acepta al abrir por primera vez, ¿Qué puedo hacer? ordenado por categoría, amoníaco con su propia advertencia, Reportar un problema, barra de pestañas de vidrio líquido"],["1.1.1","Las recetas se abren por categoría; ya no está la lista de todas las recetas y volvió el aviso de lo que nunca se mezcla"],["1.1.0","269 recetas: las 250 del libro VYBEON Clean unidas con la biblioteca (24 duplicadas combinadas, 1 excluida), estilo VYBEON, Acerca de y Ayuda"],["1.0.0","Primera versión: 44 recetas, pestaña de seguridad, ¿Qué puedo hacer?"]];
+const GERM_ES={disinfects:["DESINFECTA","Elimina la mayoría de los gérmenes si se prepara y se usa exactamente como está escrito: una dilución de cloro de salud pública con su tiempo de contacto completo, con la superficie mojada, sobre una superficie que limpiaste primero."],
+ sanitizes:["HIGIENIZA","Reduce los gérmenes a niveles seguros con un método publicado de salud pública (dilución de cloro, hervido, o lavado y secado con calor)."],
+ cleans:["SOLO LIMPIA","Quita la suciedad, la grasa y los olores. No promete eliminar gérmenes. Cuando alguien esté enfermo, sigue con una receta marcada Higieniza o Desinfecta."],
+ pest:["CONTROL DE PLAGAS","Para insectos. No es limpiador, higienizante ni desinfectante."]};
+const PANTRY_ES={vinegar:"Vinagre blanco",bakingsoda:"Bicarbonato de sodio",washingsoda:"Carbonato de sodio (sosa para lavar)",dishsoap:"Jabón lavaplatos",castile:"Jabón de Castilla",detergent:"Detergente para ropa",peroxide:"Agua oxigenada al 3%",
+ alcohol:"Alcohol isopropílico (de fricciones)",oxygen:"Blanqueador con oxígeno",bleach:"Cloro sin aroma",salt:"Sal",cornstarch:"Maicena",citrus:"Limones / limas",oil:"Aceite de cocina",citric:"Ácido cítrico",borax:"Bórax",acv:"Vinagre de manzana",eo:"Aceites esenciales",de:"Tierra de diatomeas",ammonia:"Amoníaco doméstico"};
+const NEVERMIX_ES=[["Cloro + vinagre, limón o cualquier ácido","Gas cloro: lesiones graves en los pulmones y los ojos"],["Cloro + amoníaco (algunos limpiavidrios, la orina)","Gases de cloramina: tos, dolor de pecho, daño pulmonar"],
+ ["Cloro + alcohol isopropílico","Cloroformo y otros compuestos tóxicos"],["Cloro + agua oxigenada","Liberación violenta de oxígeno y salpicaduras"],["Agua oxigenada + vinagre en la misma botella","Ácido peracético, corrosivo para la piel, los ojos y los pulmones"],
+ ["Cloro + limpiador de inodoro o destapacaños","Gas cloro o calor: vapores tóxicos, salpicaduras"],["Dos destapacaños diferentes","Calor, presión y salpicaduras: quemaduras químicas"],["Bicarbonato + vinagre en una botella tapada","La presión puede reventarla, y la mezcla se neutraliza; combínalos solo al momento de usarlos"]];
+const DILUTIONS_ES=[["Higienizar superficies en contacto con alimentos","1 cda","1 gal de agua fría","Mojado 1 min, enjuagar, secar al aire"],["Higienizar (tanda pequeña)","1 cdta","1 cuarto de galón de agua fría","Mojado 1 min, enjuagar, secar al aire"],
+ ["Higienizar artículos para alimentar al bebé","2 cdtas","1 gal de agua","Remojar 2 min, no enjuagar"],["Esponjas y trapos de cocina","3/4 taza","1 gal de agua","Remojar 5 min, enjuagar"],["Desinfectar superficies del hogar","5 cdas (1/3 taza)","1 gal de agua a temperatura ambiente","Mojado 1 min o más"],
+ ["Desinfectar (tanda pequeña)","4 cdtas","1 cuarto de galón de agua a temperatura ambiente","Mojado 1 min o más"],["Desinfectar platos, juguetes y cajas de mascotas","1/4 taza","1 gal de agua","Mojado 10 min o más, enjuagar, secar"]];
+const SOURCES_ES=["CDC: Limpiar y desinfectar con cloro","CDC: Cuándo y cómo limpiar y desinfectar tu casa","CDC Mascotas sanas: Limpiar los artículos de mascotas","CDC: Artículos para alimentar al bebé","EPA: Seis pasos para usar desinfectantes de forma segura","EPA: Sustancias del hogar","USDA: Primero limpia, luego higieniza","ASPCA: Productos del hogar venenosos","Extensión de la U. de Illinois: Limpiar e higienizar la cocina","Extensión de Virginia Tech: Desinfectantes de manos"];
+const HELP_ES=[["search","Buscar una receta","Elige una categoría (Cocina, Baño, Vidrios y espejos, etc.) para ver sus recetas, o escribe en la caja de búsqueda: una superficie, una mancha, un ingrediente o un número como 112. Toca una receta para abrirla."],
+ ["about","Qué significan las etiquetas","SOLO LIMPIA quita la suciedad, la grasa y los olores, sin prometer eliminar gérmenes. HIGIENIZA reduce los gérmenes a niveles seguros con un método publicado de salud pública. DESINFECTA elimina la mayoría de los gérmenes si se prepara exactamente como está escrito. Primero limpia; después higieniza o desinfecta."],
+ ["recipes","Cómo leer una receta","Cada receta incluye los ingredientes con sus cantidades, cómo prepararla, cómo aplicarla, sus límites (superficies y materiales que debes evitar) y cómo guardarla. Lee los límites antes de empezar y prueba en un lugar escondido."],
+ ["pantry","¿Qué puedo hacer?","Marca lo que tienes en tu alacena. Siempre se da por hecho que tienes agua. Las recetas que puedes hacer ya, y las que necesitan un solo ingrediente más, se ordenan por categoría con un número en cada una. Toca una categoría para verlas. Al marcar amoníaco, primero aparece una advertencia: ninguna receta de aquí lo usa, y nunca debe juntarse con cloro."],
+ ["safety","Seguridad","La primera vez que abras la app, se te pedirá que leas la página de Seguridad y la aceptes. Nunca mezcles el cloro con nada que no sea agua. Usa un producto a la vez y enjuaga entre productos. La pestaña Seguridad tiene la tabla de lo que nunca se mezcla, las diluciones de cloro y los números de emergencia."],
+ ["saved","Guardar e imprimir","Toca ♡ en una receta para guardarla en Guardadas. Usa Imprimir para imprimir la receta y pegarla en la botella."],
+ ["settings","Ajustes y temas de color","Toca el engrane arriba a la derecha. Elige uno de 8 temas de color: VYBEON o las 7 paletas VYBEON ONE. Los íconos cambian a mosaicos brillantes en los temas oscuros y a fichas claras en los temas claros. En Ajustes también están el idioma, Reportar un problema y Acerca de."],
+ ["settings","Idioma","Toca el engrane y elige English o Español en Idioma. Toda la app cambia, incluidas todas las recetas y las advertencias de seguridad. Tu elección se guarda en este dispositivo."],
+ ["nevermix","Reportar un problema","Usa Reportar un problema en Ajustes, o el botón al final de cualquier receta. Elige el tipo de problema, descríbelo y toca Enviar: llega directo al equipo VYBEON desde la app, sin app de correo ni cuenta. Si no se puede enviar, toca Copiar texto del reporte y pégalo en un correo para nosotros. No incluyas datos personales."],
+ ["install","Instalar y usar sin conexión","Agrégala a tu pantalla de inicio para abrirla como una app: en Safari toca Compartir y luego Agregar a inicio; en Chrome toca ⋮ y luego Instalar app. Después de tu primera visita, funciona sin señal."],
+ ["about","Costos y ahorros","Cada receta muestra más o menos cuánto cuesta hacerla y cuánto cuesta la misma cantidad del producto de tienda que reemplaza. Toca “La hice” para sumar la diferencia a la tarjeta de ahorros en la página de Recetas. Los precios son típicos de EE. UU. y solo son estimaciones. Reiniciar ahorros está en Ajustes."],
+ ["print","Imprimir una receta","Abre una receta y toca Imprimir esta receta al final. Pégala en la botella o guárdala con tus materiales."],
+ ["data","Tus datos","Las recetas guardadas, tu lista de la alacena, tus ahorros, tu tema, tu idioma y tu aceptación de seguridad se quedan en este navegador, en este dispositivo. No se envía nada a ningún lado."]];
+const RTYPES_ES=["La receta está mal o no es segura","Algo no funciona","Es difícil de usar o confuso","Sugerencia","Otro"];
+const KEY="diy-cleaning-v1";let S={saved:[],have:[],theme:"vybeon",accepted:null,made:{n:0,saved:0},noBanner:false,lang:"en"};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let D=null,tab="recipes",cat=null,q="",open=null,limit=60,pc=null,gate=S.accepted?null:"popup";
+let D=null,D_EN=null,D_ES=null,tab="recipes",cat=null,q="",open=null,limit=60,pc=null,gate=S.accepted?null:"popup";
 let reportCtx=null,reportType="",reportFrom="#recipes";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pad=n=>String(n).padStart(3,"0"),catOf=id=>D.categories.find(c=>c.id===id);
+const G=k=>(S.lang==="es"?GERM_ES:GERM)[k],PN=k=>S.lang==="es"?PANTRY_ES[k]:PANTRY.find(p=>p[0]===k)[1];
 const ic=(k,r)=>`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="t1" x="1" y="1" width="30" height="30" rx="${r?15:9}"/><rect class="t2" x="2.7" y="2.7" width="26.6" height="26.6" rx="${r?13.3:7.5}"/><g class="gl" transform="translate(6.4 6.4) scale(.8)">${IC[k]||""}</g></svg>`;
 const hydrate=(root=document)=>root.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic,e.dataset.r));
 const REPO="https://github.com/MichaelGaylan/DIY-cleaners";
@@ -186,92 +218,96 @@ const REPO="https://github.com/MichaelGaylan/DIY-cleaners";
 const W3F="9b75727e-4651-4496-8631-8a5d902e166e";
 const RTYPES=["Recipe is wrong or unsafe","Something isn't working","Hard to use or confusing","Suggestion","Other"];
 function copyText(t){try{navigator.clipboard.writeText(t)}catch(e){}try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.left="-9999px";document.body.appendChild(a);a.focus();a.select();document.execCommand("copy");a.remove()}catch(e){}}
-function reportCtxLine(){const r=reportCtx&&D.recipes.find(x=>x.no===reportCtx);return r?`Recipe #${pad(r.no)} ${r.name}`:`Screen ${reportFrom||"#recipes"}`}
-function buildReport(){const el=$("#rmsg"),msg=(el&&el.value||"").trim();if(!msg){reportStatus("warn","Please describe the problem first.");el&&el.focus();return null}
+function reportCtxLine(){const r=reportCtx&&D.recipes.find(x=>x.no===reportCtx);const en=r&&D_EN.recipes.find(x=>x.no===r.no);return r?`Recipe #${pad(r.no)} ${en?en.name:r.name}`:`Screen ${reportFrom||"#recipes"}`}
+function buildReport(){const el=$("#rmsg"),msg=(el&&el.value||"").trim();if(!msg){reportStatus("warn",L("Please describe the problem first.","Primero describe el problema."));el&&el.focus();return null}
   const type=reportType||"Other",ctx=reportCtxLine();
-  return {title:`${type} · ${ctx}`,body:`${msg}\n\n---\nApp ${VERSION} (build ${BUILD})\n${ctx}`}}
+  return {title:`${type} · ${ctx}`,body:`${msg}\n\n---\nApp ${VERSION} (build ${BUILD})\n${ctx}\nLanguage: ${S.lang==="es"?"Español":"English"}`}}
 function reportStatus(kind,msg){const e=$("#rstatus");if(!e)return;e.style.display="block";e.className="note small"+(kind==="warn"?" danger":kind==="ok"?" oknote":"");e.textContent=msg}
 function reportView(){const r=reportCtx&&D.recipes.find(x=>x.no===reportCtx);
-  return `<button class="back" data-report-back>‹ Back</button><h2 style="margin:2px 0 6px">Report a problem</h2>
-  <p class="small muted">This goes straight to the VYBEON team. Please don't include personal details like your name, address or email.</p>
-  ${r?`<div class="card small">About: <b>#${pad(r.no)} ${esc(r.name)}</b></div>`:""}
-  <div class="k" style="font-size:.7rem;font-weight:800;letter-spacing:1.2px;color:var(--muted);margin:12px 0 6px">WHAT KIND OF PROBLEM?</div>
-  <div class="chips2">${RTYPES.map(t=>`<button class="chip2${reportType===t?" on":""}" data-rtype="${esc(t)}">${esc(t)}</button>`).join("")}</div>
-  <label class="k" for="rmsg" style="display:block;font-size:.7rem;font-weight:800;letter-spacing:1.2px;color:var(--muted);margin:14px 0 6px">WHAT HAPPENED?</label>
-  <textarea id="rmsg" class="search" rows="5" style="resize:vertical" placeholder="Tell us what went wrong, and what you expected."></textarea>
+  return `<button class="back" data-report-back>‹ ${L("Back","Volver")}</button><h2 style="margin:2px 0 6px">${L("Report a problem","Reportar un problema")}</h2>
+  <p class="small muted">${L("This goes straight to the VYBEON team. Please don't include personal details like your name, address or email.","Esto llega directo al equipo VYBEON. Por favor no incluyas datos personales como tu nombre, dirección o correo.")}</p>
+  ${r?`<div class="card small">${L("About","Sobre")}: <b>#${pad(r.no)} ${esc(r.name)}</b></div>`:""}
+  <div class="k" style="font-size:.7rem;font-weight:800;letter-spacing:1.2px;color:var(--muted);margin:12px 0 6px">${L("WHAT KIND OF PROBLEM?","¿QUÉ TIPO DE PROBLEMA?")}</div>
+  <div class="chips2">${RTYPES.map((t,i)=>`<button class="chip2${reportType===t?" on":""}" data-rtype="${esc(t)}">${esc(L(t,RTYPES_ES[i]))}</button>`).join("")}</div>
+  <label class="k" for="rmsg" style="display:block;font-size:.7rem;font-weight:800;letter-spacing:1.2px;color:var(--muted);margin:14px 0 6px">${L("WHAT HAPPENED?","¿QUÉ PASÓ?")}</label>
+  <textarea id="rmsg" class="search" rows="5" style="resize:vertical" placeholder="${L("Tell us what went wrong, and what you expected.","Cuéntanos qué salió mal y qué esperabas.")}"></textarea>
   <input type="text" id="rbot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div id="rstatus" class="note small" style="display:none"></div>
-  <div class="printbar"><button class="btn primary wide" data-rsend>Send report</button>
-  <button class="btn wide" data-rcopy>Copy report text</button></div>
-  <p class="small muted">If sending doesn't work on your connection, tap Copy report text and paste it into an email to us.</p>`}
+  <div class="printbar"><button class="btn primary wide" data-rsend>${L("Send report","Enviar reporte")}</button>
+  <button class="btn wide" data-rcopy>${L("Copy report text","Copiar texto del reporte")}</button></div>
+  <p class="small muted">${L("If sending doesn't work on your connection, tap Copy report text and paste it into an email to us.","Si no se puede enviar con tu conexión, toca Copiar texto del reporte y pégalo en un correo para nosotros.")}</p>`}
 function applyTheme(){const t=THEMES.find(x=>x.id===S.theme)||THEMES[0],el=document.documentElement;
   Object.entries(t.v).forEach(([k,v])=>el.style.setProperty("--"+k,v));el.dataset.mode=t.mode;document.querySelector('meta[name="theme-color"]').content=t.v.bg}
-const badge=r=>`<span class="badge g-${r.germ}">${GERM[r.germ][0]}</span>`;
+const badge=r=>`<span class="badge g-${r.germ}">${G(r.germ)[0]}</span>`;
 const card=(r,extra="")=>`<div class="card"><button class="rc" data-open="${r.no}"><div class="emo">${ic(r.cat)}</div><div class="t"><b>${esc(r.name)}</b><span class="muted small">#${pad(r.no)} · ${catOf(r.cat).name}</span>${extra}<br>${badge(r)}</div><span class="muted">›</span></button></div>`;
-const hay=r=>(r._h=r._h||[pad(r.no),String(r.no),r.name,r.apply,...r.ing].join(" ").toLowerCase());
-const plural=n=>`${n} recipe${n===1?"":"s"}`;
+const fold=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const hay=r=>(r._h=r._h||fold([pad(r.no),String(r.no),r.name,r.apply,...r.ing].join(" ")));
+const plural=n=>S.lang==="es"?`${n} receta${n===1?"":"s"}`:`${n} recipe${n===1?"":"s"}`;
 const usd=n=>"$"+(Math.round(n*100)/100).toFixed(2);
-const sizeTxt=oz=>oz>=128?`${+(oz/128).toFixed(1)} gal`:oz>=32?`${+(oz/32).toFixed(1)} qt`:oz>=8?`${+(oz/8).toFixed(1)} cup${oz>=16?"s":""}`:oz>=0.5?`${+(oz*2).toFixed(1)} Tbsp`:`${+(oz*6).toFixed(1)} tsp`;
+const sizeTxt=oz=>S.lang==="es"?(oz>=128?`${+(oz/128).toFixed(1)} gal`:oz>=32?`${+(oz/32).toFixed(1)} cuarto${oz>=64?"s":""} de galón`:oz>=8?`${+(oz/8).toFixed(1)} taza${oz>=16?"s":""}`:oz>=0.5?`${+(oz*2).toFixed(1)} cda`:`${+(oz*6).toFixed(1)} cdta`)
+ :oz>=128?`${+(oz/128).toFixed(1)} gal`:oz>=32?`${+(oz/32).toFixed(1)} qt`:oz>=8?`${+(oz/8).toFixed(1)} cup${oz>=16?"s":""}`:oz>=0.5?`${+(oz*2).toFixed(1)} Tbsp`:`${+(oz*6).toFixed(1)} tsp`;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let installEvt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(tab==="recipes"&&!open)draw()});
 addEventListener("appinstalled",()=>{S.noBanner=true;save();draw()});
-function savingsCard(){const m=S.made||{n:0,saved:0};return `<div class="save"><div class="k">SAVED BY MAKING IT YOURSELF</div><div class="amt glowtext">${usd(m.saved)}</div>
-  <p>${m.n?`${m.n} batch${m.n===1?"":"es"} made. Tap “I made this” on a recipe to keep counting.`:"Make your first batch to start counting"}</p></div>`}
-function banner(){if(S.noBanner||standalone())return "";return `<div class="inst"><span class="ii">${ic("install")}</span><div style="flex:1"><b>Put DIY Cleaners on your Home Screen</b>
-  <p>No app store needed: it's a web app. On iPhone, tap Share, then Add to Home Screen. On Android, tap ⋮, then Install app.</p>${installEvt?`<button class="btn primary" style="margin-top:8px;padding:7px 14px" data-install>Install DIY Cleaners</button>`:""}</div>
-  <button class="x" data-nobanner aria-label="Dismiss">✕</button></div>`}
+function savingsCard(){const m=S.made||{n:0,saved:0};return `<div class="save"><div class="k">${L("SAVED BY MAKING IT YOURSELF","AHORRADO AL HACERLO TÚ MISMO")}</div><div class="amt glowtext">${usd(m.saved)}</div>
+  <p>${m.n?L(`${m.n} batch${m.n===1?"":"es"} made. Tap “I made this” on a recipe to keep counting.`,`${m.n} tanda${m.n===1?"":"s"} hecha${m.n===1?"":"s"}. Toca “La hice” en una receta para seguir contando.`):L("Make your first batch to start counting","Haz tu primera tanda para empezar a contar")}</p></div>`}
+function banner(){if(S.noBanner||standalone())return "";return `<div class="inst"><span class="ii">${ic("install")}</span><div style="flex:1"><b>${L("Put DIY Cleaners on your Home Screen","Pon DIY Cleaners en tu pantalla de inicio")}</b>
+  <p>${L("No app store needed: it's a web app. On iPhone, tap Share, then Add to Home Screen. On Android, tap ⋮, then Install app.","No necesitas tienda de apps: es una app web. En iPhone, toca Compartir y luego Agregar a inicio. En Android, toca ⋮ y luego Instalar app.")}</p>${installEvt?`<button class="btn primary" style="margin-top:8px;padding:7px 14px" data-install>${L("Install DIY Cleaners","Instalar DIY Cleaners")}</button>`:""}</div>
+  <button class="x" data-nobanner aria-label="${L("Dismiss","Cerrar")}">✕</button></div>`}
 function costCard(r){if(r.cost==null)return "";const sv=r.store-r.cost,good=sv>=0.05;
-  return `<div class="card cost"><div class="sec" style="margin:0"><div class="k">COST</div><div>
-  <div class="grid"><div><span class="muted small">Make it (${sizeTxt(r.batch)})</span><span class="big" style="display:block">about ${usd(Math.max(r.cost,0.01))}</span></div>
-  <div><span class="muted small">${esc(r.replaces[0].toUpperCase()+r.replaces.slice(1))}</span><span class="big" style="display:block">about ${usd(r.store)}</span></div></div>
-  <div class="small">${good?`You save about <b>${usd(sv)}</b> a batch.`:"Store-bought costs about the same or less for this one, so make it for the ingredients, not the savings."}</div>
-  ${good?`<button class="btn primary noprint" style="margin-top:10px" data-made="${r.no}">I made this · add ${usd(sv)} to my savings</button>`:""}
-  <div class="muted small" style="margin-top:8px">Estimate from typical US prices (${D.prices.as_of}). Your prices will vary.</div></div></div></div>`}
-function matches(){const t=q.trim().toLowerCase();return D.recipes.filter(r=>(!cat||r.cat===cat)&&(!t||t.split(/\s+/).every(w=>hay(r).includes(w))))}
+  return `<div class="card cost"><div class="sec" style="margin:0"><div class="k">${L("COST","COSTO")}</div><div>
+  <div class="grid"><div><span class="muted small">${L("Make it","Hazlo tú")} (${sizeTxt(r.batch)})</span><span class="big" style="display:block">${L("about","aprox.")} ${usd(Math.max(r.cost,0.01))}</span></div>
+  <div><span class="muted small">${esc(r.replaces[0].toUpperCase()+r.replaces.slice(1))}</span><span class="big" style="display:block">${L("about","aprox.")} ${usd(r.store)}</span></div></div>
+  <div class="small">${good?L(`You save about <b>${usd(sv)}</b> a batch.`,`Ahorras aprox. <b>${usd(sv)}</b> por tanda.`):L("Store-bought costs about the same or less for this one, so make it for the ingredients, not the savings.","Esta cuesta más o menos lo mismo o menos en la tienda, así que hazla por los ingredientes, no por el ahorro.")}</div>
+  ${good?`<button class="btn primary noprint" style="margin-top:10px" data-made="${r.no}">${L("I made this · add","La hice · sumar")} ${usd(sv)} ${L("to my savings","a mis ahorros")}</button>`:""}
+  <div class="muted small" style="margin-top:8px">${L("Estimate from typical US prices","Estimación con precios típicos de EE. UU.")} (${D.prices.as_of}). ${L("Your prices will vary.","Tus precios pueden variar.")}</div></div></div></div>`}
+function matches(){const t=fold(q.trim());return D.recipes.filter(r=>(!cat||r.cat===cat)&&(!t||t.split(/\s+/).every(w=>hay(r).includes(w))))}
 function catGrid(rs,attr){return `<div class="cats">${D.categories.filter(c=>rs.some(r=>r.cat===c.id)).map(c=>{const n=rs.filter(r=>r.cat===c.id).length;
   return `<button class="catcard" ${attr(c.id)}><span class="ce">${ic(c.id)}</span><span class="n">${n}</span><b>${c.name}</b><span class="muted small">${plural(n)}</span></button>`}).join("")}</div>`}
 function grid(){return catGrid(D.recipes,id=>`data-cat="${id}"`)}
-function listHTML(){if(!cat&&!q.trim())return grid();const rs=matches();return (rs.slice(0,limit).map(r=>card(r)).join("")||`<p class="muted">No recipes match “${esc(q)}”.</p>`)+
-  (rs.length>limit?`<button class="btn wide" data-more>Show more (${rs.length-limit} left)</button>`:"")}
+function listHTML(){if(!cat&&!q.trim())return grid();const rs=matches();return (rs.slice(0,limit).map(r=>card(r)).join("")||`<p class="muted">${L("No recipes match","Ninguna receta coincide con")} “${esc(q)}”.</p>`)+
+  (rs.length>limit?`<button class="btn wide" data-more>${L("Show more","Ver más")} (${L(`${rs.length-limit} left`,`quedan ${rs.length-limit}`)})</button>`:"")}
 function list(){
   const c=cat&&catOf(cat);
-  return (c?`<button class="back" data-cat="">‹ Categories</button><h2 style="margin:2px 0 10px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px">${ic(c.id)}</span>${c.name} <span class="muted small">· ${D.recipes.filter(r=>r.cat===cat).length}</span></h2>`
-   :`<div class="hero"><h2>Make it yourself</h2><p>Everyday products, with ingredients you can say out loud.</p></div>${banner()}${savingsCard()}<div class="note danger small"><b>Never mix bleach with vinegar,</b> ammonia, alcohol, peroxide or any other cleaner. Bleach mixes only with water. <a href="#safety" data-tab="safety">Never-mix chart</a></div>`)+
-  `<input class="search" id="q" type="search" placeholder="${c?`Search ${c.name}`:`Search all ${D.recipes.length} recipes`}" value="${esc(q)}" aria-label="Search recipes">
+  return (c?`<button class="back" data-cat="">‹ ${L("Categories","Categorías")}</button><h2 style="margin:2px 0 10px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px">${ic(c.id)}</span>${c.name} <span class="muted small">· ${D.recipes.filter(r=>r.cat===cat).length}</span></h2>`
+   :`<div class="hero"><h2>${L("Make it yourself","Hazlo tú mismo")}</h2><p>${L("Everyday products, with ingredients you can say out loud.","Productos de todos los días, con ingredientes que puedes pronunciar.")}</p></div>${banner()}${savingsCard()}<div class="note danger small">${L(`<b>Never mix bleach with vinegar,</b> ammonia, alcohol, peroxide or any other cleaner. Bleach mixes only with water.`,`<b>Nunca mezcles el cloro con vinagre,</b> amoníaco, alcohol, agua oxigenada ni ningún otro limpiador. El cloro solo se mezcla con agua.`)} <a href="#safety" data-tab="safety">${L("Never-mix chart","Tabla de lo que nunca se mezcla")}</a></div>`)+
+  `<input class="search" id="q" type="search" placeholder="${c?L(`Search ${c.name}`,`Buscar en ${c.name}`):L(`Search all ${D.recipes.length} recipes`,`Buscar en las ${D.recipes.length} recetas`)}" value="${esc(q)}" aria-label="${L("Search recipes","Buscar recetas")}">
   <div id="list" style="margin-top:10px">${listHTML()}</div>`;
 }
 function detail(r){
   const c=catOf(r.cat),fav=S.saved.includes(r.no);
   const row=(k,v)=>`<div class="sec"><div class="k">${k}</div><div>${v}</div></div>`;
-  return `<button class="back" data-back>‹ Back</button>
+  return `<button class="back" data-back>‹ ${L("Back","Volver")}</button>
   <div class="card"><div class="rc" style="cursor:default"><div class="emo">${ic(r.cat)}</div><div class="t"><span class="muted small">#${pad(r.no)} · ${c.name}</span><h2 style="margin:2px 0;font-size:1.2rem">${esc(r.name)}</h2>${badge(r)}</div>
-  <button class="fav noprint" data-fav="${r.no}" aria-label="${fav?"Remove from saved":"Save"}">${fav?"♥":"♡"}</button></div>
-  <p class="small muted" style="margin:8px 0 0">${GERM[r.germ][1]}</p></div>
-  ${r.germ==="disinfects"||r.germ==="sanitizes"?`<div class="note danger small"><b>Bleach mixes only with water.</b> Never add vinegar, lemon, ammonia, alcohol, peroxide or any other cleaner.</div>`:""}
+  <button class="fav noprint" data-fav="${r.no}" aria-label="${fav?L("Remove from saved","Quitar de guardadas"):L("Save","Guardar")}">${fav?"♥":"♡"}</button></div>
+  <p class="small muted" style="margin:8px 0 0">${G(r.germ)[1]}</p></div>
+  ${r.germ==="disinfects"||r.germ==="sanitizes"?`<div class="note danger small">${L("<b>Bleach mixes only with water.</b> Never add vinegar, lemon, ammonia, alcohol, peroxide or any other cleaner.","<b>El cloro solo se mezcla con agua.</b> Nunca le agregues vinagre, limón, amoníaco, alcohol, agua oxigenada ni ningún otro limpiador.")}</div>`:""}
   <div class="card">
-  ${row("INGREDIENTS",`<ul style="margin:0">${r.ing.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)}
-  ${row("PREPARE",esc(r.prepare))}${row("APPLY",esc(r.apply))}
-  ${row("LIMITS",`<ul style="margin:0">${r.limits.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)}
-  ${row("STORAGE",esc(r.storage))}</div>
+  ${row(L("INGREDIENTS","INGREDIENTES"),`<ul style="margin:0">${r.ing.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)}
+  ${row(L("PREPARE","PREPARACIÓN"),esc(r.prepare))}${row(L("APPLY","CÓMO APLICAR"),esc(r.apply))}
+  ${row(L("LIMITS","LÍMITES"),`<ul style="margin:0">${r.limits.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)}
+  ${row(L("STORAGE","CÓMO GUARDAR"),esc(r.storage))}</div>
   ${costCard(r)}
-  <div class="noprint" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-tab="safety"><span class="bi">${ic("nevermix")}</span>Never-mix chart</button></div>
-  <p class="small muted">${r.src==="book"?"From VYBEON Clean: 250 DIY Household Cleaning Recipes.":"From the DIY Cleaners recipe library."} Test a hidden spot first and label every container with contents and date.</p>
-  <div class="printbar noprint"><button class="btn primary wide" onclick="window.print()"><span class="bi">${ic("print")}</span>Print this recipe</button>
-  <button class="btn wide noprint" data-report="${r.no}"><span class="bi">${ic("nevermix")}</span>Report a problem with this recipe</button></div>`;
+  <div class="noprint" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-tab="safety"><span class="bi">${ic("nevermix")}</span>${L("Never-mix chart","Tabla de lo que nunca se mezcla")}</button></div>
+  <p class="small muted">${r.src==="book"?L("From VYBEON Clean: 250 DIY Household Cleaning Recipes.","Del libro VYBEON Clean: 250 DIY Household Cleaning Recipes."):L("From the DIY Cleaners recipe library.","De la biblioteca de recetas de DIY Cleaners.")} ${L("Test a hidden spot first and label every container with contents and date.","Prueba primero en un lugar escondido y etiqueta cada recipiente con su contenido y la fecha.")}</p>
+  <div class="printbar noprint"><button class="btn primary wide" onclick="window.print()"><span class="bi">${ic("print")}</span>${L("Print this recipe","Imprimir esta receta")}</button>
+  <button class="btn wide noprint" data-report="${r.no}"><span class="bi">${ic("nevermix")}</span>${L("Report a problem with this recipe","Reportar un problema con esta receta")}</button></div>`;
 }
 function pantry(){
   const have=new Set(S.have),ok=D.recipes.filter(r=>r.needs.length&&r.needs.every(n=>have.has(n))),near=D.recipes.filter(r=>!ok.includes(r)&&r.needs.filter(n=>!have.has(n)).length===1);
-  const nm=Object.fromEntries(PANTRY.map(p=>[p[0],p[1]])),PR=Object.fromEntries(D.prices.items.map(p=>[p.key,p]));
-  const needLine=r=>`<br><span class="small" style="color:var(--warn)">Need: ${r.needs.filter(n=>!have.has(n)).map(n=>nm[n]).join(", ")}</span>`;
+  const nm=Object.fromEntries(PANTRY.map(p=>[p[0],PN(p[0])])),PR=Object.fromEntries(D.prices.items.map(p=>[p.key,p]));
+  const needLine=r=>`<br><span class="small" style="color:var(--warn)">${L("Need","Falta")}: ${r.needs.filter(n=>!have.has(n)).map(n=>nm[n]).join(", ")}</span>`;
   if(pc){const [kind,id]=pc.split(":"),c=catOf(id),rs=(kind==="ok"?ok:near).filter(r=>r.cat===id);
-    return `<button class="back" data-pc="">‹ What can I make?</button><h2 style="margin:2px 0 4px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px">${ic(id)}</span>${c.name} <span class="muted small">· ${rs.length}</span></h2>
-    <p class="small muted" style="margin:0">${kind==="ok"?"You can make these now":"One ingredient away"}</p>${rs.map(r=>card(r,kind==="ok"?"":needLine(r))).join("")||`<p class="muted small">Nothing here now. Go back and tick more ingredients.</p>`}`}
-  return `<h2 style="margin-top:6px">What do you have?</h2><p class="small muted">Tick what's in your cupboard. Water is always assumed. Prices are typical US prices (${D.prices.as_of}).</p>
-  <div class="pantry">${PANTRY.map(([k,v])=>`<label${k==="ammonia"?' class="amm"':""}><input type="checkbox" data-have="${k}" ${have.has(k)?"checked":""}> <span>${v}${k==="ammonia"?" ⚠":""}${PR[k]?`<span class="price">${usd(PR[k].price)} · ${PR[k].size}</span>`:""}</span></label>`).join("")}</div>
-  <h2>You can make now <span class="muted small">· ${ok.length}</span></h2>${ok.length?catGrid(ok,id=>`data-pc="ok:${id}"`):`<p class="muted small">Tick a few ingredients to see recipes.</p>`}
-  ${near.length?`<h2>One ingredient away <span class="muted small">· ${near.length}</span></h2>`+catGrid(near,id=>`data-pc="near:${id}"`):""}`;
+    return `<button class="back" data-pc="">‹ ${L("What can I make?","¿Qué puedo hacer?")}</button><h2 style="margin:2px 0 4px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px">${ic(id)}</span>${c.name} <span class="muted small">· ${rs.length}</span></h2>
+    <p class="small muted" style="margin:0">${kind==="ok"?L("You can make these now","Puedes hacerlas ya"):L("One ingredient away","Te falta un ingrediente")}</p>${rs.map(r=>card(r,kind==="ok"?"":needLine(r))).join("")||`<p class="muted small">${L("Nothing here now. Go back and tick more ingredients.","Por ahora no hay nada aquí. Regresa y marca más ingredientes.")}</p>`}`}
+  return `<h2 style="margin-top:6px">${L("What do you have?","¿Qué tienes?")}</h2><p class="small muted">${L("Tick what's in your cupboard. Water is always assumed. Prices are typical US prices","Marca lo que tienes en tu alacena. Siempre se da por hecho que tienes agua. Los precios son típicos de EE. UU.")} (${D.prices.as_of}).</p>
+  <div class="pantry">${PANTRY.map(([k,v])=>`<label${k==="ammonia"?' class="amm"':""}><input type="checkbox" data-have="${k}" ${have.has(k)?"checked":""}> <span>${PN(k)}${k==="ammonia"?" ⚠":""}${PR[k]?`<span class="price">${usd(PR[k].price)} · ${PR[k].size}</span>`:""}</span></label>`).join("")}</div>
+  <h2>${L("You can make now","Puedes hacer ya")} <span class="muted small">· ${ok.length}</span></h2>${ok.length?catGrid(ok,id=>`data-pc="ok:${id}"`):`<p class="muted small">${L("Tick a few ingredients to see recipes.","Marca algunos ingredientes para ver recetas.")}</p>`}
+  ${near.length?`<h2>${L("One ingredient away","Te falta un ingrediente")} <span class="muted small">· ${near.length}</span></h2>`+catGrid(near,id=>`data-pc="near:${id}"`):""}`;
 }
 function safety(){
+  const es=S.lang==="es";
+  if(es)return safetyES();
   return `<div class="note danger"><b>NEVER MIX BLEACH WITH VINEGAR,</b> or with ammonia, alcohol, peroxide, acids or any other cleaner. Bleach mixes only with water.</div>
   <h2>Never-mix chart</h2>${NEVERMIX.map(([a,b])=>`<div class="card mix"><span class="mi">${ic("nevermix")}</span><div><b>${a}</b><div class="small muted">${b}</div></div></div>`).join("")}
   <h2>What really kills germs</h2>
@@ -292,22 +328,48 @@ function safety(){
   <div style="display:flex;gap:8px"><button class="btn primary" style="flex:1" data-accept>OK, I accept</button><button class="btn" style="flex:1;justify-content:center" data-decline>Decline</button></div></div>`
   :`<p class="small muted">You accepted these warnings on ${new Date(S.accepted).toLocaleDateString()}.</p>`}`;
 }
-function saved(){const rs=D.recipes.filter(r=>S.saved.includes(r.no));return `<h2 style="margin-top:6px">Saved recipes</h2>${rs.map(r=>card(r)).join("")||`<p class="muted">Tap ♡ on a recipe to keep it here.</p>`}`}
+/* Spanish Safety page (MAKE-031): same content and order as safety(), translated with care */
+function safetyES(){
+  return `<div class="note danger"><b>NUNCA MEZCLES EL CLORO CON VINAGRE,</b> ni con amoníaco, alcohol, agua oxigenada, ácidos ni ningún otro limpiador. El cloro solo se mezcla con agua.</div>
+  <p class="small muted" style="margin:6px 0 0">En esta app, “cloro” es el blanqueador común de cloro (hipoclorito de sodio). El “blanqueador con oxígeno” (percarbonato de sodio) es otro producto distinto.</p>
+  <h2>Lo que nunca se mezcla</h2>${NEVERMIX_ES.map(([a,b])=>`<div class="card mix"><span class="mi">${ic("nevermix")}</span><div><b>${a}</b><div class="small muted">${b}</div></div></div>`).join("")}
+  <h2>Lo que de verdad elimina gérmenes</h2>
+  <p class="small">El vinagre, el limón, el bicarbonato, el carbonato de sodio, la sal, el jabón lavaplatos y los aceites esenciales limpian, pero no desinfectan. Ningún producto de vinagre está registrado por la EPA como desinfectante. Solo las diluciones de cloro de abajo (o un desinfectante registrado por la EPA usado exactamente como dice su etiqueta) higienizan o desinfectan, y solo sobre una superficie que limpiaste primero.</p>
+  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Uso</th><th>Cloro</th><th>Agua</th><th>Contacto</th></tr></thead>
+  <tbody>${DILUTIONS_ES.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:`<b>${c}</b>`}</td>`).join("")}</tr>`).join("")}</tbody></table>
+  <p class="small muted" style="margin:8px 0 0">Usa cloro común sin aroma con etiqueta de hipoclorito de sodio al 5 a 9%. Prepáralo fresco cada día. Si la botella trae sus propias instrucciones, sigue las de la botella. (cda = cucharada, cdta = cucharadita, gal = galón)</p></div>
+  <h2>Reglas básicas</h2><ul class="small">
+  <li>Un producto a la vez. Enjuaga y deja secar antes de cambiar de producto, y espera 24 horas después de usar cualquier producto para desagües.</li>
+  <li>Abre las ventanas o enciende un ventilador. Usa guantes siempre, y protección para los ojos con el cloro y el carbonato de sodio.</li>
+  <li>Etiqueta cada recipiente con su contenido y la fecha. Nunca reutilices botellas de comida o bebida.</li>
+  <li>Mantén a las mascotas fuera hasta que las superficies estén enjuagadas y secas. Las aves son muy sensibles a los vapores. Nada de aceites esenciales en las áreas de mascotas.</li>
+  <li>Nunca pongas limpiadores en la piel ni en las mascotas. Lávate las manos durante 20 segundos después de limpiar.</li></ul>
+  <h2>Números de emergencia</h2>
+  <div class="card small">Personas, Poison Help (EE. UU., atienden en español): <a href="tel:18002221222">1-800-222-1222</a><br>Mascotas, ASPCA Animal Poison Control: <a href="tel:18884264435">(888) 426-4435</a><br>Emergencia que pone en riesgo la vida: <a href="tel:911">911</a></div>
+  <p class="small muted">Fuentes (en inglés): ${SOURCES.map(([t,u],i)=>`<a href="${u}" target="_blank" rel="noopener">${SOURCES_ES[i]}</a>`).join(" · ")}</p>
+  ${gate?`<div class="card accept" id="accept"><b>¿Aceptas estas advertencias de seguridad?</b><p class="small">Al tocar Sí, acepto confirmas que leíste esta página y que nunca mezclarás el cloro con amoníaco, ácidos, alcohol, agua oxigenada ni ningún otro limpiador. No puedes usar DIY Cleaners hasta que aceptes.</p>
+  <div style="display:flex;gap:8px"><button class="btn primary" style="flex:1" data-accept>Sí, acepto</button><button class="btn" style="flex:1;justify-content:center" data-decline>No acepto</button></div></div>`
+  :`<p class="small muted">Aceptaste estas advertencias el ${new Date(S.accepted).toLocaleDateString("es-US")}.</p>`}`;
+}
+function saved(){const rs=D.recipes.filter(r=>S.saved.includes(r.no));return `<h2 style="margin-top:6px">${L("Saved recipes","Recetas guardadas")}</h2>${rs.map(r=>card(r)).join("")||`<p class="muted">${L("Tap ♡ on a recipe to keep it here.","Toca ♡ en una receta para guardarla aquí.")}</p>`}`}
 const row=(icon,title,sub,attr)=>`<div class="card"><${attr.startsWith("href")?"a":"button"} class="rc" ${attr} style="text-decoration:none"><div class="emo">${ic(icon)}</div><div class="t"><b>${title}</b><span class="muted small">${sub}</span></div><span class="muted">›</span></${attr.startsWith("href")?"a":"button"}></div>`;
-function settings(){return `<h2 style="margin-top:6px">Settings</h2>
-  <h2 style="font-size:.9rem;margin-top:12px" class="muted">COLOR THEME</h2>
-  <div class="themes" id="themes"><div class="bub"></div>${THEMES.map(t=>`<button class="th${t.id===S.theme?" on":""}" data-theme="${t.id}"><span class="sw">${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${t.name}</b><span class="muted small" style="margin-top:-4px">${t.mode==="dark"?"Dark":"Light"}</span></button>`).join("")}</div>
-  <h2 style="font-size:.9rem;margin-top:18px" class="muted">MORE</h2>
-  ${row("help","Help","How each part of the app works",'data-tab="help"')}
-  ${row("nevermix","Report a problem","Sends it straight to the VYBEON team",'data-report=""')}
-  ${row("safety","Safety warnings","Read the never-mix chart again",'data-tab="safety"')}
-  ${row("about","About",`Version ${VERSION}, recipe sources and what's new`,'data-tab="about"')}
-  ${savingsCard()}<button class="btn wide" style="justify-content:center" data-reset>${resetArm?"Tap again to reset savings to $0.00":"Reset savings"}</button>
-  ${S.noBanner&&!standalone()?`<button class="btn wide" style="justify-content:center;margin-top:8px" data-showbanner>Show the Home Screen tip again</button>`:""}`}
+function settings(){return `<h2 style="margin-top:6px">${L("Settings","Ajustes")}</h2>
+  <h2 style="font-size:.9rem;margin-top:12px" class="muted">${L("LANGUAGE","IDIOMA")} · ${L("IDIOMA","LANGUAGE")}</h2>
+  <div class="chips2" role="radiogroup" aria-label="Language / Idioma">${[["en","English"],["es","Español"]].map(([k,n])=>`<button class="chip2${S.lang===k?" on":""}" role="radio" aria-checked="${S.lang===k}" data-lang="${k}" lang="${k}">${n}</button>`).join("")}</div>
+  <h2 style="font-size:.9rem;margin-top:18px" class="muted">${L("COLOR THEME","TEMA DE COLOR")}</h2>
+  <div class="themes" id="themes"><div class="bub"></div>${THEMES.map(t=>`<button class="th${t.id===S.theme?" on":""}" data-theme="${t.id}"><span class="sw">${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${t.name}</b><span class="muted small" style="margin-top:-4px">${t.mode==="dark"?L("Dark","Oscuro"):L("Light","Claro")}</span></button>`).join("")}</div>
+  <h2 style="font-size:.9rem;margin-top:18px" class="muted">${L("MORE","MÁS")}</h2>
+  ${row("help",L("Help","Ayuda"),L("How each part of the app works","Cómo funciona cada parte de la app"),'data-tab="help"')}
+  ${row("nevermix",L("Report a problem","Reportar un problema"),L("Sends it straight to the VYBEON team","Llega directo al equipo VYBEON"),'data-report=""')}
+  ${row("safety",L("Safety warnings","Advertencias de seguridad"),L("Read the never-mix chart again","Vuelve a leer lo que nunca se mezcla"),'data-tab="safety"')}
+  ${row("about",L("About","Acerca de"),L(`Version ${VERSION}, recipe sources and what's new`,`Versión ${VERSION}, fuentes de las recetas y novedades`),'data-tab="about"')}
+  ${savingsCard()}<button class="btn wide" style="justify-content:center" data-reset>${resetArm?L("Tap again to reset savings to $0.00","Toca otra vez para reiniciar los ahorros a $0.00"):L("Reset savings","Reiniciar ahorros")}</button>
+  ${S.noBanner&&!standalone()?`<button class="btn wide" style="justify-content:center;margin-top:8px" data-showbanner>${L("Show the Home Screen tip again","Mostrar otra vez el aviso de la pantalla de inicio")}</button>`:""}`}
 let resetArm=false;
-function help(){return `<button class="back" data-tab="settings">‹ Settings</button><h2 style="margin-top:4px">Help</h2>`+
-  HELP.map(([e,t,a],i)=>`<details class="help" name="help" ${i===0?"open":""}><summary><span class="hi">${ic(e)}</span>${t}</summary><p class="small">${a}</p></details>`).join("")}
+function help(){return `<button class="back" data-tab="settings">‹ ${L("Settings","Ajustes")}</button><h2 style="margin-top:4px">${L("Help","Ayuda")}</h2>`+
+  (S.lang==="es"?HELP_ES:HELP).map(([e,t,a],i)=>`<details class="help" name="help" ${i===0?"open":""}><summary><span class="hi">${ic(e)}</span>${t}</summary><p class="small">${a}</p></details>`).join("")}
 function about(){const m=D.merge,cnt=g=>D.recipes.filter(r=>r.germ===g).length;
+  if(S.lang==="es")return aboutES(m,cnt);
   return `<button class="back" data-tab="settings">‹ Settings</button>
   <div style="text-align:center;margin:10px 0 14px"><div style="width:76px;height:76px;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(124,77,255,.45))">${ic("logo")}</div>
   <h2 class="glowtext" style="font-size:1.5rem;margin:12px 0 2px">DIY Cleaners</h2><div class="muted small">Safe cleaners you mix at home</div></div>
@@ -321,11 +383,39 @@ function about(){const m=D.merge,cnt=g=>D.recipes.filter(r=>r.germ===g).length;
   <p class="small muted">Homemade cleaners aren't lab-tested. This app is general household information, not medical, veterinary or professional advice. Follow product labels and manufacturer instructions.</p>
   <p class="small muted" style="text-align:center">© 2026 Michael Gaylan (VYBEON). All rights reserved.</p>
   <p class="small muted" style="text-align:center">Version ${VERSION} · Build ${BUILD} · <a href="${REPO}" target="_blank" rel="noopener">Source on GitHub</a></p>`}
+function aboutES(m,cnt){
+  return `<button class="back" data-tab="settings">‹ Ajustes</button>
+  <div style="text-align:center;margin:10px 0 14px"><div style="width:76px;height:76px;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(124,77,255,.45))">${ic("logo")}</div>
+  <h2 class="glowtext" style="font-size:1.5rem;margin:12px 0 2px">DIY Cleaners</h2><div class="muted small">Limpiadores seguros hechos en casa</div></div>
+  <div class="stats"><div class="stat"><span class="muted small">Versión</span><b>${VERSION}</b></div><div class="stat"><span class="muted small">Compilación</span><b>${BUILD}</b></div></div>
+  <h2>Recetas · ${D.recipes.length}</h2>
+  <div class="card small">${cnt("cleans")} solo limpian · ${cnt("sanitizes")} higienizan · ${cnt("disinfects")} desinfectan · ${cnt("pest")} control de plagas<br>
+  <span class="muted">${D.recipes.filter(r=>r.src==="book").length} del libro <i>VYBEON Clean: 250 DIY Household Cleaning Recipes</i>, más ${m.library_kept.length} de la biblioteca de DIY Cleaners. ${m.duplicates.length} recetas de la biblioteca coincidían con recetas del libro y se combinaron. ${m.left_out.length} se excluyó por seguridad.</span></div>
+  <h2>Novedades</h2>${CHANGES_ES.map(([v,t],i)=>`<div class="card small"><span class="badge ${i?"g-cleans":"g-disinfects"}" style="margin:0 8px 0 0">${v}</span>${t}</div>`).join("")}
+  <h2>Precios</h2><p class="small muted">${D.prices.note} Los precios de los ingredientes son de ${D.prices.as_of}. Las comparaciones con productos de tienda usan precios típicos por onza de productos listos para usar de cada tipo, o un concentrado de tienda diluido para tandas de cubeta o de remojo. ${D.recipes.filter(r=>r.cost!=null).length} de ${D.recipes.length} recetas tienen un costo estimado; las demás usan productos en “cantidad de la etiqueta” o solo herramientas.</p>
+  <h2>Privacidad</h2><p class="small">Todo lo que guardas se queda en este navegador, en este dispositivo. No se envía nada a ningún lado.</p>
+  <h2>Traducción</h2><p class="small muted">Las recetas y las advertencias se tradujeron del inglés. Si algo no se entiende o parece incorrecto, usa Reportar un problema.</p>
+  <p class="small muted">Los limpiadores caseros no se prueban en laboratorio. Esta app es información general para el hogar, no consejo médico, veterinario ni profesional. Sigue las etiquetas de los productos y las instrucciones de los fabricantes.</p>
+  <p class="small muted" style="text-align:center">© 2026 Michael Gaylan (VYBEON). Todos los derechos reservados.</p>
+  <p class="small muted" style="text-align:center">Versión ${VERSION} · Compilación ${BUILD} · <a href="${REPO}" target="_blank" rel="noopener">Código en GitHub</a></p>`}
 /* Overlays: safety gate (MAKE-013) and ammonia warning (MAKE-017) */
 function overlay(){const o=$("#ov");let h="";
-  if(gate==="popup")h=`<div class="box"><div class="bi">${ic("safety")}</div><h2>Before you start</h2>
+  const es=S.lang==="es";
+  if(gate==="popup"&&es)h=`<div class="box"><div class="bi">${ic("safety")}</div><h2>Antes de empezar</h2>
+   <p>Mezclar algunos productos químicos del hogar puede liberar gases que <b>ponen en riesgo la vida</b>. Antes de usar DIY Cleaners, necesitas leer las advertencias de seguridad sobre estos productos y cómo reaccionan.</p>
+   <p class="small muted">Toca OK para abrir la página de Seguridad. Al final, toca Sí, acepto para empezar a usar la app.</p>${langPick()}<div class="acts"><button class="btn primary" data-gate-ok>OK</button></div></div>`;
+  else if(gate==="declined"&&es)h=`<div class="box"><div class="bi">${ic("nevermix")}</div><h2>DIY Cleaners está bloqueada</h2>
+   <p>No aceptaste la advertencia de seguridad, así que no se puede usar la app. Mezclar los productos equivocados puede poner en riesgo la vida, y cada receta depende de saber cuáles nunca van juntos.</p>
+   <p class="small muted">Puedes cerrar esta pestaña ahora o volver a leer la advertencia.</p><div class="acts"><button class="btn primary" data-gate-again>Mostrar otra vez la advertencia</button></div></div>`;
+  else if(amm&&es)h=`<div class="box"><div class="bi">${ic("nevermix")}</div><h2>Amoníaco: precaución extra</h2>
+   <p><b>Nunca mezcles el amoníaco con cloro</b> ni con nada que contenga cloro. Juntos forman gas de cloramina, que puede causar tos, dolor de pecho y daño pulmonar.</p>
+   <ul class="small"><li>Algunos limpiavidrios contienen amoníaco, y la orina también. Nunca uses cloro sobre orina de mascota ni justo después de un limpiador con amoníaco.</li>
+   <li>Usa un producto a la vez, con las ventanas abiertas. Usa guantes.</li><li>Guarda el amoníaco lejos del cloro, y nunca en una botella de comida o bebida.</li>
+   <li>Ninguna receta de esta app usa amoníaco, así que marcarlo no desbloquea ninguna receta.</li></ul>
+   <div class="acts"><button class="btn primary" data-amm="yes">Entiendo, agregar amoníaco</button><button class="btn" style="justify-content:center" data-amm="no">Cancelar</button></div></div>`;
+  else if(gate==="popup")h=`<div class="box"><div class="bi">${ic("safety")}</div><h2>Before you start</h2>
    <p>Mixing some household chemicals can release gases that are <b>life threatening</b>. Before you use DIY Cleaners, you need to read the safety warnings about these chemicals and how they react.</p>
-   <p class="small muted">Tap OK to open the Safety page. At the bottom, tap Accept to start using the app.</p><div class="acts"><button class="btn primary" data-gate-ok>OK</button></div></div>`;
+   <p class="small muted">Tap OK to open the Safety page. At the bottom, tap Accept to start using the app.</p>${langPick()}<div class="acts"><button class="btn primary" data-gate-ok>OK</button></div></div>`;
   else if(gate==="declined")h=`<div class="box"><div class="bi">${ic("nevermix")}</div><h2>DIY Cleaners is locked</h2>
    <p>You declined the safety warning, so the app can't be used. Mixing the wrong chemicals can be life threatening, and every recipe depends on knowing which ones never go together.</p>
    <p class="small muted">You can close this tab now, or read the warning again.</p><div class="acts"><button class="btn primary" data-gate-again>Show the warning again</button></div></div>`;
@@ -338,6 +428,8 @@ function overlay(){const o=$("#ov");let h="";
   o.innerHTML=h;o.hidden=!h;document.body.classList.toggle("locked",!!gate);document.body.style.overflow=h?"hidden":"";
   if(h){const b=o.querySelector(".btn");b&&b.focus()}}
 let amm=false;
+/* Language picker on the first-open safety popup, so Spanish readers get the warning in Spanish */
+const langPick=()=>`<div class="chips2" style="justify-content:center;margin-top:10px" role="radiogroup" aria-label="Language / Idioma">${[["en","English"],["es","Español"]].map(([k,n])=>`<button class="chip2${S.lang===k?" on":""}" role="radio" aria-checked="${S.lang===k}" data-lang="${k}" lang="${k}">${n}</button>`).join("")}</div>`;
 /* Liquid glass bubbles (MAKE-011): stretch toward the target, then spring into place */
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function slide(bub,target,box){if(!bub||!target)return;const p=box.getBoundingClientRect(),t=target.getBoundingClientRect();
@@ -361,7 +453,8 @@ function draw(){
 }
 function go(hash){history.pushState({},"",hash);fromHash();scrollTo(0,0)}
 document.addEventListener("click",e=>{
-  const k=e.target.closest("[data-open],[data-tab],[data-cat],[data-pc],[data-back],[data-fav],[data-more],[data-theme],[data-gate-ok],[data-gate-again],[data-accept],[data-decline],[data-amm],[data-made],[data-nobanner],[data-showbanner],[data-install],[data-reset],[data-report],[data-report-back],[data-rtype],[data-rsend],[data-rcopy]");if(!k)return;const d=k.dataset;
+  const k=e.target.closest("[data-open],[data-tab],[data-cat],[data-pc],[data-back],[data-fav],[data-more],[data-theme],[data-gate-ok],[data-gate-again],[data-accept],[data-decline],[data-amm],[data-made],[data-nobanner],[data-showbanner],[data-install],[data-reset],[data-report],[data-report-back],[data-rtype],[data-rsend],[data-rcopy],[data-lang]");if(!k)return;const d=k.dataset;
+  if(d.lang){setLang(d.lang);return}
   if(d.gateOk!==undefined){gate="safety";go("#safety");return}
   if(d.gateAgain!==undefined){gate="popup";overlay();return}
   if(d.accept!==undefined){S.accepted=new Date().toISOString();save();gate=null;go("#recipes");return}
@@ -370,14 +463,14 @@ document.addEventListener("click",e=>{
   if(d.report!==undefined){reportCtx=d.report?+d.report:null;reportType="";reportFrom=location.hash||"#recipes";go("#report");return}
   if(d.reportBack!==undefined){go(reportCtx?("#"+pad(reportCtx)):"#settings");return}
   if(d.rtype!==undefined){reportType=d.rtype;const keep=$("#rmsg")?$("#rmsg").value:"";draw();if($("#rmsg")){$("#rmsg").value=keep;$("#rmsg").focus()}return}
-  if(d.rcopy!==undefined){const x=buildReport();if(!x)return;copyText("Cleaners — "+x.title+"\n\n"+x.body);reportStatus("ok","Report text copied. Paste it into an email to us.");return}
+  if(d.rcopy!==undefined){const x=buildReport();if(!x)return;copyText("Cleaners — "+x.title+"\n\n"+x.body);reportStatus("ok",L("Report text copied. Paste it into an email to us.","Se copió el texto del reporte. Pégalo en un correo para nosotros."));return}
   if(d.rsend!==undefined){if($("#rbot")&&$("#rbot").value)return;const x=buildReport();if(!x)return;
-    k.disabled=true;k.textContent="Sending…";reportStatus("","Sending…");
+    k.disabled=true;k.textContent=L("Sending…","Enviando…");reportStatus("",L("Sending…","Enviando…"));
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({access_key:W3F,subject:"Cleaners — "+x.title,from_name:"DIY Cleaners",botcheck:"",message:x.title+"\n\n"+x.body})})
-      .then(r=>r.json()).then(j=>{if(j&&j.success){reportStatus("ok","✓ Report sent. Thank you.");const el=$("#rmsg");if(el)el.value="";reportType="";}else throw 0})
-      .catch(()=>{copyText("Cleaners — "+x.title+"\n\n"+x.body);reportStatus("warn","Couldn't send it just now. The report was copied to your clipboard — please paste it into an email to us.")})
-      .finally(()=>{if(k){k.disabled=false;k.textContent="Send report"}});return}
+      .then(r=>r.json()).then(j=>{if(j&&j.success){reportStatus("ok",L("✓ Report sent. Thank you.","✓ Reporte enviado. Gracias."));const el=$("#rmsg");if(el)el.value="";reportType="";}else throw 0})
+      .catch(()=>{copyText("Cleaners — "+x.title+"\n\n"+x.body);reportStatus("warn",L("Couldn't send it just now. The report was copied to your clipboard — please paste it into an email to us.","No se pudo enviar en este momento. El reporte se copió a tu portapapeles; por favor pégalo en un correo para nosotros."))})
+      .finally(()=>{if(k){k.disabled=false;k.textContent=L("Send report","Enviar reporte")}});return}
   if(gate&&!d.open&&d.tab!=="safety"&&d.back===undefined)return;
   if(d.open){go("#"+pad(d.open));return}
   if(d.tab){e.preventDefault();if(d.tab==="recipes"&&tab==="recipes"&&!open){cat=null;q=""}if(d.tab==="pantry")pc=null;go("#"+d.tab);return}
@@ -387,7 +480,7 @@ document.addEventListener("click",e=>{
   if(d.back!==undefined){go("#"+tab);return}
   if(d.theme){S.theme=d.theme;save();applyTheme();document.querySelectorAll(".th").forEach(b=>b.classList.toggle("on",b.dataset.theme===S.theme));bubbles();return}
   if(d.made){const r=D.recipes.find(x=>x.no===+d.made),sv=Math.max(0,r.store-r.cost);S.made={n:(S.made?.n||0)+1,saved:Math.round(((S.made?.saved||0)+sv)*100)/100};save();
-    k.textContent=`Added ${usd(sv)} · total ${usd(S.made.saved)}`;k.disabled=true;setTimeout(()=>{k.disabled=false;k.textContent=`I made this · add ${usd(sv)} to my savings`},2200);return}
+    k.textContent=L(`Added ${usd(sv)} · total ${usd(S.made.saved)}`,`Se sumaron ${usd(sv)} · total ${usd(S.made.saved)}`);k.disabled=true;setTimeout(()=>{k.disabled=false;k.textContent=L(`I made this · add ${usd(sv)} to my savings`,`La hice · sumar ${usd(sv)} a mis ahorros`)},2200);return}
   if(d.nobanner!==undefined){S.noBanner=true;save();draw();return}
   if(d.showbanner!==undefined){S.noBanner=false;save();go("#recipes");return}
   if(d.install!==undefined){if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;draw()})}return}
@@ -403,10 +496,25 @@ function fromHash(){let h=location.hash.slice(1);if(h==="menu")h="settings";
   if(gate==="safety"&&h!=="safety"){history.replaceState({},"","#safety");h="safety"}
   if(/^\d{3}$/.test(h)){open=+h}else{open=null;if(TABS.includes(h))tab=h;else if(!h)tab="recipes"}draw()}
 addEventListener("popstate",fromHash);addEventListener("resize",()=>{document.querySelectorAll(".bub").forEach(b=>b._p=null);bubbles()});
-applyTheme();hydrate();overlay();
-fetch("data/recipes.json").then(r=>r.json()).then(j=>{D=j;
-  D.recipes.forEach(r=>{r.needs=PANTRY.filter(([k,,re])=>r.ing.some(i=>!/optional/i.test(i)&&re.test(i.toLowerCase()))).map(p=>p[0])});
-  S.saved=(S.saved||[]).filter(x=>typeof x==="number");fromHash()}).catch(()=>{$("#app").innerHTML=`<p>Couldn't load recipes. Check your connection and reload.</p>`});
+/* Language (MAKE-031): English recipes always load (pantry matching uses the English ingredient text);
+   the Spanish file has the same structure and recipe numbers, and is loaded the first time Spanish is picked. */
+function staticText(){document.documentElement.lang=S.lang==="es"?"es":"en";
+  document.title=L("DIY Cleaners — safe homemade cleaning recipes","DIY Cleaners — recetas seguras de limpiadores caseros");
+  $(".bar .tag").textContent=L("SAFE CLEANERS YOU MIX AT HOME","LIMPIADORES SEGUROS CASEROS");
+  $('.rb[data-tab="help"]').setAttribute("aria-label",L("Help","Ayuda"));$('.rb[data-tab="settings"]').setAttribute("aria-label",L("Settings","Ajustes"));
+  const NL={recipes:["Recipes","Recetas"],pantry:["What can I make?","¿Qué puedo hacer?"],safety:["Safety","Seguridad"],saved:["Saved","Guardadas"]};
+  document.querySelectorAll("nav button").forEach(b=>{const n=NL[b.dataset.tab];if(!n)return;let t=b.querySelector(".nl");if(!t){[...b.childNodes].forEach(c=>{if(c.nodeType===3)c.remove()});t=document.createElement("span");t.className="nl";b.appendChild(t)}t.textContent=L(n[0],n[1])})}
+const loadErr=()=>{$("#app").innerHTML=`<p>${L("Couldn't load recipes. Check your connection and reload.","No se pudieron cargar las recetas. Revisa tu conexión y vuelve a cargar.")}</p>`};
+function loadES(){return D_ES?Promise.resolve(D_ES):fetch("data/recipes.es.json").then(r=>r.json()).then(j=>{const nd=Object.fromEntries(D_EN.recipes.map(r=>[r.no,r.needs]));
+  j.recipes.forEach(r=>{r.needs=nd[r.no]||[]});return D_ES=j})}
+function setLang(l){if(l!=="es")l="en";S.lang=l;save();staticText();
+  if(!D_EN){overlay();return}
+  (l==="es"?loadES():Promise.resolve(D_EN)).then(d=>{D=d;document.querySelectorAll(".bub").forEach(b=>b._p=null);draw()}).catch(()=>{S.lang="en";save();staticText();D=D_EN;draw()})}
+applyTheme();staticText();hydrate();overlay();
+fetch("data/recipes.json").then(r=>r.json()).then(j=>{D_EN=j;
+  D_EN.recipes.forEach(r=>{r.needs=PANTRY.filter(([k,,re])=>r.ing.some(i=>!/optional/i.test(i)&&re.test(i.toLowerCase()))).map(p=>p[0])});
+  S.saved=(S.saved||[]).filter(x=>typeof x==="number");
+  return S.lang==="es"?loadES().catch(()=>{S.lang="en";save();staticText();return D_EN}):D_EN}).then(d=>{D=d;fromHash()}).catch(loadErr);
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>

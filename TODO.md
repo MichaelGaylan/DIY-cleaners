@@ -8,6 +8,9 @@
 ## 🟡 Hold
 
 ## 🟣 Done
+### 1.5.0 · build 2026.11.27-2
+- [x] MAKE-031 · Spanish: whole app translated (UI, all 269 recipes in data/recipes.es.json, safety warnings, never-mix chart, bleach dilutions, safety gate and ammonia popups, Help, About, What's new); English / Español picker in Settings and on the first-open safety popup, saved on the device, default English; accent-insensitive search; reports still arrive with the English recipe name plus the reader's language · i18n · L · added 2026-11-27
+
 ### 1.4.3 · build 2026.11.27-1
 - [x] MAKE-030 · Bottom tab bar easier to see: bigger icons (38px) and labels, full-contrast text, solid bar so list content no longer shows through, more bottom padding so the last card clears the bar · UI · S · added 2026-11-27
 
@@ -64,4 +67,4 @@
 - MAKE-002 · Recipe library built into VYBEON-make v1.4.0 · UI — wrong repo, overwrote an existing app; reverted (commit df9fb8b)
 
 ---
-Next free ID: MAKE-030
+Next free ID: MAKE-032
