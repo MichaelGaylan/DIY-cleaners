@@ -1,6 +1,7 @@
 # DIY Cleaners — Build list
 
 ## 🔴 Needs you
+- [ ] MAKE-032 · Report emails show "Bootleggers Kitchen" as sender · Infra · S · added 2026-11-27 — the app already sends from_name "DIY Cleaners" (since 1.4.0), so Web3Forms is overriding it with the account name. In the Web3Forms dashboard (app.web3forms.com), open the DIY Cleaners access key/form settings and change its name or From Name to "DIY Cleaners"; if there is no per-form option, change the account name in Account settings, or contact Web3Forms support
 
 ## 🔵 Build list
 (empty)
