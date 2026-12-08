@@ -1,7 +1,6 @@
 # DIY Cleaners — Build list
 
 ## 🔴 Needs you
-- [ ] MAKE-034a · Send Claude your Square payment link for Buy me a coffee (Square Dashboard → Online → Payment links, copy the link) · Infra · S · added 2026-12-08
 
 ## 🔵 Build list
 (empty)
@@ -10,7 +9,7 @@
 
 ## 🟣 Done
 ### 1.7.0 · build 2026.12.08-2
-- [x] MAKE-034 · Buy me a coffee: coffee-cup "Buy me a coffee" row at the top of Settings and a donate button in About; gentle reminders taking turns (a soft card drifting slowly across the Recipes page, and a wiggling cup after "I made this"), each with ✕ and "Don't ask again"; none in the first 3 days or first 5 opens, then one ask per 14 days in total, none for 90 days after a donate tap; Square link opens in a new tab; English and Spanish, Help topic added; counters on the device only · UI · M · added 2026-12-08
+- [x] MAKE-034 · Buy me a coffee: coffee-cup "Buy me a coffee" row at the top of Settings and a donate button in About; gentle reminders taking turns (a soft card drifting slowly across the Recipes page, and a wiggling cup after "I made this"), each with ✕ and "Don't ask again"; none in the first 3 days or first 5 opens, then one ask per 14 days in total, none for 90 days after a donate tap; Square link (square.link/u/vi8tpknC) opens in a new tab; English and Spanish, Help topic added; counters on the device only · UI · M · added 2026-12-08
 
 ### 1.6.0 · build 2026.12.08-1
 - [x] MAKE-033 · Background scenes: 24 original soft illustrated backgrounds (Nature: Meadow grass, Rose silk, Desert, Mountains, Snowy pines, Chapel in the hills, Ocean view, Lavender fields, Leaf shadow, Palm & peach; Sports: Basketball, Football, Golf green, Soccer, Hockey; Motorsports: Drag strip, Motocross, Open-wheel race car, Checkered flags; Animals: Deer at dawn, Horse in the field, Fox in the snow, Songbird, Butterfly) shown lightly transparent behind the app, Transparency slider (30–95%, default 65%), Remove for a plain background; picker in Settings with tabbed categories that pop open and fold back once a scene is picked, sample cards slide down from under the tabs; Spanish names and Help; saved on the device (screens: design/release-1.6.0/ in project files) · UI · M · added 2026-12-08

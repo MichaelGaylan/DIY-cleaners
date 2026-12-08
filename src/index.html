@@ -576,7 +576,7 @@ function aboutES(m,cnt){
 /* Buy me a coffee (MAKE-034). Square link for every donate button. Reminders: none in the first 3 days or first 5 opens;
    then one ask every 14 days in total, taking turns: drifting card on the Recipes page, then wiggling cup after "I made this".
    No asks for 90 days after a donate tap; "Don't ask again" is for good. All counters stay on this device (S.dn); nothing is sent. */
-const DONATE_URL=""; /* Gaylan's Square payment link; buttons and reminders stay hidden while empty */
+const DONATE_URL="https://square.link/u/vi8tpknC"; /* Gaylan's Square payment link; buttons and reminders stay hidden while empty */
 const DAY=864e5,donateBtn=()=>DONATE_URL?`<a class="btn primary wide" style="justify-content:center;margin:12px 0 4px" href="${DONATE_URL}" target="_blank" rel="noopener" data-donate><span class="bi">${ic("coffee",1)}</span>${L("Buy me a coffee","Invítame un café")}</a>`:"";
 S.dn=Object.assign({first:0,opens:0,last:0,next:"card",tap:0,never:false},S.dn||{});
 if(!S.dn.first)S.dn.first=Date.now();S.dn.opens++;save();
