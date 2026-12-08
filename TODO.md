@@ -9,6 +9,9 @@
 ## 🟡 Hold
 
 ## 🟣 Done
+### 1.7.1 · build 2026.12.08-3
+- [x] MAKE-035 · Bottom tab bar no longer see-through before the safety warning is accepted: the locked state had faded the whole bar to 35%, so cards showed through and icons were nearly invisible; the bar now stays solid, the Safety tab is full strength and the other tabs are only softened (62%); checked on all 8 themes with and without a background scene (screen: design/release-1.7.1/ in project files) · UI · S · added 2026-12-08
+
 ### 1.7.0 · build 2026.12.08-2
 - [x] MAKE-034 · Buy me a coffee: coffee-cup "Buy me a coffee" row at the top of Settings and a donate button in About; gentle reminders taking turns (a soft card drifting slowly across the Recipes page, and a wiggling cup after "I made this"), each with ✕ and "Don't ask again"; none in the first 3 days or first 5 opens, then one ask per 14 days in total, none for 90 days after a donate tap; Square link (square.link/u/vi8tpknC) opens in a new tab; English and Spanish, Help topic added; counters on the device only · UI · M · added 2026-12-08
 
