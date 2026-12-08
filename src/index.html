@@ -107,6 +107,27 @@ details.help p{margin:8px 0 2px;line-height:1.5}
 .chip2{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:.85rem;cursor:pointer}
 .chip2.on{background:var(--act);border-color:transparent;color:#fff;font-weight:600}
 .oknote{background:rgba(56,224,160,.1);border-color:rgba(40,160,110,.5)}
+#bgl{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--bgo,.35);transition:opacity .25s}
+#bgl svg{display:block;width:100%;height:100%}
+[data-mode=dark] #bgl{filter:brightness(.82)}
+main{position:relative;z-index:1}
+.bgcur{display:flex;align-items:center;gap:12px}
+.bgcur .bgth{width:44px;height:70px;border-radius:10px;flex:none}
+.bgcur .t{flex:1;min-width:0}
+.bgtabs{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px}
+.bgtab .cv{display:inline-block;margin-left:4px;transition:transform .35s var(--spring)}.bgtab.on .cv{transform:rotate(180deg)}
+.bgtab .n{opacity:.7;font-size:.75rem;margin-left:4px}
+.bgtray{position:relative;z-index:1;overflow:hidden}
+.bgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;padding:12px 2px 8px}
+.bgc{display:flex;flex-direction:column;gap:6px;padding:0;border:none;background:none;color:var(--ink);font:inherit;font-size:.78rem;line-height:1.2;cursor:pointer;text-align:left}
+.bgth{position:relative;display:block;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--glass2)}
+.bgc .bgth{aspect-ratio:5/8;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .35s var(--spring)}
+.bgc:active .bgth{transform:scale(.94)}
+.bgc.on .bgth{outline:2.5px solid var(--accent);outline-offset:2px}
+.bgc.on .bgth::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--act);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:800}
+.bgth svg{display:block;width:100%;height:100%}
+.bgrange{width:100%;margin:4px 0 0;accent-color:var(--accent)}
+.bgrl{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:.9rem}
 @media (max-width:375px){.bar .tag{letter-spacing:.2px;font-size:.5rem}nav button{font-size:.76rem}nav button .ni{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav,header,.back,.noprint{display:none}body{background:#fff;color:#000}.card{border:1px solid #999;background:none}}
@@ -115,7 +136,10 @@ details.help p{margin:8px 0 2px;line-height:1.5}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="tA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a55e8"/><stop offset="1" stop-color="#8338d6"/></linearGradient>
+<filter id="bgb" filterUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="600"><feGaussianBlur stdDeviation="22"/></filter>
+<pattern id="bgchk" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect width="5" height="5" fill="#2a2a2e"/><rect x="5" y="5" width="5" height="5" fill="#2a2a2e"/></pattern>
 <linearGradient id="tR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c4ff"/><stop offset=".55" stop-color="#4b6bff"/><stop offset="1" stop-color="#b04dff"/></linearGradient></defs></svg>
+<div id="bgl" aria-hidden="true"></div>
 <header><div class="bar"><span class="logo" data-ic="logo"></span><div class="tt"><h1 class="glowtext">DIY Cleaners</h1><span class="tag">SAFE CLEANERS YOU MIX AT HOME</span></div>
  <button class="rb" data-tab="help" aria-label="Help" data-ic="help" data-r="1"></button><button class="rb" data-tab="settings" aria-label="Settings" data-ic="settings" data-r="1"></button></div></header>
 <main id="app"><p class="muted">Loading recipes… · Cargando recetas…</p></main>
@@ -128,8 +152,8 @@ details.help p{margin:8px 0 2px;line-height:1.5}
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
 <script>
 /* Release info: bump VERSION per release and BUILD per published build (Build Directive) */
-const VERSION="1.5.0",BUILD="2026.11.27-2";
-const CHANGES=[["1.5.0","The whole app in Spanish: recipes, safety warnings, never-mix chart, Help and About. Pick English or Español in Settings"],["1.4.3","Bigger, easier-to-see icons and labels in the bottom tab bar, which is now solid so the list no longer shows through it"],["1.4.2","New app icon: a glowing VYBEON droplet with a leaf, for your Home Screen and browser tab"],["1.4.1","Reports now use the DIY Cleaners mailing key"],["1.4.0","Report a problem now sends straight to the VYBEON team from inside the app (no mail app needed), with a problem type and a Copy report text fallback"],["1.3.2","Report a problem email now uses the subject \"Cleaners\""],["1.3.1","Report a problem now sends an email to the VYBEON team instead of a GitHub issue"],["1.3.0","Costs and savings: what each recipe costs to make next to the store-bought product, a running savings total, and prices on the ingredient list. Make it yourself header, Home Screen banner, print button at the bottom of each recipe"],["1.2.0","New icons and title bar, Settings with 8 color themes, safety warning to accept on first open, What can I make? sorted by category, ammonia with its own warning, Report a problem, liquid glass tab bar"],["1.1.1","Recipes open by category; the all-recipes list is gone, and the never-mix banner is back"],["1.1.0","269 recipes: the 250 from the VYBEON Clean book merged with the library (24 duplicates combined, 1 left out), VYBEON look, About and Help"],["1.0.0","First release: 44 recipes, safety tab, What can I make?"]];
+const VERSION="1.6.0",BUILD="2026.12.08-1";
+const CHANGES=[["1.6.0","Background scenes: 24 soft illustrated backgrounds in Nature, Sports, Motorsports and Animals, with a Transparency slider. Find them in Settings"],["1.5.0","The whole app in Spanish: recipes, safety warnings, never-mix chart, Help and About. Pick English or Español in Settings"],["1.4.3","Bigger, easier-to-see icons and labels in the bottom tab bar, which is now solid so the list no longer shows through it"],["1.4.2","New app icon: a glowing VYBEON droplet with a leaf, for your Home Screen and browser tab"],["1.4.1","Reports now use the DIY Cleaners mailing key"],["1.4.0","Report a problem now sends straight to the VYBEON team from inside the app (no mail app needed), with a problem type and a Copy report text fallback"],["1.3.2","Report a problem email now uses the subject \"Cleaners\""],["1.3.1","Report a problem now sends an email to the VYBEON team instead of a GitHub issue"],["1.3.0","Costs and savings: what each recipe costs to make next to the store-bought product, a running savings total, and prices on the ingredient list. Make it yourself header, Home Screen banner, print button at the bottom of each recipe"],["1.2.0","New icons and title bar, Settings with 8 color themes, safety warning to accept on first open, What can I make? sorted by category, ammonia with its own warning, Report a problem, liquid glass tab bar"],["1.1.1","Recipes open by category; the all-recipes list is gone, and the never-mix banner is back"],["1.1.0","269 recipes: the 250 from the VYBEON Clean book merged with the library (24 duplicates combined, 1 left out), VYBEON look, About and Help"],["1.0.0","First release: 44 recipes, safety tab, What can I make?"]];
 const GERM={disinfects:["DISINFECT","Kills most germs when made and used exactly as written: a public-health bleach dilution with its full wet contact time, on a surface you cleaned first."],
  sanitizes:["SANITIZE","Reduces germs to safe levels using a published public-health method (bleach dilution, boiling, or a hot wash and dry)."],
  cleans:["CLEANS ONLY","Removes dirt, grease and odor. It makes no germ-kill claim. When someone is sick, follow with a recipe marked Sanitize or Disinfect."],
@@ -160,22 +184,149 @@ const THEMES=[
  {id:"rosewood",name:"Rosewood",mode:"dark",sw:["#F3DBC0","#F0A9AE","#C96A7C","#963F5F","#3F1020"],v:{bg:"#3F1020",ink:"#F3DBC0",muted:"#dcb0aa",accent:"#F0A9AE",act:"linear-gradient(135deg,#b45a6c,#963F5F)",hdr:"rgba(90,28,48,.82)",g1:"rgba(240,169,174,.16)",g2:"rgba(201,106,124,.26)"}},
  {id:"forest",name:"Forest",mode:"dark",sw:["#D9D6D0","#A5B08C","#62805C","#405842","#384C42"],v:{bg:"#384C42",ink:"#F1EFEA",muted:"#c9d0b8",accent:"#cfd8b2",act:"linear-gradient(135deg,#5a7854,#405842)",hdr:"rgba(64,88,66,.84)",g1:"rgba(165,176,140,.2)",g2:"rgba(98,128,92,.3)"}},
  {id:"linen",name:"Linen",mode:"light",sw:["#ECEDE9","#D5CCC3","#F2E9E0","#DFD4CA","#D1BCAE"],v:{bg:"#F2E9E0",ink:"#352d27",muted:"#645951",accent:"#7d5f4c",act:"linear-gradient(135deg,#8c7565,#6e5a4c)",hdr:"rgba(246,240,234,.86)",g1:"rgba(213,204,195,.65)",g2:"rgba(209,188,174,.55)"}}];
+/* Background scenes (MAKE-033): 24 original soft-style SVG scenes, drawn in a 200x400 portrait box.
+   A soft colour wash (blurred circles, shared #bgb filter) sits behind simple flat shapes.
+   Shown full-screen behind the app at the strength picked with the Transparency slider. */
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,s|1)+0x6D2B79F5|0,((s^s>>>7)>>>0)%10000)/10000);
+const wash=(b,bl)=>`<rect width="200" height="400" fill="${b}"/><g filter="url(#bgb)">${bl.map(([x,y,r,c,o])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${o?` opacity="${o}"`:""}/>`).join("")}</g>`;
+const sun=(x,y,r,c="#fdf0d6")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const snow=(n,s,y0=0,y1=330)=>{const r=rnd(s);let o="";for(let i=0;i<n;i++)o+=`<circle cx="${(r()*200).toFixed(1)}" cy="${(y0+r()*(y1-y0)).toFixed(1)}" r="${(.6+r()*1.1).toFixed(2)}" fill="#fff"/>`;return o};
+const blades=(n,s,y,hMin,hMax,cols,w=3)=>{const r=rnd(s);let o="";for(let i=0;i<n;i++){const x=-6+r()*212,h=hMin+r()*(hMax-hMin),l=(r()-.5)*h*.45,ww=w*(.6+r()*.8);
+  o+=`<path d="M${x.toFixed(1)} ${y}Q${(x+l*.25).toFixed(1)} ${(y-h*.55).toFixed(1)} ${(x+l).toFixed(1)} ${(y-h).toFixed(1)}Q${(x+l*.25+ww).toFixed(1)} ${(y-h*.5).toFixed(1)} ${(x+ww*1.6).toFixed(1)} ${y}Z" fill="${cols[i%cols.length]}"/>`}return o};
+const flower=(x,y,r,c,m="#e8a040")=>{let o="";for(let i=0;i<5;i++){const a=i*72*Math.PI/180;o+=`<circle cx="${(x+Math.cos(a)*r*.62).toFixed(1)}" cy="${(y+Math.sin(a)*r*.62).toFixed(1)}" r="${(r*.5).toFixed(1)}" fill="${c}"/>`}return o+`<circle cx="${x}" cy="${y}" r="${(r*.32).toFixed(1)}" fill="${m}"/>`};
+const pine=(x,y,s,c="#5d8b88")=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2.5" y="0" width="5" height="10" fill="#7a5a40"/><path d="M-22 2L0-20L22 2Z" fill="${c}"/><path d="M-17-12L0-34L17-12Z" fill="${c}"/><path d="M-12-26L0-48L12-26Z" fill="${c}"/>
+<path d="M-12-26L0-48L12-26L6-28L2-24L-3-29L-7-25Z" fill="#fff"/><path d="M-17-12L-8-21L-3-18L4-22L10-18L17-12L9-15L3-11L-4-15L-10-11Z" fill="#fff"/><path d="M-22 2L-14-6L-6-3L2-7L10-3L22 2L12 0L4 3L-4 0L-13 3Z" fill="#fff"/></g>`;
+const BGS=[
+/* ---------- Nature ---------- */
+{id:"meadow",cat:"nature",n:["Meadow grass","Pasto de pradera"],a:()=>wash("#dfe6c4",[[20,40,80,"#5f8a4e"],[160,110,70,"#efe6a0"],[40,210,75,"#86ab68"],[175,250,60,"#e9e2a0"],[110,330,80,"#a8c47a"]])+blades(70,7,400,60,170,["#4e7d3a","#7fae55","#a6cb6e","#5f9245"],3.2)},
+{id:"rose",cat:"nature",n:["Rose silk","Seda de rosas"],a:()=>wash("#eed4da",[[40,60,60,"#f7e4e8"],[150,40,60,"#e8bcc6"],[140,170,75,"#cf8ea0"],[40,250,70,"#e6b4c0"],[170,320,60,"#dca6b4"],[90,120,40,"#f4dce2"]])+
+ `<g stroke="#8fa27c" stroke-width="1.6" fill="none"><path d="M98 400Q96 370 92 336"/><path d="M104 400Q108 360 114 330"/><path d="M110 400Q120 372 128 344"/></g><ellipse cx="88" cy="372" rx="9" ry="3.5" fill="#8fa87a" transform="rotate(-25 88 372)"/><ellipse cx="124" cy="378" rx="9" ry="3.5" fill="#8fa87a" transform="rotate(20 124 378)"/>`+
+ [[92,334,11,"#d0778f"],[114,326,9,"#e9aabb"],[128,342,8.5,"#da8aa0"],[84,350,6.5,"#e7a2b5"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x} ${y}m-${r*.5} 0a${r*.5} ${r*.5} 0 1 1 ${r*.5} ${r*.45}a${r*.28} ${r*.28} 0 1 1 ${-r*.2}-${r*.38}" fill="none" stroke="#fbe3ea" stroke-width="1.1"/>`).join("")},
+{id:"desert",cat:"nature",n:["Desert","Desierto"],a:()=>wash("#f6dcb4",[[160,40,70,"#fbefc4"],[40,130,70,"#efb084"],[170,230,70,"#eca06e"],[60,260,50,"#f4c896"]])+sun(138,110,24)+
+ `<path d="M0 300Q60 280 110 296T200 286V400H0Z" fill="#e9b67e"/><path d="M0 330Q70 312 130 330T200 322V400H0Z" fill="#dc9e66"/><path d="M0 366Q80 350 140 366T200 360V400H0Z" fill="#c9884f"/>
+<g fill="#6f9a5e"><rect x="44" y="256" width="11" height="70" rx="5.5"/><rect x="30" y="272" width="8" height="28" rx="4"/><rect x="30" y="292" width="20" height="8" rx="4"/><rect x="61" y="266" width="8" height="26" rx="4"/><rect x="50" y="284" width="19" height="8" rx="4"/></g>`},
+{id:"mountains",cat:"nature",n:["Mountains","Montañas"],a:()=>wash("#dde2f2",[[160,50,70,"#f8d8b8"],[40,90,60,"#eceaf6"],[60,200,60,"#cfd5ee"]])+sun(140,120,20,"#fbe8cc")+
+ `<path d="M0 260L44 214L80 236L120 190L170 232L200 214V400H0Z" fill="#b5bedf"/><path d="M110 200L120 190L131 202L124 199L119 206L114 199Z" fill="#fff"/><path d="M36 222L44 214L52 222L46 220L42 225Z" fill="#fff"/>
+<path d="M0 300L50 268L92 290L140 254L200 296V400H0Z" fill="#919cc8"/><path d="M0 346L60 320L110 340L160 314L200 334V400H0Z" fill="#7080ac"/>`},
+{id:"snow",cat:"nature",n:["Snowy pines","Pinos nevados"],a:()=>wash("#eef3f8",[[30,60,70,"#ffffff"],[170,170,70,"#b9d3e8"],[60,240,50,"#d6e4f0"],[170,60,40,"#dfe9f3"]])+snow(60,11)+
+ `<path d="M0 340Q100 322 200 338V400H0Z" fill="#fff"/>`+pine(40,336,1.15)+pine(82,330,.8,"#73a09c")+pine(150,340,1.35)+pine(182,330,.75,"#73a09c")},
+{id:"chapel",cat:"nature",n:["Chapel in the hills","Capilla en las colinas"],a:()=>wash("#eef0d4",[[150,90,70,"#fbf1c8"],[40,180,70,"#cfe0a8"],[160,230,50,"#e4ecc4"]])+
+ `<path d="M0 300Q60 280 120 296T200 286V400H0Z" fill="#b8d08a"/><path d="M0 334Q90 312 200 330V400H0Z" fill="#9dbc6e"/><path d="M0 368Q100 350 200 366V400H0Z" fill="#82a55a"/>
+<ellipse cx="40" cy="274" rx="3.5" ry="22" fill="#5e7d48"/><ellipse cx="50" cy="280" rx="3" ry="16" fill="#6b8a52"/>
+<g transform="translate(128 262)"><rect x="-14" y="10" width="26" height="22" fill="#fbf8f0"/><path d="M-17 11L-1-2L15 11Z" fill="#b8644a"/><rect x="6" y="-8" width="9" height="40" fill="#fbf8f0"/><path d="M5-8L10.5-17L16-8Z" fill="#b8644a"/><path d="M10.5-17V-24M8-21.5H13" stroke="#8a5a42" stroke-width="1.2"/><path d="M-5 32V24a3 3 0 0 1 6 0V32Z" fill="#8a5a42"/></g>`},
+{id:"ocean",cat:"nature",n:["Ocean view","Vista al mar"],a:()=>wash("#d4eef0",[[150,90,70,"#fdf2d6"],[30,150,60,"#bfe6ea"],[100,40,50,"#e6f5f4"]])+sun(130,196,22,"#fde3be")+
+ `<rect y="212" width="200" height="130" fill="#8ccdd3"/><g fill="none" stroke="#fff" stroke-width="1.3" opacity=".9"><path d="M0 238q12-5 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/><path d="M0 270q12-5 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></g>
+<path d="M0 336Q100 318 200 334V400H0Z" fill="#f2deb2"/><path d="M0 372Q100 356 200 370V400H0Z" fill="#e8cf9e"/><path d="M42 160V198H62Z" fill="#fff"/><path d="M36 200H66L62 206H40Z" fill="#c96b4b"/>`},
+{id:"lavender",cat:"nature",n:["Lavender fields","Campos de lavanda"],a:()=>wash("#ece0f0",[[150,50,70,"#fbd8c6"],[40,140,60,"#dccdf0"],[150,200,50,"#f2dcea"]])+sun(40,190,20,"#fde2c2")+
+ `<path d="M0 244Q100 222 200 242V400H0Z" fill="#c9b6e4"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M0 ${256+i*19}Q100 ${236+i*21} 200 ${254+i*19}" fill="none" stroke="${i%2?"#c3b0e6":"#8f78c4"}" stroke-width="${7+i*1.5}"/>`).join("")+
+ `<rect x="164" y="226" width="2.4" height="14" fill="#7a5a42"/><circle cx="165" cy="222" r="8" fill="#8aa868"/>`},
+{id:"leaf",cat:"nature",n:["Leaf shadow","Sombra de hoja"],a:()=>wash("#f3ecda",[[120,170,80,"#d6ccb2"],[40,60,50,"#fbf4e4"],[170,330,60,"#efe4cc"]])+
+ `<g transform="rotate(18 70 300)"><path d="M70 382L66 430" stroke="#7e9a6c" stroke-width="3"/><ellipse cx="70" cy="300" rx="56" ry="84" fill="#7e9a6c"/><path d="M70 220V382" stroke="#6c8a5c" stroke-width="2"/><g fill="#f3ecda">${[240,264,288,312,336].map((y,i)=>`<path d="M128 ${y-6}L76 ${y+4}L128 ${y+6}Z"/><path d="M12 ${y+4}L64 ${y+12}L12 ${y+16}Z"/>`).join("")}</g></g>`},
+{id:"palm",cat:"nature",n:["Palm & peach","Palmera y durazno"],a:()=>wash("#f7dccb",[[40,60,60,"#fbe6d8"],[150,200,70,"#efb492"],[40,260,50,"#f6cdb4"]])+
+ `<rect y="352" width="200" height="48" fill="#eebd9c"/><g stroke="#7e9a6c" stroke-width="1.4" fill="none">${[-80,-62,-44,-26,-8,8,26,44,62,80].map(a=>{const t=(a-90)*Math.PI/180;return `<path d="M100 318L${(100+Math.cos(t)*88).toFixed(1)} ${(318+Math.sin(t)*88).toFixed(1)}"/>`}).join("")}</g>`+
+ [-80,-62,-44,-26,-8,8,26,44,62,80].map(a=>`<path d="M0 0L-7-18L0-14L7-18Z" fill="#7e9a6c" transform="translate(${(100+Math.cos((a-90)*Math.PI/180)*88).toFixed(1)} ${(318+Math.sin((a-90)*Math.PI/180)*88).toFixed(1)}) rotate(${a})"/>`).join("")+
+ `<path d="M80 316H120L114 356H86Z" fill="#e9ddcb"/><rect x="78" y="312" width="44" height="6" rx="2" fill="#dccdb6"/>`},
+/* ---------- Sports ---------- */
+{id:"basketball",cat:"sports",n:["Basketball","Básquetbol"],a:()=>wash("#f9e6cc",[[170,90,70,"#efa86a"],[40,60,50,"#fdf0dc"],[60,220,50,"#f6d0a8"]])+
+ `<path d="M0 300H200V400H0Z" fill="#e6b07c"/><g stroke="#d49a64" stroke-width=".8">${[0,1,2,3,4,5].map(i=>`<path d="M${100+(i-2.5)*22} 300L${100+(i-2.5)*60} 400"/>`).join("")}</g><path d="M0 382Q100 350 200 382" fill="none" stroke="#fff" stroke-width="1.6"/>
+<rect x="152" y="190" width="5" height="120" fill="#8a8e98"/><rect x="118" y="150" width="54" height="36" rx="2" fill="#fff" stroke="#e0e0e0"/><rect x="133" y="160" width="22" height="15" fill="none" stroke="#e07a3a" stroke-width="1.6"/>
+<ellipse cx="146" cy="190" rx="16" ry="3.5" fill="none" stroke="#e07a3a" stroke-width="1.8"/><g stroke="#fff" stroke-width=".9">${[0,1,2,3,4,5].map(i=>`<path d="M${131+i*6} 191L${135+i*4.6} 214"/>`).join("")}<path d="M134 200H158M135 208H157"/></g>
+<circle cx="52" cy="276" r="18" fill="#e07a3a"/><g fill="none" stroke="#8a3e18" stroke-width="1"><path d="M34 276H70M52 258V294"/><path d="M39 263Q48 276 39 289M65 263Q56 276 65 289"/></g>`},
+{id:"football",cat:"sports",n:["Football","Fútbol americano"],a:()=>wash("#eef2e2",[[160,110,70,"#b4d2e4"],[40,60,50,"#fbfbf0"],[60,210,60,"#b4d496"]])+
+ `<rect y="254" width="200" height="146" fill="#7fae62"/><g stroke="#fff" stroke-width="1.6" opacity=".9">${[262,284,310,340,376].map(y=>`<path d="M0 ${y}H200"/>`).join("")}</g>
+<g stroke="#e8c54a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M92 120V198M152 120V198M92 198H152M122 198V276"/></g>
+<g transform="rotate(-24 70 336)"><ellipse cx="70" cy="336" rx="26" ry="15" fill="#8a4a32"/><path d="M58 336H82M62 332V340M67 332V340M72 332V340M77 332V340" stroke="#fff" stroke-width="1.2"/></g>`},
+{id:"golf",cat:"sports",n:["Golf green","Campo de golf"],a:()=>wash("#e6f1f4",[[130,60,70,"#fdf3c4"],[40,140,50,"#d4ecf4"],[150,220,60,"#bfe0a4"]])+
+ `<path d="M0 270Q60 246 120 262T200 252V400H0Z" fill="#8cc46c"/><path d="M0 306Q100 290 200 304V400H0Z" fill="#7cb85e"/><ellipse cx="112" cy="310" rx="74" ry="20" fill="#a9d98a"/>
+<rect x="38" y="240" width="3" height="20" fill="#7a5a42"/><circle cx="40" cy="232" r="14" fill="#6f9e58"/><path d="M134 314V226" stroke="#fff" stroke-width="1.6"/><path d="M135 228L160 236L135 244Z" fill="#e06050"/><ellipse cx="134" cy="315" rx="5" ry="1.8" fill="#3d5a30"/><circle cx="66" cy="320" r="3.6" fill="#fff"/>`},
+{id:"soccer",cat:"sports",n:["Soccer","Fútbol"],a:()=>wash("#eef4e4",[[40,110,60,"#bfe2ec"],[160,70,60,"#fbf2c6"],[100,220,70,"#a8d090"]])+
+ [0,1,2,3,4,5].map(i=>`<rect y="${254+i*25}" width="200" height="25" fill="${i%2?"#8cc46e":"#7ab760"}"/>`).join("")+`<path d="M0 304H200" stroke="#fff" stroke-width="1.6"/>
+<g stroke="#fff" fill="none"><rect x="58" y="214" width="86" height="56" stroke-width="3"/><g stroke-width=".6" opacity=".8">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${58+i*7.8} 214V270"/>`).join("")}${[1,2,3,4,5,6].map(i=>`<path d="M58 ${214+i*8}H144"/>`).join("")}</g></g>
+<circle cx="100" cy="330" r="17" fill="#fff"/><path d="M100 323L106 327.5L104 334.5H96L94 327.5Z" fill="#3a3a3a"/><g stroke="#3a3a3a" stroke-width="1"><path d="M100 323V314M106 327.5L114 325M104 334.5L109 342M96 334.5L91 342M94 327.5L86 325"/></g>`},
+{id:"hockey",cat:"sports",n:["Hockey","Hockey"],a:()=>wash("#f2f6fa",[[150,110,70,"#bcd6ec"],[40,60,60,"#ffffff"],[60,200,40,"#dce8f4"]])+
+ `<rect y="230" width="200" height="170" fill="#eef4fb"/><path d="M0 232H200" stroke="#d4dee8" stroke-width="2"/><path d="M0 254H200M0 316H200" stroke="#d8605a" stroke-width="1.6" opacity=".8"/><path d="M0 284H200" stroke="#7aa0d0" stroke-width="2.4"/><circle cx="100" cy="300" r="22" fill="none" stroke="#7aa0d0" stroke-width="1.2"/>
+<g stroke-linecap="round"><path d="M58 236L134 330" stroke="#b07a4a" stroke-width="5"/><path d="M142 236L66 330" stroke="#b07a4a" stroke-width="5"/><path d="M134 330Q140 338 160 334" stroke="#3d4652" stroke-width="6" fill="none"/><path d="M66 330Q60 338 40 334" stroke="#3d4652" stroke-width="6" fill="none"/></g>
+<ellipse cx="100" cy="350" rx="12" ry="4" fill="#2a3038"/><rect x="88" y="346" width="24" height="4" fill="#2a3038"/><ellipse cx="100" cy="346" rx="12" ry="4" fill="#3d4652"/>`},
+/* ---------- Motorsports ---------- */
+{id:"drag",cat:"motor",n:["Drag strip","Pista de arrancones"],a:()=>wash("#f7decd",[[40,140,60,"#f2b6a6"],[110,230,70,"#c9a8d4"],[160,60,60,"#fbe8d0"]])+
+ `<rect y="300" width="200" height="100" fill="#b3a8b0"/><path d="M84 300H116L170 400H30Z" fill="#a49aa4"/><g stroke="#fff" stroke-width="1.8">${[0,1,2,3].map(i=>`<path d="M100 ${306+i*24}V${318+i*24}"/>`).join("")}</g>
+<rect x="164" y="244" width="2.4" height="60" fill="#5c5560"/><rect x="155" y="212" width="20" height="44" rx="3" fill="#3f3a42"/>${[0,1,2,3].map(i=>`<circle cx="161" cy="${219+i*10}" r="3" fill="${i<3?"#f2c04a":"#6ed07a"}"/><circle cx="169" cy="${219+i*10}" r="3" fill="${i<3?"#f2c04a":"#6ed07a"}"/>`).join("")}
+<g transform="translate(-30 -150) scale(1.3)"><path d="M40 352L148 350Q160 352 150 356L44 360Z" fill="#d45a48"/><path d="M26 320H52V326H40L38 344H36L34 326H26Z" fill="#3f3a42"/><path d="M60 346L70 340H78L80 350Z" fill="#3f3a42"/><circle cx="44" cy="358" r="14" fill="#3a3540"/><circle cx="44" cy="358" r="5" fill="#9a94a0"/><circle cx="144" cy="360" r="5" fill="#3a3540"/></g>`},
+{id:"motocross",cat:"motor",n:["Motocross","Motocross"],a:()=>wash("#fbe6cc",[[150,150,70,"#f0a868"],[40,50,60,"#fdf2e0"],[50,250,50,"#f6c8a0"]])+
+ `<path d="M0 360Q40 340 70 290Q90 260 110 300Q140 350 200 340V400H0Z" fill="#c88a5a"/><path d="M0 380Q100 366 200 376V400H0Z" fill="#b57a4c"/>
+<g transform="rotate(-14 104 196)" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#3d3a40" stroke-width="3.6"><circle cx="80" cy="212" r="13"/><circle cx="130" cy="212" r="13"/></g>
+<g fill="none" stroke="#e8763c" stroke-width="3.4"><path d="M80 212L98 194H116L130 212"/><path d="M116 194L112 186"/></g><path d="M96 190H118L114 196H98Z" fill="#e8763c"/>
+<path d="M100 188L96 164L110 158" fill="none" stroke="#3a62a8" stroke-width="5"/><path d="M100 188L114 196L116 206" fill="none" stroke="#3a62a8" stroke-width="4.5"/><path d="M105 168L115 178L118 184" fill="none" stroke="#3a62a8" stroke-width="3.5"/><circle cx="96" cy="154" r="7" fill="#fff"/><path d="M96 150H104" stroke="#3a62a8" stroke-width="2"/></g>`},
+{id:"openwheel",cat:"motor",n:["Open-wheel race car","Auto de carreras"],a:()=>wash("#e2e8f2",[[50,120,70,"#c4d2ee"],[160,70,60,"#f9f2dc"],[140,220,50,"#d6deee"]])+
+ `<rect y="278" width="200" height="26" fill="#a6c88e"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${i*20}" y="302" width="10" height="5" fill="#d8605a"/><rect x="${i*20+10}" y="302" width="10" height="5" fill="#fff"/>`).join("")}<rect y="307" width="200" height="70" fill="#8e939c"/><path d="M0 372H200" stroke="#fff" stroke-width="1.6"/>
+<path d="M38 352L60 338H90L104 328H120L130 338L176 344L184 352Z" fill="#4a7ac8"/><rect x="26" y="322" width="20" height="6" fill="#2e3440"/><path d="M34 328V340" stroke="#2e3440" stroke-width="3"/><circle cx="114" cy="326" r="5" fill="#f2c04a"/><path d="M80 342H100M140 344H156" stroke="#fff" stroke-width="1.4"/>
+<circle cx="56" cy="354" r="11" fill="#2e3440"/><circle cx="56" cy="354" r="4" fill="#b8c0cc"/><circle cx="158" cy="356" r="9" fill="#2e3440"/><circle cx="158" cy="356" r="3.4" fill="#b8c0cc"/><rect x="174" y="350" width="16" height="4" fill="#2e3440"/>`},
+{id:"flags",cat:"motor",n:["Checkered flags","Banderas a cuadros"],a:()=>wash("#eceef2",[[150,140,70,"#c6cad8"],[40,60,60,"#ffffff"],[60,260,50,"#dcdfe8"]])+
+ `<g stroke="#7d6a58" stroke-width="2.6" stroke-linecap="round"><path d="M72 196L112 380"/><path d="M128 196L88 380"/></g>
+<path d="M72 200Q50 190 26 204L30 246Q52 234 80 240Z" fill="url(#bgchk)" stroke="#2a2a2e" stroke-width=".8"/><path d="M128 200Q150 190 174 204L170 246Q148 234 120 240Z" fill="url(#bgchk)" stroke="#2a2a2e" stroke-width=".8"/>`},
+/* ---------- Animals ---------- */
+{id:"deer",cat:"animals",n:["Deer at dawn","Venado al amanecer"],a:()=>wash("#f6e4cc",[[40,130,60,"#e8c098"],[140,230,60,"#c8c4a0"],[160,60,60,"#fbf0dc"]])+
+ `<path d="M0 330Q100 312 200 326V400H0Z" fill="#c8aa84"/>`+blades(40,23,400,14,46,["#a98a5e","#8e7450","#b89a6c"],2.4)+
+ `<g fill="#8a5e40"><ellipse cx="104" cy="276" rx="30" ry="13"/><rect x="80" y="282" width="5" height="44" rx="2"/><rect x="92" y="284" width="5" height="40" rx="2"/><rect x="112" y="284" width="5" height="40" rx="2"/><rect x="124" y="282" width="5" height="44" rx="2"/>
+<path d="M124 270L138 232L148 236L134 276Z"/><ellipse cx="148" cy="232" rx="11" ry="6" transform="rotate(14 148 232)"/><ellipse cx="138" cy="224" rx="4" ry="2" transform="rotate(-30 138 224)"/></g><ellipse cx="76" cy="270" rx="4" ry="3" fill="#f4ecdc"/>
+<g fill="none" stroke="#7a5038" stroke-width="1.6" stroke-linecap="round"><path d="M142 226Q138 212 132 204M137 214L130 210M140 220L134 218"/><path d="M146 226Q150 210 158 202M150 214L158 212M148 220L155 220"/></g>`},
+{id:"horse",cat:"animals",n:["Horse in the field","Caballo en el campo"],a:()=>wash("#eef0d6",[[50,60,60,"#fbf9e4"],[150,180,70,"#c8d4a0"],[50,240,50,"#dfe6be"]])+
+ `<path d="M0 314Q100 300 200 312V400H0Z" fill="#9cb56c"/><g stroke="#e0d6c0" stroke-width="2.4"><path d="M0 302H200M0 318H200"/></g><g fill="#d6ccb4">${[14,70,140,192].map(x=>`<rect x="${x}" y="294" width="4" height="34"/>`).join("")}</g>`+blades(50,31,400,14,44,["#7f9a54","#93ad62","#6e8a4a"],2.4)+
+ `<g fill="#7a5038"><ellipse cx="88" cy="312" rx="38" ry="18"/><rect x="58" y="318" width="7" height="50" rx="3"/><rect x="72" y="320" width="7" height="48" rx="3"/><rect x="100" y="320" width="7" height="48" rx="3"/><rect x="114" y="318" width="7" height="50" rx="3"/>
+<path d="M110 304L130 262L144 266L126 316Z"/><ellipse cx="146" cy="268" rx="15" ry="8" transform="rotate(32 146 268)"/><path d="M130 254L134 246L136 258Z"/></g><path d="M128 256Q114 274 112 300" fill="none" stroke="#4e3020" stroke-width="5" stroke-linecap="round"/><path d="M52 304Q38 316 44 346" fill="none" stroke="#4e3020" stroke-width="5" stroke-linecap="round"/>`},
+{id:"fox",cat:"animals",n:["Fox in the snow","Zorro en la nieve"],a:()=>wash("#eef2f8",[[40,140,60,"#c6d6ea"],[150,260,60,"#fbe6d6"],[160,60,60,"#ffffff"]])+snow(60,41)+
+ `<path d="M0 332Q100 316 200 330V400H0Z" fill="#fff"/><path d="M112 338Q160 344 168 314Q172 300 160 302Q156 324 120 322Z" fill="#e08848"/><path d="M160 302Q172 300 168 314Q164 306 160 302Z" fill="#fff"/>
+<path d="M78 340Q76 300 90 288H110Q124 300 122 340Z" fill="#e08848"/><path d="M92 340Q92 306 100 296Q108 306 108 340Z" fill="#fbf6ee"/><rect x="88" y="326" width="4" height="16" rx="2" fill="#4a3428"/><rect x="108" y="326" width="4" height="16" rx="2" fill="#4a3428"/>
+<path d="M84 268L100 296L116 268L112 256L106 266H94L88 256Z" fill="#e08848"/><path d="M92 280L100 296L108 280Z" fill="#fbf6ee"/><circle cx="94" cy="274" r="1.6" fill="#3a2a22"/><circle cx="106" cy="274" r="1.6" fill="#3a2a22"/><circle cx="100" cy="294" r="1.8" fill="#3a2a22"/>`},
+{id:"songbird",cat:"animals",n:["Songbird","Pájaro cantor"],a:()=>wash("#f7e2e4",[[150,130,70,"#f0b6c2"],[40,60,60,"#fdf2f2"],[60,260,50,"#f4d0d6"]])+
+ `<path d="M-4 318Q40 304 80 312Q120 322 150 300Q170 288 206 292" fill="none" stroke="#7a5a48" stroke-width="4" stroke-linecap="round"/><path d="M60 310Q50 294 40 288M150 300Q160 316 172 326" fill="none" stroke="#7a5a48" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="46" cy="322" rx="7" ry="3" fill="#9ab07e" transform="rotate(20 46 322)"/><ellipse cx="138" cy="292" rx="7" ry="3" fill="#9ab07e" transform="rotate(-20 138 292)"/>`+flower(24,306,8,"#fff","#e8a0b0")+flower(70,322,7,"#fbd4de","#e88aa0")+flower(160,284,8,"#fff","#e8a0b0")+flower(176,330,7,"#fbd4de","#e88aa0")+
+ `<path d="M84 302L60 318L66 322L90 310Z" fill="#a83838"/><ellipse cx="104" cy="296" rx="20" ry="13" fill="#d04848"/><circle cx="118" cy="284" r="9" fill="#d04848"/><path d="M112 278L116 266L122 278Z" fill="#d04848"/><path d="M126 282L134 286L126 288Z" fill="#f0a040"/><path d="M120 280L127 284L121 289Z" fill="#3a2a2a"/><circle cx="120" cy="282" r="1.5" fill="#fff"/><path d="M92 294Q102 286 112 300Q100 304 92 294Z" fill="#a83838"/><path d="M100 308V314M108 308V314" stroke="#7a5a48" stroke-width="1.4"/>`},
+{id:"butterfly",cat:"animals",n:["Butterfly","Mariposa"],a:()=>wash("#eceaf8",[[40,120,60,"#c6d0f0"],[160,240,60,"#f8dae4"],[160,60,60,"#ffffff"]])+
+ `<g transform="rotate(-12 110 220)"><ellipse cx="86" cy="208" rx="30" ry="18" fill="#7a9ad8" transform="rotate(-24 86 208)"/><ellipse cx="136" cy="204" rx="30" ry="18" fill="#7a9ad8" transform="rotate(24 136 204)"/><ellipse cx="94" cy="234" rx="20" ry="13" fill="#9ab4e4" transform="rotate(28 94 234)"/><ellipse cx="128" cy="232" rx="20" ry="13" fill="#9ab4e4" transform="rotate(-28 128 232)"/>
+<g fill="#fff"><circle cx="72" cy="202" r="3.4"/><circle cx="148" cy="198" r="3.4"/><circle cx="92" cy="238" r="2.6"/><circle cx="130" cy="236" r="2.6"/></g><ellipse cx="111" cy="220" rx="3.4" ry="22" fill="#3d3a50"/><path d="M110 200Q104 186 96 182M112 200Q118 186 126 182" fill="none" stroke="#3d3a50" stroke-width="1.2"/></g>
+<g stroke="#8aa878" stroke-width="1.4" fill="none"><path d="M46 400Q44 360 48 338"/><path d="M100 400V362"/><path d="M160 400Q162 372 158 352"/></g>`+flower(48,334,10,"#f4a4b8","#e8a040")+flower(100,358,7,"#f0a0b4","#e8a040")+flower(158,348,9,"#f8c0cc","#e8a040")}];
+const BGCATS=[["nature","Nature","Naturaleza"],["sports","Sports","Deportes"],["motor","Motorsports","Automovilismo"],["animals","Animals","Animales"]];
+const bgArt={};const bgSvg=id=>{const b=BGS.find(x=>x.id===id);if(!b)return "";return `<svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${bgArt[id]||(bgArt[id]=b.a())}</svg>`};
+let bgCat=null,bgBusy=false;
+function applyBg(){const l=$("#bgl"),b=BGS.find(x=>x.id===S.bg);l.innerHTML=b?bgSvg(b.id):"";l.hidden=!b;
+  document.documentElement.style.setProperty("--bgo",((100-(+S.bgT||65))/100).toFixed(2))}
+const bgName=b=>L(b.n[0],b.n[1]);
+const bgCards=c=>`<div class="bgcards">${BGS.filter(b=>b.cat===c).map(b=>`<button class="bgc${b.id===S.bg?" on":""}" data-bg="${b.id}" aria-pressed="${b.id===S.bg}"><span class="bgth">${bgSvg(b.id)}</span>${bgName(b)}</button>`).join("")}</div>`;
+function bgCur(){const b=BGS.find(x=>x.id===S.bg);return `<div class="card bgcur" id="bgcur"><span class="bgth">${b?bgSvg(b.id):""}</span><div class="t"><b>${b?bgName(b):L("No background scene","Sin escena de fondo")}</b><span class="muted small" style="display:block">${b?L(BGCATS.find(c=>c[0]===b.cat)[1],BGCATS.find(c=>c[0]===b.cat)[2]):L("Pick a category below","Elige una categoría abajo")}</span></div>${b?`<button class="chip2" data-bg="">${L("Remove","Quitar")}</button>`:""}</div>`}
+function bgSection(){return `<h2 style="font-size:.9rem;margin-top:18px" class="muted">${L("BACKGROUND","FONDO")}</h2>${bgCur()}
+  <div class="bgtabs" id="bgtabs" role="tablist">${BGCATS.map(([k,e,s])=>`<button class="chip2 bgtab${bgCat===k?" on":""}" role="tab" aria-expanded="${bgCat===k}" data-bgcat="${k}">${L(e,s)}<span class="n">${BGS.filter(b=>b.cat===k).length}</span><span class="cv">▾</span></button>`).join("")}</div>
+  <div class="bgtray" id="bgtray">${bgCat?bgCards(bgCat):""}</div>
+  <label class="bgrl" for="bgop"><span>${L("Transparency","Transparencia")}</span><b id="bgtv">${S.bgT}%</b></label>
+  <input type="range" class="bgrange" id="bgop" min="30" max="95" step="5" value="${S.bgT}" aria-label="${L("Background transparency","Transparencia del fondo")}">`}
+function bgTabs(){document.querySelectorAll(".bgtab").forEach(t=>{const on=t.dataset.bgcat===bgCat;t.classList.toggle("on",on);t.setAttribute("aria-expanded",on)})}
+/* Tray pops open under the tabs and the sample cards slide down from under them; on close they slide back up and the tray folds away */
+function bgOpen(c){const tr=$("#bgtray");if(!tr)return;bgCat=c;bgTabs();tr.innerHTML=bgCards(c);if(RM.matches||!tr.animate)return;
+  const h=tr.scrollHeight;tr.animate([{height:"0px"},{height:h+"px"}],{duration:480,easing:"cubic-bezier(.34,1.3,.64,1)"});
+  tr.querySelectorAll(".bgc").forEach((el,i)=>el.animate([{transform:"translateY(-120%)",opacity:0},{transform:"none",opacity:1}],{duration:520,delay:60+i*45,easing:"cubic-bezier(.34,1.45,.64,1)",fill:"backwards"}))}
+function bgClose(then){const tr=$("#bgtray");bgCat=null;bgTabs();if(!tr||!tr.firstChild){then&&then();return}
+  const done=()=>{tr.innerHTML="";bgBusy=false;then&&then()};if(RM.matches||!tr.animate){done();return}
+  bgBusy=true;const cs=[...tr.querySelectorAll(".bgc")],h=tr.offsetHeight;
+  cs.forEach((el,i)=>el.animate([{transform:"none",opacity:1},{transform:"translateY(-120%)",opacity:0}],{duration:260,delay:(cs.length-1-i)*22,easing:"ease-in",fill:"forwards"}));
+  tr.animate([{height:h+"px"},{height:"0px"}],{duration:300,delay:120+cs.length*12,easing:"ease-in",fill:"forwards"}).onfinish=done}
+document.addEventListener("input",e=>{if(e.target.id!=="bgop")return;S.bgT=+e.target.value;save();applyBg();const v=$("#bgtv");if(v)v.textContent=S.bgT+"%"});
 const HELP=[["search","Finding a recipe","Pick a category (Kitchen, Bathroom, Glass and mirrors and so on) to see its recipes, or type in the search box: a surface, a stain, an ingredient or a number like 112. Tap a recipe to open it."],
  ["about","What the labels mean","CLEANS ONLY removes dirt, grease and odor, with no germ-kill claim. SANITIZE reduces germs to safe levels using a published public-health method. DISINFECT kills most germs when made exactly as written. Clean first, then sanitize or disinfect."],
  ["recipes","Reading a recipe","Each recipe lists ingredients with amounts, how to prepare it, how to apply it, its limits (surfaces and materials to avoid), and storage. Read the limits before you start, and test a hidden spot."],
  ["pantry","What can I make?","Tick what's in your cupboard. Water is always assumed. Recipes you can make now, and ones that need just one more item, are sorted into categories with a count on each. Tap a category to see them. Ticking ammonia shows a warning first: no recipe here uses it, and it must never meet bleach."],
  ["safety","Safety","The first time you open the app you'll be asked to read the Safety page and accept it. Never mix bleach with anything but water. Use one product at a time and rinse between products. The Safety tab has the never-mix chart, bleach dilutions and emergency numbers."],
  ["saved","Saving and printing","Tap ♡ on a recipe to keep it in Saved. Use Print label to print the recipe for the bottle."],
- ["settings","Settings and color themes","Tap the gear at the top right. Pick one of 8 color themes: VYBEON or the 7 VYBEON ONE swatches. Icons switch to glow tiles on dark themes and light chips on light themes. Settings also has Language, Report a problem and About."],
+ ["settings","Settings and color themes","Tap the gear at the top right. Pick one of 8 color themes: VYBEON or the 7 VYBEON ONE swatches. Icons switch to glow tiles on dark themes and light chips on light themes. Settings also has Background scenes, Language, Report a problem and About."],
  ["nevermix","Reporting a problem","Use Report a problem in Settings, or the button at the bottom of any recipe. Pick a problem type, describe it, and tap Send: it goes straight to the VYBEON team from inside the app, with no mail app or account needed. If sending fails, tap Copy report text and paste it to us. Don't include personal details."],
  ["settings","Language","Tap the gear, then pick English or Español under Language. The whole app switches, including every recipe and the safety warnings. Your choice is saved on this device."],
  ["install","Install and offline","Add it to your Home Screen to open it like an app: in Safari tap Share, then Add to Home Screen; in Chrome tap ⋮, then Install app. After your first visit it works without a signal."],
  ["about","Costs and savings","Each recipe shows about what it costs to make and what the store-bought product it replaces costs for the same amount. Tap “I made this” to add the difference to the savings card on the Recipes page. Prices are typical US prices and only estimates. Reset savings is in Settings."],
  ["print","Printing a recipe","Open a recipe and tap Print this recipe at the bottom. Tape it to the bottle, or keep it with your supplies."],
- ["data","Your data","Saved recipes, your cupboard list, your savings, your theme, your language and your safety acceptance stay in this browser on this device. Nothing is sent anywhere."]];
+ ["settings","Background scenes","Tap the gear, then pick a category under Background: Nature, Sports, Motorsports or Animals. The samples slide down; tap one to use it and the tray closes. Drag the Transparency slider to make the scene fainter or stronger behind the app. Tap Remove to go back to a plain background."],
+ ["data","Your data","Saved recipes, your cupboard list, your savings, your theme, your background, your language and your safety acceptance stay in this browser on this device. Nothing is sent anywhere."]];
 /* Spanish (MAKE-031). L(en,es) picks the text for the chosen language; S.lang is "en" (default) or "es". */
 const L=(e,s)=>S.lang==="es"?s:e;
-const CHANGES_ES=[["1.5.0","Toda la app en español: recetas, advertencias de seguridad, tabla de lo que nunca se mezcla, Ayuda y Acerca de. Elige English o Español en Ajustes"],["1.4.3","Íconos y etiquetas más grandes y fáciles de ver en la barra inferior, que ahora es sólida para que la lista ya no se vea a través"],["1.4.2","Nuevo ícono de la app: una gota VYBEON brillante con una hoja, para tu pantalla de inicio y la pestaña del navegador"],["1.4.1","Los reportes ahora usan la clave de correo de DIY Cleaners"],["1.4.0","Reportar un problema ahora se envía directo al equipo VYBEON desde la app (sin app de correo), con tipo de problema y la opción Copiar texto del reporte"],["1.3.2","El correo de Reportar un problema ahora usa el asunto \"Cleaners\""],["1.3.1","Reportar un problema ahora envía un correo al equipo VYBEON en lugar de un issue de GitHub"],["1.3.0","Costos y ahorros: lo que cuesta hacer cada receta junto al producto de tienda, un total de ahorros y precios en la lista de ingredientes. Encabezado Hazlo tú mismo, aviso para la pantalla de inicio y botón para imprimir al final de cada receta"],["1.2.0","Nuevos íconos y barra de título, Ajustes con 8 temas de color, advertencia de seguridad que se acepta al abrir por primera vez, ¿Qué puedo hacer? ordenado por categoría, amoníaco con su propia advertencia, Reportar un problema, barra de pestañas de vidrio líquido"],["1.1.1","Las recetas se abren por categoría; ya no está la lista de todas las recetas y volvió el aviso de lo que nunca se mezcla"],["1.1.0","269 recetas: las 250 del libro VYBEON Clean unidas con la biblioteca (24 duplicadas combinadas, 1 excluida), estilo VYBEON, Acerca de y Ayuda"],["1.0.0","Primera versión: 44 recetas, pestaña de seguridad, ¿Qué puedo hacer?"]];
+const CHANGES_ES=[["1.6.0","Fondos con escenas: 24 fondos ilustrados suaves en Naturaleza, Deportes, Automovilismo y Animales, con un control de Transparencia. Están en Ajustes"],["1.5.0","Toda la app en español: recetas, advertencias de seguridad, tabla de lo que nunca se mezcla, Ayuda y Acerca de. Elige English o Español en Ajustes"],["1.4.3","Íconos y etiquetas más grandes y fáciles de ver en la barra inferior, que ahora es sólida para que la lista ya no se vea a través"],["1.4.2","Nuevo ícono de la app: una gota VYBEON brillante con una hoja, para tu pantalla de inicio y la pestaña del navegador"],["1.4.1","Los reportes ahora usan la clave de correo de DIY Cleaners"],["1.4.0","Reportar un problema ahora se envía directo al equipo VYBEON desde la app (sin app de correo), con tipo de problema y la opción Copiar texto del reporte"],["1.3.2","El correo de Reportar un problema ahora usa el asunto \"Cleaners\""],["1.3.1","Reportar un problema ahora envía un correo al equipo VYBEON en lugar de un issue de GitHub"],["1.3.0","Costos y ahorros: lo que cuesta hacer cada receta junto al producto de tienda, un total de ahorros y precios en la lista de ingredientes. Encabezado Hazlo tú mismo, aviso para la pantalla de inicio y botón para imprimir al final de cada receta"],["1.2.0","Nuevos íconos y barra de título, Ajustes con 8 temas de color, advertencia de seguridad que se acepta al abrir por primera vez, ¿Qué puedo hacer? ordenado por categoría, amoníaco con su propia advertencia, Reportar un problema, barra de pestañas de vidrio líquido"],["1.1.1","Las recetas se abren por categoría; ya no está la lista de todas las recetas y volvió el aviso de lo que nunca se mezcla"],["1.1.0","269 recetas: las 250 del libro VYBEON Clean unidas con la biblioteca (24 duplicadas combinadas, 1 excluida), estilo VYBEON, Acerca de y Ayuda"],["1.0.0","Primera versión: 44 recetas, pestaña de seguridad, ¿Qué puedo hacer?"]];
 const GERM_ES={disinfects:["DESINFECTA","Elimina la mayoría de los gérmenes si se prepara y se usa exactamente como está escrito: una dilución de cloro de salud pública con su tiempo de contacto completo, con la superficie mojada, sobre una superficie que limpiaste primero."],
  sanitizes:["HIGIENIZA","Reduce los gérmenes a niveles seguros con un método publicado de salud pública (dilución de cloro, hervido, o lavado y secado con calor)."],
  cleans:["SOLO LIMPIA","Quita la suciedad, la grasa y los olores. No promete eliminar gérmenes. Cuando alguien esté enfermo, sigue con una receta marcada Higieniza o Desinfecta."],
@@ -201,9 +352,10 @@ const HELP_ES=[["search","Buscar una receta","Elige una categoría (Cocina, Bañ
  ["install","Instalar y usar sin conexión","Agrégala a tu pantalla de inicio para abrirla como una app: en Safari toca Compartir y luego Agregar a inicio; en Chrome toca ⋮ y luego Instalar app. Después de tu primera visita, funciona sin señal."],
  ["about","Costos y ahorros","Cada receta muestra más o menos cuánto cuesta hacerla y cuánto cuesta la misma cantidad del producto de tienda que reemplaza. Toca “La hice” para sumar la diferencia a la tarjeta de ahorros en la página de Recetas. Los precios son típicos de EE. UU. y solo son estimaciones. Reiniciar ahorros está en Ajustes."],
  ["print","Imprimir una receta","Abre una receta y toca Imprimir esta receta al final. Pégala en la botella o guárdala con tus materiales."],
- ["data","Tus datos","Las recetas guardadas, tu lista de la alacena, tus ahorros, tu tema, tu idioma y tu aceptación de seguridad se quedan en este navegador, en este dispositivo. No se envía nada a ningún lado."]];
+ ["settings","Fondos con escenas","Toca el engrane y elige una categoría en Fondo: Naturaleza, Deportes, Automovilismo o Animales. Las muestras se deslizan hacia abajo; toca una para usarla y la bandeja se cierra. Mueve el control de Transparencia para que la escena se vea más suave o más fuerte detrás de la app. Toca Quitar para volver a un fondo liso."],
+ ["data","Tus datos","Las recetas guardadas, tu lista de la alacena, tus ahorros, tu tema, tu fondo, tu idioma y tu aceptación de seguridad se quedan en este navegador, en este dispositivo. No se envía nada a ningún lado."]];
 const RTYPES_ES=["La receta está mal o no es segura","Algo no funciona","Es difícil de usar o confuso","Sugerencia","Otro"];
-const KEY="diy-cleaning-v1";let S={saved:[],have:[],theme:"vybeon",accepted:null,made:{n:0,saved:0},noBanner:false,lang:"en"};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const KEY="diy-cleaning-v1";let S={saved:[],have:[],theme:"vybeon",accepted:null,made:{n:0,saved:0},noBanner:false,lang:"en",bg:"",bgT:65};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let D=null,D_EN=null,D_ES=null,tab="recipes",cat=null,q="",open=null,limit=60,pc=null,gate=S.accepted?null:"popup";
 let reportCtx=null,reportType="",reportFrom="#recipes";
@@ -358,6 +510,7 @@ function settings(){return `<h2 style="margin-top:6px">${L("Settings","Ajustes")
   <div class="chips2" role="radiogroup" aria-label="Language / Idioma">${[["en","English"],["es","Español"]].map(([k,n])=>`<button class="chip2${S.lang===k?" on":""}" role="radio" aria-checked="${S.lang===k}" data-lang="${k}" lang="${k}">${n}</button>`).join("")}</div>
   <h2 style="font-size:.9rem;margin-top:18px" class="muted">${L("COLOR THEME","TEMA DE COLOR")}</h2>
   <div class="themes" id="themes"><div class="bub"></div>${THEMES.map(t=>`<button class="th${t.id===S.theme?" on":""}" data-theme="${t.id}"><span class="sw">${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${t.name}</b><span class="muted small" style="margin-top:-4px">${t.mode==="dark"?L("Dark","Oscuro"):L("Light","Claro")}</span></button>`).join("")}</div>
+  ${bgSection()}
   <h2 style="font-size:.9rem;margin-top:18px" class="muted">${L("MORE","MÁS")}</h2>
   ${row("help",L("Help","Ayuda"),L("How each part of the app works","Cómo funciona cada parte de la app"),'data-tab="help"')}
   ${row("nevermix",L("Report a problem","Reportar un problema"),L("Sends it straight to the VYBEON team","Llega directo al equipo VYBEON"),'data-report=""')}
@@ -453,7 +606,7 @@ function draw(){
 }
 function go(hash){history.pushState({},"",hash);fromHash();scrollTo(0,0)}
 document.addEventListener("click",e=>{
-  const k=e.target.closest("[data-open],[data-tab],[data-cat],[data-pc],[data-back],[data-fav],[data-more],[data-theme],[data-gate-ok],[data-gate-again],[data-accept],[data-decline],[data-amm],[data-made],[data-nobanner],[data-showbanner],[data-install],[data-reset],[data-report],[data-report-back],[data-rtype],[data-rsend],[data-rcopy],[data-lang]");if(!k)return;const d=k.dataset;
+  const k=e.target.closest("[data-open],[data-tab],[data-cat],[data-pc],[data-back],[data-fav],[data-more],[data-theme],[data-gate-ok],[data-gate-again],[data-accept],[data-decline],[data-amm],[data-made],[data-nobanner],[data-showbanner],[data-install],[data-reset],[data-report],[data-report-back],[data-rtype],[data-rsend],[data-rcopy],[data-lang],[data-bg],[data-bgcat]");if(!k)return;const d=k.dataset;
   if(d.lang){setLang(d.lang);return}
   if(d.gateOk!==undefined){gate="safety";go("#safety");return}
   if(d.gateAgain!==undefined){gate="popup";overlay();return}
@@ -478,6 +631,9 @@ document.addEventListener("click",e=>{
   if(d.pc!==undefined){if(d.pc)drop(k,e);pc=d.pc||null;setTimeout(()=>{draw();scrollTo(0,0)},d.pc?140:0);return}
   if(d.more!==undefined){limit+=60;$("#list").innerHTML=listHTML();return}
   if(d.back!==undefined){go("#"+tab);return}
+  if(d.bgcat){if(bgBusy)return;const c=d.bgcat;if(bgCat===c)bgClose();else if(bgCat)bgClose(()=>bgOpen(c));else bgOpen(c);return}
+  if(d.bg!==undefined){S.bg=d.bg;save();applyBg();const cur=$("#bgcur");if(cur)cur.outerHTML=bgCur();
+    document.querySelectorAll(".bgc").forEach(b=>{const on=b.dataset.bg===S.bg;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});if(d.bg&&bgCat)setTimeout(()=>bgClose(),380);return}
   if(d.theme){S.theme=d.theme;save();applyTheme();document.querySelectorAll(".th").forEach(b=>b.classList.toggle("on",b.dataset.theme===S.theme));bubbles();return}
   if(d.made){const r=D.recipes.find(x=>x.no===+d.made),sv=Math.max(0,r.store-r.cost);S.made={n:(S.made?.n||0)+1,saved:Math.round(((S.made?.saved||0)+sv)*100)/100};save();
     k.textContent=L(`Added ${usd(sv)} · total ${usd(S.made.saved)}`,`Se sumaron ${usd(sv)} · total ${usd(S.made.saved)}`);k.disabled=true;setTimeout(()=>{k.disabled=false;k.textContent=L(`I made this · add ${usd(sv)} to my savings`,`La hice · sumar ${usd(sv)} a mis ahorros`)},2200);return}
@@ -510,7 +666,7 @@ function loadES(){return D_ES?Promise.resolve(D_ES):fetch("data/recipes.es.json"
 function setLang(l){if(l!=="es")l="en";S.lang=l;save();staticText();
   if(!D_EN){overlay();return}
   (l==="es"?loadES():Promise.resolve(D_EN)).then(d=>{D=d;document.querySelectorAll(".bub").forEach(b=>b._p=null);draw()}).catch(()=>{S.lang="en";save();staticText();D=D_EN;draw()})}
-applyTheme();staticText();hydrate();overlay();
+applyTheme();applyBg();staticText();hydrate();overlay();
 fetch("data/recipes.json").then(r=>r.json()).then(j=>{D_EN=j;
   D_EN.recipes.forEach(r=>{r.needs=PANTRY.filter(([k,,re])=>r.ing.some(i=>!/optional/i.test(i)&&re.test(i.toLowerCase()))).map(p=>p[0])});
   S.saved=(S.saved||[]).filter(x=>typeof x==="number");

@@ -8,6 +8,9 @@
 ## 🟡 Hold
 
 ## 🟣 Done
+### 1.6.0 · build 2026.12.08-1
+- [x] MAKE-033 · Background scenes: 24 original soft illustrated backgrounds (Nature: Meadow grass, Rose silk, Desert, Mountains, Snowy pines, Chapel in the hills, Ocean view, Lavender fields, Leaf shadow, Palm & peach; Sports: Basketball, Football, Golf green, Soccer, Hockey; Motorsports: Drag strip, Motocross, Open-wheel race car, Checkered flags; Animals: Deer at dawn, Horse in the field, Fox in the snow, Songbird, Butterfly) shown lightly transparent behind the app, Transparency slider (30–95%, default 65%), Remove for a plain background; picker in Settings with tabbed categories that pop open and fold back once a scene is picked, sample cards slide down from under the tabs; Spanish names and Help; saved on the device (screens: design/release-1.6.0/ in project files) · UI · M · added 2026-12-08
+
 ### 1.5.0 · build 2026.11.27-2
 - [x] MAKE-031 · Spanish: whole app translated (UI, all 269 recipes in data/recipes.es.json, safety warnings, never-mix chart, bleach dilutions, safety gate and ammonia popups, Help, About, What's new); English / Español picker in Settings and on the first-open safety popup, saved on the device, default English; accent-insensitive search; reports still arrive with the English recipe name plus the reader's language · i18n · L · added 2026-11-27
 
