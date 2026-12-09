@@ -13,6 +13,7 @@
 - [ ] MAKE-042 · "Make again" reminders: "made on" date per batch and a nudge when its use-by window ends (not seen in competitors) · Feature · M · added 2026-12-09
 - [ ] MAKE-043 · Impact tracker: plastic bottles and chemicals avoided, next to money saved (seen in Plastnofy) · Feature · M · added 2026-12-09
 - [ ] MAKE-044 · Ratings and notes on recipes, e.g. "worked great on grout" (common in recipe apps) · Feature · S · added 2026-12-09
+- [ ] MAKE-045 · Search by store product: type a store-bought product (e.g. "glass cleaner", "Windex") and see the DIY recipes that replace it, using each recipe's "replaces" field; lighter alternative to barcode scanning · Feature · S · added 2026-12-09
 
 ## 🟡 Hold
 
@@ -88,4 +89,4 @@
 - MAKE-002 · Recipe library built into VYBEON-make v1.4.0 · UI — wrong repo, overwrote an existing app; reverted (commit df9fb8b)
 
 ---
-Next free ID: MAKE-045
+Next free ID: MAKE-046
