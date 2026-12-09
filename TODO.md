@@ -9,10 +9,23 @@
 ## 🟡 Hold
 
 ## 🟣 Done
-### 1.7.2 · build 2026.12.08-4
+### DIY Cleaners 1.8.0 · build 2026.12.09-1
+- [x] MAKE-036 · Add your own recipes: My stuff → My recipes → Write a new recipe, or "Make my own version" on any recipe; edit and delete; every save runs a never-mix check (bleach + acid/ammonia/alcohol/peroxide, peroxide + vinegar, anything + drain cleaner, English and Spanish words) and an unsafe mix can't be saved; own recipes show in search, categories and What can I make?, marked MY RECIPE, no germ-kill claim · Feature · M · added 2026-12-09
+- [x] MAKE-037 · Share a recipe: Share this recipe (phone share sheet, or copies text + link), Copy link, Print or save PDF; sharing your own recipe sends a link that opens an import screen in DIY Cleaners (never-mix checked again before it can be saved) · Feature · S · added 2026-12-09
+- [x] MAKE-038 · Shopping list: "Add missing to my shopping list" on each recipe, combined across recipes with typical prices and an estimated total, add your own items, tick and "Bought" moves items into your cupboard, share or copy the list; link at the top of What can I make? · Feature · M · added 2026-12-09
+- [x] MAKE-039 · Batch size scaler: ½×, 1×, 2×, 3× or a bottle size (8 oz, 16 oz, 32 oz, 1 gal or your own); amounts recalculated with tidy fractions and unit changes (tsp ↔ Tbsp ↔ cups ↔ quarts ↔ gallons, English and Spanish), drops rounded, cost and savings scale too · Feature · M · added 2026-12-09
+- [x] MAKE-040 · Essential oil helper: bottle size + purpose (0.1% / 0.25% cleaning sprays, 0.5% kids or sensitive skin, 1% hand soap) gives drops at about 20 drops per mL; pet cautions (cats, birds; tea tree, pennyroyal, wintergreen, birch, pine, cinnamon, clove, peppermint, eucalyptus, citrus, ylang ylang; ASPCA number) and kid cautions (under 3 months, peppermint/eucalyptus under 6, Poison Help); button on every recipe that uses essential oils · Feature · M · added 2026-12-09
+- [x] MAKE-041 · Cleaning routine: suggested 9-task routine (first due dates spread over the coming days) or your own tasks, each with how often and the recipe to use; ✓ to mark done (tap again to undo), 🔥 streaks for on-time jobs, Due now / Coming up / done this week; due jobs on a "Today" card on the Recipes page and as a number on the My stuff tab (and the Home Screen app badge where supported); phone reminders by adding a repeating 9 AM calendar event (.ics) per task or all at once · Feature · L · added 2026-12-09
+- [x] MAKE-042 · Made-on date and make-again nudge: "I made a batch" on every recipe saves the date with the recipe's use-by window read from its storage line (2 weeks, 3 months and so on; mix-fresh recipes aren't tracked); My batches shows days left with a bar; the Today card nudges when a batch is past its date (2 days ahead for week-plus windows); "I made a fresh batch" / "Used it up" · Feature · M · added 2026-12-09
+- [x] MAKE-043 · Impact tracker on the savings card: store bottles skipped (one per 32 oz made), ounces mixed at home, batches made with no bleach, ammonia or borax; counts scale with the batch size; Settings "Reset savings and impact" · Feature · M · added 2026-12-09
+- [x] MAKE-044 · Ratings and notes: 1–5 stars and a notes box on every recipe (saved as you type), stars on recipe cards, list under My stuff → Ratings and notes · Feature · S · added 2026-12-09
+- [x] MAKE-045 · Search by store product: typing a product or brand (glass cleaner, Windex, fabric softener, Raid, Lysol, suavizante…) shows "Instead of store-bought …" with the DIY recipes that replace it (19 product types, from each recipe's "replaces" field and name), plus a "Replace a store product" chip row on the Recipes page · Feature · S · added 2026-12-09
+- Also in 1.8.0: the Saved tab is now "My stuff" / "Lo mío" (saved recipes plus tiles for the new tools); all new text in Spanish; 11 new Help topics in both languages; About privacy text updated; everything stays on the device
+
+### DIY Cleaners 1.7.2 · build 2026.12.08-4
 - [x] MAKE-035 · Scroll-down cue to the safety Accept: before the warning is accepted, a bouncing-arrow "Scroll down to read and accept" pill (Spanish: "Baja para leer y aceptar") floats above the tab bar on the Safety page; tap it to jump to the Accept card; it fades out once Accept is on screen and is gone after accepting; respects reduced motion. Also (1.7.1) the locked tab bar stays solid with readable icons instead of fading to 35%, Safety tab at full strength, other tabs softened to 62%; checked on all 8 themes, with and without a background scene, English and Spanish, iPhone 13 and SE (screens: design/release-1.7.1/ and design/release-1.7.2/ in project files) · UI · S · added 2026-12-08
 
-### 1.7.1 · build 2026.12.08-3
+### DIY Cleaners 1.7.1 · build 2026.12.08-3
 - (MAKE-035, first part: solid tab bar while locked; see 1.7.2)
 
 ### 1.7.0 · build 2026.12.08-2
@@ -80,4 +93,4 @@
 - MAKE-002 · Recipe library built into VYBEON-make v1.4.0 · UI — wrong repo, overwrote an existing app; reverted (commit df9fb8b)
 
 ---
-Next free ID: MAKE-036
+Next free ID: MAKE-046

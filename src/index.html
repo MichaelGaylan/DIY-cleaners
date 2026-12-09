@@ -140,6 +140,31 @@ main{position:relative;z-index:1}
 .bgrl{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:.9rem}
 @media (max-width:375px){.bar .tag{letter-spacing:.2px;font-size:.5rem}nav button{font-size:.76rem}nav button .ni{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 1.8.0 (MAKE-036..045) */
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.impact div{display:flex;flex-direction:column;gap:2px}.impact b{font-size:1.25rem;line-height:1.1}.impact span{font-size:.72rem;color:var(--muted);line-height:1.25}
+.stars{color:#f5b942;letter-spacing:1px;font-size:.85rem}.stars i{font-style:normal;opacity:.3}
+.starbar{display:flex;gap:4px}.starbar button{background:none;border:none;font-size:1.9rem;line-height:1;padding:2px 3px;cursor:pointer;color:var(--muted);opacity:.45;transition:transform .25s var(--spring)}
+.starbar button.on{color:#f5b942;opacity:1}.starbar button:active{transform:scale(1.25)}
+.shopi{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}.shopi:last-child{border-bottom:none}
+.shopi input{width:22px;height:22px;margin-top:1px;accent-color:var(--accent);flex:none}.shopi.done b{text-decoration:line-through;opacity:.55}
+.shopi .price{display:block;font-size:.78rem;color:var(--muted)}
+.x{background:none;border:none;color:var(--muted);font:inherit;font-size:1rem;cursor:pointer;padding:4px 6px;border-radius:10px}
+.task{display:flex;gap:12px;align-items:flex-start}.task.due{border-color:rgba(245,197,66,.55)}
+.tick{width:38px;height:38px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--glass);color:var(--muted);font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;transition:transform .3s var(--spring)}
+.tick.on{background:var(--act);border-color:transparent;color:#fff}.tick:active{transform:scale(.85)}
+.tacts{display:flex;flex-direction:column;gap:2px}.tacts .x .ic{width:26px;height:26px}
+.linkb{display:block;background:none;border:none;padding:4px 0 0;margin:0;color:var(--accent);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.bbar{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}.bbar i{display:block;height:100%;border-radius:6px}
+.today{display:flex;gap:12px;align-items:flex-start;border-color:rgba(47,168,255,.5)}.today .ti{width:40px;height:40px;flex:none}
+.swap{margin:10px 0 0}.chips2.scroll{flex-wrap:nowrap;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips2.scroll::-webkit-scrollbar{display:none}.chips2.scroll .chip2{flex:none}
+.swaphit{border-color:rgba(56,224,160,.5)}
+.search.mini{width:84px;padding:8px 10px}
+nav .dot{position:absolute;top:2px;right:calc(50% - 30px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff5a6e;color:#fff;font-size:.72rem;font-weight:800;line-height:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:30;max-width:min(92vw,420px);padding:10px 16px;border-radius:16px;background:var(--hdr);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.3);font-size:.9rem;pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
 @media print{nav,header,.back,.noprint{display:none}body{background:#fff;color:#000}.card{border:1px solid #999;background:none}}
 /* Buy me a coffee (MAKE-034): gentle drifting card + wiggling cup */
 .dn{position:fixed;z-index:6;bottom:calc(112px + env(safe-area-inset-bottom));background:linear-gradient(var(--glass2),var(--glass2)),var(--bg);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.3);color:var(--ink)}
@@ -174,14 +199,14 @@ main{position:relative;z-index:1}
  <button data-tab="recipes" class="on"><span class="ni" data-ic="recipes"></span>Recipes</button>
  <button data-tab="pantry"><span class="ni" data-ic="pantry"></span>What can I make?</button>
  <button data-tab="safety"><span class="ni" data-ic="safety"></span>Safety</button>
- <button data-tab="saved"><span class="ni" data-ic="saved"></span>Saved</button>
+ <button data-tab="saved"><span class="ni" data-ic="saved"></span>My stuff</button>
 </div></nav>
 <button id="scue" hidden type="button"></button>
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
 <script>
 /* Release info: bump VERSION per release and BUILD per published build (Build Directive) */
-const VERSION="1.7.2",BUILD="2026.12.08-4";
-const CHANGES=[["1.7.2","New here? A bouncing arrow on the Safety page shows you to scroll down, read the warnings and tap Accept"],["1.7.1","Bottom tab bar stays solid and easy to read before you accept the safety warning, on every theme and background"],["1.7.0","Buy me a coffee: an optional tip button at the top of Settings and in About, plus an occasional gentle reminder you can close or turn off for good"],["1.6.0","Background scenes: 24 soft illustrated backgrounds in Nature, Sports, Motorsports and Animals, with a Transparency slider. Find them in Settings"],["1.5.0","The whole app in Spanish: recipes, safety warnings, never-mix chart, Help and About. Pick English or Español in Settings"],["1.4.3","Bigger, easier-to-see icons and labels in the bottom tab bar, which is now solid so the list no longer shows through it"],["1.4.2","New app icon: a glowing VYBEON droplet with a leaf, for your Home Screen and browser tab"],["1.4.1","Reports now use the DIY Cleaners mailing key"],["1.4.0","Report a problem now sends straight to the VYBEON team from inside the app (no mail app needed), with a problem type and a Copy report text fallback"],["1.3.2","Report a problem email now uses the subject \"Cleaners\""],["1.3.1","Report a problem now sends an email to the VYBEON team instead of a GitHub issue"],["1.3.0","Costs and savings: what each recipe costs to make next to the store-bought product, a running savings total, and prices on the ingredient list. Make it yourself header, Home Screen banner, print button at the bottom of each recipe"],["1.2.0","New icons and title bar, Settings with 8 color themes, safety warning to accept on first open, What can I make? sorted by category, ammonia with its own warning, Report a problem, liquid glass tab bar"],["1.1.1","Recipes open by category; the all-recipes list is gone, and the never-mix banner is back"],["1.1.0","269 recipes: the 250 from the VYBEON Clean book merged with the library (24 duplicates combined, 1 left out), VYBEON look, About and Help"],["1.0.0","First release: 44 recipes, safety tab, What can I make?"]];
+const VERSION="1.8.0",BUILD="2026.12.09-1";
+const CHANGES=[["1.8.0","Write and share your own recipes, scale any batch, a combined shopping list, an essential oil helper with pet and kid cautions, a cleaning routine with streaks and calendar reminders, make-again nudges, an impact tracker, ratings and notes, and search by store product"],["1.7.2","New here? A bouncing arrow on the Safety page shows you to scroll down, read the warnings and tap Accept"],["1.7.1","Bottom tab bar stays solid and easy to read before you accept the safety warning, on every theme and background"],["1.7.0","Buy me a coffee: an optional tip button at the top of Settings and in About, plus an occasional gentle reminder you can close or turn off for good"],["1.6.0","Background scenes: 24 soft illustrated backgrounds in Nature, Sports, Motorsports and Animals, with a Transparency slider. Find them in Settings"],["1.5.0","The whole app in Spanish: recipes, safety warnings, never-mix chart, Help and About. Pick English or Español in Settings"],["1.4.3","Bigger, easier-to-see icons and labels in the bottom tab bar, which is now solid so the list no longer shows through it"],["1.4.2","New app icon: a glowing VYBEON droplet with a leaf, for your Home Screen and browser tab"],["1.4.1","Reports now use the DIY Cleaners mailing key"],["1.4.0","Report a problem now sends straight to the VYBEON team from inside the app (no mail app needed), with a problem type and a Copy report text fallback"],["1.3.2","Report a problem email now uses the subject \"Cleaners\""],["1.3.1","Report a problem now sends an email to the VYBEON team instead of a GitHub issue"],["1.3.0","Costs and savings: what each recipe costs to make next to the store-bought product, a running savings total, and prices on the ingredient list. Make it yourself header, Home Screen banner, print button at the bottom of each recipe"],["1.2.0","New icons and title bar, Settings with 8 color themes, safety warning to accept on first open, What can I make? sorted by category, ammonia with its own warning, Report a problem, liquid glass tab bar"],["1.1.1","Recipes open by category; the all-recipes list is gone, and the never-mix banner is back"],["1.1.0","269 recipes: the 250 from the VYBEON Clean book merged with the library (24 duplicates combined, 1 left out), VYBEON look, About and Help"],["1.0.0","First release: 44 recipes, safety tab, What can I make?"]];
 const GERM={disinfects:["DISINFECT","Kills most germs when made and used exactly as written: a public-health bleach dilution with its full wet contact time, on a surface you cleaned first."],
  sanitizes:["SANITIZE","Reduces germs to safe levels using a published public-health method (bleach dilution, boiling, or a hot wash and dry)."],
  cleans:["CLEANS ONLY","Removes dirt, grease and odor. It makes no germ-kill claim. When someone is sick, follow with a recipe marked Sanitize or Disinfect."],
@@ -343,19 +368,29 @@ const HELP=[["search","Finding a recipe","Pick a category (Kitchen, Bathroom, Gl
  ["recipes","Reading a recipe","Each recipe lists ingredients with amounts, how to prepare it, how to apply it, its limits (surfaces and materials to avoid), and storage. Read the limits before you start, and test a hidden spot."],
  ["pantry","What can I make?","Tick what's in your cupboard. Water is always assumed. Recipes you can make now, and ones that need just one more item, are sorted into categories with a count on each. Tap a category to see them. Ticking ammonia shows a warning first: no recipe here uses it, and it must never meet bleach."],
  ["safety","Safety","The first time you open the app you'll be asked to read the Safety page and accept it. Never mix bleach with anything but water. Use one product at a time and rinse between products. The Safety tab has the never-mix chart, bleach dilutions and emergency numbers."],
- ["saved","Saving and printing","Tap ♡ on a recipe to keep it in Saved. Use Print label to print the recipe for the bottle."],
+ ["saved","My stuff","The My stuff tab holds your saved recipes (tap ♡ on any recipe) and tiles for your cleaning routine, shopping list, batches, your own recipes, ratings and notes, and the essential oil helper. A number on the tab means something is due today."],
+ ["pen","Your own recipes","In My stuff, tap My recipes, then Write a new recipe. Or open any recipe and tap Make my own version to start from it. Every recipe you save is checked against the never-mix list first, and an unsafe mix can't be saved. Your recipes show up in search, categories and What can I make?, and stay on this device."],
+ ["share","Sharing a recipe","At the bottom of a recipe, tap Share this recipe to send it as text with a link, Copy link to paste it anywhere, or Print or save PDF (pick Save as PDF in the print screen). Sharing one of your own recipes sends a link that opens it in DIY Cleaners, where the other person can save it after it passes the never-mix check."],
+ ["scale","Batch size","On a recipe, tap ½×, 2× or 3× under Batch size, or pick a bottle size (8 oz, 16 oz, 32 oz, 1 gal or your own). The ingredient amounts, cost and savings change to match. The steps are written for the original size, so use a container that fits."],
+ ["cart","Shopping list","On a recipe, tap Add missing to my shopping list. Items from several recipes are combined into one list with typical prices. Add your own items too. Tick what you buy, then tap Bought to move those items into your cupboard on What can I make?. Share or copy the list to take it to the store."],
+ ["drop","Essential oil helper","In My stuff, tap Essential oil helper (or the button on any recipe that uses essential oils). Pick a bottle size and what it's for, and it shows how many drops to add, with cautions for pets and kids. Essential oils add scent; they don't disinfect."],
+ ["cal","Cleaning routine and reminders","In My stuff, tap Cleaning routine and start with the suggested routine or your own tasks. Each task has how often and, if you like, the recipe to use. Tap ✓ when it's done; on-time jobs grow a 🔥 streak. Due jobs show on the Recipes page and as a number on the My stuff tab. To get phone alerts, tap the calendar button on a task (or Add all reminders) to add a repeating 9 AM reminder to your calendar app."],
+ ["flask","Made-on dates and make-again reminders","Tap I made a batch on a recipe. The date is saved with how long that recipe keeps (from its storage line), and My batches shows the days left. When a batch is past its use-by date, the Recipes page reminds you to make a fresh one. Recipes you mix fresh each time aren't tracked."],
+ ["leaf","Your impact","The savings card on the Recipes page also counts store bottles skipped (one for every 32 oz you make), ounces mixed at home, and batches made with no bleach, ammonia or borax. Reset savings and impact in Settings."],
+ ["star","Ratings and notes","Open a recipe and tap the stars under My rating, then type notes like “worked great on grout”. They save as you type, show on recipe cards, and are listed under Ratings and notes in My stuff."],
+ ["swap","Search by store product","Type a store product like “glass cleaner”, “Windex” or “fabric softener” in the search box, or tap one of the Replace a store product chips on the Recipes page, to see the DIY recipes that do the same job."],
  ["settings","Settings and color themes","Tap the gear at the top right. Pick one of 8 color themes: VYBEON or the 7 VYBEON ONE swatches. Icons switch to glow tiles on dark themes and light chips on light themes. Settings also has Background scenes, Language, Report a problem and About."],
  ["nevermix","Reporting a problem","Use Report a problem in Settings, or the button at the bottom of any recipe. Pick a problem type, describe it, and tap Send: it goes straight to the VYBEON team from inside the app, with no mail app or account needed. If sending fails, tap Copy report text and paste it to us. Don't include personal details."],
  ["settings","Language","Tap the gear, then pick English or Español under Language. The whole app switches, including every recipe and the safety warnings. Your choice is saved on this device."],
  ["install","Install and offline","Add it to your Home Screen to open it like an app: in Safari tap Share, then Add to Home Screen; in Chrome tap ⋮, then Install app. After your first visit it works without a signal."],
- ["about","Costs and savings","Each recipe shows about what it costs to make and what the store-bought product it replaces costs for the same amount. Tap “I made this” to add the difference to the savings card on the Recipes page. Prices are typical US prices and only estimates. Reset savings is in Settings."],
+ ["about","Costs and savings","Each recipe shows about what it costs to make and what the store-bought product it replaces costs for the same amount. Tap “I made a batch” to add the difference to the savings card on the Recipes page. Prices are typical US prices and only estimates. Reset savings is in Settings."],
  ["print","Printing a recipe","Open a recipe and tap Print this recipe at the bottom. Tape it to the bottle, or keep it with your supplies."],
  ["settings","Background scenes","Tap the gear, then pick a category under Background: Nature, Sports, Motorsports or Animals. The samples slide down; tap one to use it and the tray closes. Drag the Transparency slider to make the scene fainter or stronger behind the app. Tap Remove to go back to a plain background."],
  ["coffee","Buy me a coffee","DIY Cleaners is free. If it helps you, tap Buy me a coffee at the top of Settings or in About to leave a small tip; it opens a secure Square payment page in a new tab. Now and then (never in your first 3 days or first 5 opens, and at most once every 2 weeks) a small card drifts across the Recipes page or a coffee cup pops up after you tap I made this. Tap ✕ to close it, or Don't ask again to turn reminders off for good. After you tip, there are no reminders for 90 days."],
- ["data","Your data","Saved recipes, your cupboard list, your savings, your theme, your background, your language, your coffee reminder counters and your safety acceptance stay in this browser on this device. Nothing is sent anywhere."]];
+ ["data","Your data","Saved recipes, your own recipes, your shopping list, your cleaning routine, your batches, your ratings and notes, your cupboard list, your savings and impact, your theme, your background, your language, your coffee reminder counters and your safety acceptance stay in this browser on this device. Nothing is sent anywhere."]];
 /* Spanish (MAKE-031). L(en,es) picks the text for the chosen language; S.lang is "en" (default) or "es". */
 const L=(e,s)=>S.lang==="es"?s:e;
-const CHANGES_ES=[["1.7.2","¿Eres nuevo? Una flecha que rebota en la página de Seguridad te indica que deslices hacia abajo, leas las advertencias y toques Sí, acepto"],["1.7.1","La barra de pestañas inferior queda sólida y fácil de leer antes de aceptar la advertencia de seguridad, en todos los temas y fondos"],["1.7.0","Invítame un café: un botón opcional de propina arriba en Ajustes y en Acerca de, y de vez en cuando un recordatorio suave que puedes cerrar o apagar para siempre"],["1.6.0","Fondos con escenas: 24 fondos ilustrados suaves en Naturaleza, Deportes, Automovilismo y Animales, con un control de Transparencia. Están en Ajustes"],["1.5.0","Toda la app en español: recetas, advertencias de seguridad, tabla de lo que nunca se mezcla, Ayuda y Acerca de. Elige English o Español en Ajustes"],["1.4.3","Íconos y etiquetas más grandes y fáciles de ver en la barra inferior, que ahora es sólida para que la lista ya no se vea a través"],["1.4.2","Nuevo ícono de la app: una gota VYBEON brillante con una hoja, para tu pantalla de inicio y la pestaña del navegador"],["1.4.1","Los reportes ahora usan la clave de correo de DIY Cleaners"],["1.4.0","Reportar un problema ahora se envía directo al equipo VYBEON desde la app (sin app de correo), con tipo de problema y la opción Copiar texto del reporte"],["1.3.2","El correo de Reportar un problema ahora usa el asunto \"Cleaners\""],["1.3.1","Reportar un problema ahora envía un correo al equipo VYBEON en lugar de un issue de GitHub"],["1.3.0","Costos y ahorros: lo que cuesta hacer cada receta junto al producto de tienda, un total de ahorros y precios en la lista de ingredientes. Encabezado Hazlo tú mismo, aviso para la pantalla de inicio y botón para imprimir al final de cada receta"],["1.2.0","Nuevos íconos y barra de título, Ajustes con 8 temas de color, advertencia de seguridad que se acepta al abrir por primera vez, ¿Qué puedo hacer? ordenado por categoría, amoníaco con su propia advertencia, Reportar un problema, barra de pestañas de vidrio líquido"],["1.1.1","Las recetas se abren por categoría; ya no está la lista de todas las recetas y volvió el aviso de lo que nunca se mezcla"],["1.1.0","269 recetas: las 250 del libro VYBEON Clean unidas con la biblioteca (24 duplicadas combinadas, 1 excluida), estilo VYBEON, Acerca de y Ayuda"],["1.0.0","Primera versión: 44 recetas, pestaña de seguridad, ¿Qué puedo hacer?"]];
+const CHANGES_ES=[["1.8.0","Escribe y comparte tus propias recetas, ajusta el tamaño de cualquier tanda, una lista de compras combinada, ayuda con aceites esenciales con precauciones para mascotas y niños, una rutina de limpieza con rachas y recordatorios en el calendario, avisos para rehacer, un contador de impacto, calificaciones y notas, y búsqueda por producto de tienda"],["1.7.2","¿Eres nuevo? Una flecha que rebota en la página de Seguridad te indica que deslices hacia abajo, leas las advertencias y toques Sí, acepto"],["1.7.1","La barra de pestañas inferior queda sólida y fácil de leer antes de aceptar la advertencia de seguridad, en todos los temas y fondos"],["1.7.0","Invítame un café: un botón opcional de propina arriba en Ajustes y en Acerca de, y de vez en cuando un recordatorio suave que puedes cerrar o apagar para siempre"],["1.6.0","Fondos con escenas: 24 fondos ilustrados suaves en Naturaleza, Deportes, Automovilismo y Animales, con un control de Transparencia. Están en Ajustes"],["1.5.0","Toda la app en español: recetas, advertencias de seguridad, tabla de lo que nunca se mezcla, Ayuda y Acerca de. Elige English o Español en Ajustes"],["1.4.3","Íconos y etiquetas más grandes y fáciles de ver en la barra inferior, que ahora es sólida para que la lista ya no se vea a través"],["1.4.2","Nuevo ícono de la app: una gota VYBEON brillante con una hoja, para tu pantalla de inicio y la pestaña del navegador"],["1.4.1","Los reportes ahora usan la clave de correo de DIY Cleaners"],["1.4.0","Reportar un problema ahora se envía directo al equipo VYBEON desde la app (sin app de correo), con tipo de problema y la opción Copiar texto del reporte"],["1.3.2","El correo de Reportar un problema ahora usa el asunto \"Cleaners\""],["1.3.1","Reportar un problema ahora envía un correo al equipo VYBEON en lugar de un issue de GitHub"],["1.3.0","Costos y ahorros: lo que cuesta hacer cada receta junto al producto de tienda, un total de ahorros y precios en la lista de ingredientes. Encabezado Hazlo tú mismo, aviso para la pantalla de inicio y botón para imprimir al final de cada receta"],["1.2.0","Nuevos íconos y barra de título, Ajustes con 8 temas de color, advertencia de seguridad que se acepta al abrir por primera vez, ¿Qué puedo hacer? ordenado por categoría, amoníaco con su propia advertencia, Reportar un problema, barra de pestañas de vidrio líquido"],["1.1.1","Las recetas se abren por categoría; ya no está la lista de todas las recetas y volvió el aviso de lo que nunca se mezcla"],["1.1.0","269 recetas: las 250 del libro VYBEON Clean unidas con la biblioteca (24 duplicadas combinadas, 1 excluida), estilo VYBEON, Acerca de y Ayuda"],["1.0.0","Primera versión: 44 recetas, pestaña de seguridad, ¿Qué puedo hacer?"]];
 const GERM_ES={disinfects:["DESINFECTA","Elimina la mayoría de los gérmenes si se prepara y se usa exactamente como está escrito: una dilución de cloro de salud pública con su tiempo de contacto completo, con la superficie mojada, sobre una superficie que limpiaste primero."],
  sanitizes:["HIGIENIZA","Reduce los gérmenes a niveles seguros con un método publicado de salud pública (dilución de cloro, hervido, o lavado y secado con calor)."],
  cleans:["SOLO LIMPIA","Quita la suciedad, la grasa y los olores. No promete eliminar gérmenes. Cuando alguien esté enfermo, sigue con una receta marcada Higieniza o Desinfecta."],
@@ -374,19 +409,29 @@ const HELP_ES=[["search","Buscar una receta","Elige una categoría (Cocina, Bañ
  ["recipes","Cómo leer una receta","Cada receta incluye los ingredientes con sus cantidades, cómo prepararla, cómo aplicarla, sus límites (superficies y materiales que debes evitar) y cómo guardarla. Lee los límites antes de empezar y prueba en un lugar escondido."],
  ["pantry","¿Qué puedo hacer?","Marca lo que tienes en tu alacena. Siempre se da por hecho que tienes agua. Las recetas que puedes hacer ya, y las que necesitan un solo ingrediente más, se ordenan por categoría con un número en cada una. Toca una categoría para verlas. Al marcar amoníaco, primero aparece una advertencia: ninguna receta de aquí lo usa, y nunca debe juntarse con cloro."],
  ["safety","Seguridad","La primera vez que abras la app, se te pedirá que leas la página de Seguridad y la aceptes. Nunca mezcles el cloro con nada que no sea agua. Usa un producto a la vez y enjuaga entre productos. La pestaña Seguridad tiene la tabla de lo que nunca se mezcla, las diluciones de cloro y los números de emergencia."],
- ["saved","Guardar e imprimir","Toca ♡ en una receta para guardarla en Guardadas. Usa Imprimir para imprimir la receta y pegarla en la botella."],
+ ["saved","Lo mío","La pestaña Lo mío tiene tus recetas guardadas (toca ♡ en cualquier receta) y mosaicos para tu rutina de limpieza, lista de compras, tandas, tus propias recetas, calificaciones y notas, y la ayuda con aceites esenciales. Un número en la pestaña significa que algo toca hoy."],
+ ["pen","Tus propias recetas","En Lo mío, toca Mis recetas y luego Escribir una receta nueva. O abre cualquier receta y toca Hacer mi versión para empezar desde ella. Cada receta que guardas se revisa primero contra la lista de lo que nunca se mezcla, y una mezcla peligrosa no se puede guardar. Tus recetas aparecen en la búsqueda, las categorías y ¿Qué puedo hacer?, y se quedan en este dispositivo."],
+ ["share","Compartir una receta","Al final de una receta, toca Compartir esta receta para enviarla como texto con un enlace, Copiar enlace para pegarlo donde quieras, o Imprimir o PDF (elige Guardar como PDF en la pantalla de impresión). Al compartir una receta tuya se envía un enlace que la abre en DIY Cleaners, donde la otra persona puede guardarla si pasa la revisión de lo que nunca se mezcla."],
+ ["scale","Tamaño de la tanda","En una receta, toca ½×, 2× o 3× en Tamaño, o elige un tamaño de botella (8 oz, 16 oz, 32 oz, 1 gal o el tuyo). Las cantidades, el costo y el ahorro cambian. Los pasos están escritos para el tamaño original, así que usa un recipiente adecuado."],
+ ["cart","Lista de compras","En una receta, toca Agregar lo que falta a mi lista. Lo de varias recetas se junta en una sola lista con precios típicos. También puedes agregar tus propias cosas. Marca lo que compres y toca Comprado para pasarlo a tu alacena en ¿Qué puedo hacer?. Comparte o copia la lista para llevarla a la tienda."],
+ ["drop","Ayuda con aceites esenciales","En Lo mío, toca Aceites esenciales (o el botón en cualquier receta que los use). Elige el tamaño de la botella y para qué es, y verás cuántas gotas agregar, con precauciones para mascotas y niños. Los aceites esenciales dan aroma; no desinfectan."],
+ ["cal","Rutina de limpieza y recordatorios","En Lo mío, toca Rutina de limpieza y empieza con la rutina sugerida o con tus propias tareas. Cada tarea tiene cada cuánto y, si quieres, la receta a usar. Toca ✓ cuando termines; las tareas a tiempo aumentan una racha 🔥. Las pendientes aparecen en la página de Recetas y como un número en la pestaña Lo mío. Para alertas en el teléfono, toca el botón del calendario en una tarea (o Agregar todos los recordatorios) para agregar un recordatorio repetido a las 9 AM en tu app de calendario."],
+ ["flask","Fecha de preparación y avisos para rehacer","Toca Hice una tanda en una receta. La fecha se guarda con lo que dura esa receta (según cómo guardarla), y Mis tandas muestra los días que quedan. Cuando una tanda pasa su fecha, la página de Recetas te recuerda hacer una nueva. Las recetas que se preparan frescas cada vez no se siguen."],
+ ["leaf","Tu impacto","La tarjeta de ahorros en la página de Recetas también cuenta las botellas de tienda evitadas (una por cada 32 oz que haces), las onzas hechas en casa y las tandas sin cloro, amoníaco ni bórax. Reinicia ahorros e impacto en Ajustes."],
+ ["star","Calificaciones y notas","Abre una receta y toca las estrellas en Mi calificación; luego escribe notas como “funcionó muy bien en las juntas”. Se guardan mientras escribes, aparecen en las tarjetas de recetas y se listan en Calificaciones y notas, en Lo mío."],
+ ["swap","Buscar por producto de tienda","Escribe un producto de tienda como “limpiavidrios”, “Windex” o “suavizante” en la búsqueda, o toca una de las opciones de Reemplaza un producto de tienda en la página de Recetas, para ver las recetas caseras que hacen lo mismo."],
  ["settings","Ajustes y temas de color","Toca el engrane arriba a la derecha. Elige uno de 8 temas de color: VYBEON o las 7 paletas VYBEON ONE. Los íconos cambian a mosaicos brillantes en los temas oscuros y a fichas claras en los temas claros. En Ajustes también están el idioma, Reportar un problema y Acerca de."],
  ["settings","Idioma","Toca el engrane y elige English o Español en Idioma. Toda la app cambia, incluidas todas las recetas y las advertencias de seguridad. Tu elección se guarda en este dispositivo."],
  ["nevermix","Reportar un problema","Usa Reportar un problema en Ajustes, o el botón al final de cualquier receta. Elige el tipo de problema, descríbelo y toca Enviar: llega directo al equipo VYBEON desde la app, sin app de correo ni cuenta. Si no se puede enviar, toca Copiar texto del reporte y pégalo en un correo para nosotros. No incluyas datos personales."],
  ["install","Instalar y usar sin conexión","Agrégala a tu pantalla de inicio para abrirla como una app: en Safari toca Compartir y luego Agregar a inicio; en Chrome toca ⋮ y luego Instalar app. Después de tu primera visita, funciona sin señal."],
- ["about","Costos y ahorros","Cada receta muestra más o menos cuánto cuesta hacerla y cuánto cuesta la misma cantidad del producto de tienda que reemplaza. Toca “La hice” para sumar la diferencia a la tarjeta de ahorros en la página de Recetas. Los precios son típicos de EE. UU. y solo son estimaciones. Reiniciar ahorros está en Ajustes."],
+ ["about","Costos y ahorros","Cada receta muestra más o menos cuánto cuesta hacerla y cuánto cuesta la misma cantidad del producto de tienda que reemplaza. Toca “Hice una tanda” para sumar la diferencia a la tarjeta de ahorros en la página de Recetas. Los precios son típicos de EE. UU. y solo son estimaciones. Reiniciar ahorros está en Ajustes."],
  ["print","Imprimir una receta","Abre una receta y toca Imprimir esta receta al final. Pégala en la botella o guárdala con tus materiales."],
  ["settings","Fondos con escenas","Toca el engrane y elige una categoría en Fondo: Naturaleza, Deportes, Automovilismo o Animales. Las muestras se deslizan hacia abajo; toca una para usarla y la bandeja se cierra. Mueve el control de Transparencia para que la escena se vea más suave o más fuerte detrás de la app. Toca Quitar para volver a un fondo liso."],
  ["coffee","Invítame un café","DIY Cleaners es gratis. Si te ayuda, toca Invítame un café arriba en Ajustes o en Acerca de para dejar una pequeña propina; se abre una página de pago segura de Square en una pestaña nueva. De vez en cuando (nunca en tus primeros 3 días ni en tus primeras 5 aperturas, y como máximo una vez cada 2 semanas) una tarjetita cruza despacio la página de Recetas o aparece una taza de café después de tocar La hice. Toca ✕ para cerrarla, o No volver a preguntar para apagar los recordatorios para siempre. Después de dar una propina, no hay recordatorios durante 90 días."],
- ["data","Tus datos","Las recetas guardadas, tu lista de la alacena, tus ahorros, tu tema, tu fondo, tu idioma, los contadores del recordatorio de café y tu aceptación de seguridad se quedan en este navegador, en este dispositivo. No se envía nada a ningún lado."]];
+ ["data","Tus datos","Las recetas guardadas, tus propias recetas, tu lista de compras, tu rutina de limpieza, tus tandas, tus calificaciones y notas, tu lista de la alacena, tus ahorros e impacto, tu tema, tu fondo, tu idioma, los contadores del recordatorio de café y tu aceptación de seguridad se quedan en este navegador, en este dispositivo. No se envía nada a ningún lado."]];
 const RTYPES_ES=["La receta está mal o no es segura","Algo no funciona","Es difícil de usar o confuso","Sugerencia","Otro"];
 const KEY="diy-cleaning-v1";let S={saved:[],have:[],theme:"vybeon",accepted:null,made:{n:0,saved:0},noBanner:false,lang:"en",bg:"",bgT:65};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==="_h"||k==="needs"?undefined:v))}catch(e){}};
 let D=null,D_EN=null,D_ES=null,tab="recipes",cat=null,q="",open=null,limit=60,pc=null,gate=S.accepted?null:"popup";
 let reportCtx=null,reportType="",reportFrom="#recipes";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -400,7 +445,7 @@ const REPO="https://github.com/MichaelGaylan/DIY-cleaners";
 const W3F="9b75727e-4651-4496-8631-8a5d902e166e";
 const RTYPES=["Recipe is wrong or unsafe","Something isn't working","Hard to use or confusing","Suggestion","Other"];
 function copyText(t){try{navigator.clipboard.writeText(t)}catch(e){}try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.left="-9999px";document.body.appendChild(a);a.focus();a.select();document.execCommand("copy");a.remove()}catch(e){}}
-function reportCtxLine(){const r=reportCtx&&D.recipes.find(x=>x.no===reportCtx);const en=r&&D_EN.recipes.find(x=>x.no===r.no);return r?`Recipe #${pad(r.no)} ${en?en.name:r.name}`:`Screen ${reportFrom||"#recipes"}`}
+function reportCtxLine(){const r=reportCtx&&findR(reportCtx);const en=r&&D_EN.recipes.find(x=>x.no===r.no);return r?`Recipe #${pad(r.no)} ${en?en.name:r.name}`:`Screen ${reportFrom||"#recipes"}`}
 function buildReport(){const el=$("#rmsg"),msg=(el&&el.value||"").trim();if(!msg){reportStatus("warn",L("Please describe the problem first.","Primero describe el problema."));el&&el.focus();return null}
   const type=reportType||"Other",ctx=reportCtxLine();
   return {title:`${type} · ${ctx}`,body:`${msg}\n\n---\nApp ${VERSION} (build ${BUILD})\n${ctx}\nLanguage: ${S.lang==="es"?"Español":"English"}`}}
@@ -420,8 +465,8 @@ function reportView(){const r=reportCtx&&D.recipes.find(x=>x.no===reportCtx);
   <p class="small muted">${L("If sending doesn't work on your connection, tap Copy report text and paste it into an email to us.","Si no se puede enviar con tu conexión, toca Copiar texto del reporte y pégalo en un correo para nosotros.")}</p>`}
 function applyTheme(){const t=THEMES.find(x=>x.id===S.theme)||THEMES[0],el=document.documentElement;
   Object.entries(t.v).forEach(([k,v])=>el.style.setProperty("--"+k,v));el.dataset.mode=t.mode;document.querySelector('meta[name="theme-color"]').content=t.v.bg}
-const badge=r=>`<span class="badge g-${r.germ}">${G(r.germ)[0]}</span>`;
-const card=(r,extra="")=>`<div class="card"><button class="rc" data-open="${r.no}"><div class="emo">${ic(r.cat)}</div><div class="t"><b>${esc(r.name)}</b><span class="muted small">#${pad(r.no)} · ${catOf(r.cat).name}</span>${extra}<br>${badge(r)}</div><span class="muted">›</span></button></div>`;
+const badge=r=>r.mine?`<span class="badge g-pest">${L("MY RECIPE","MI RECETA")}</span>`:`<span class="badge g-${r.germ}">${G(r.germ)[0]}</span>`;
+const card=(r,extra="")=>`<div class="card"><button class="rc" data-open="${r.no}"><div class="emo">${ic(r.cat)}</div><div class="t"><b>${esc(r.name)}</b><span class="muted small">${r.mine?L("My recipe","Mi receta"):"#"+pad(r.no)} · ${catOf(r.cat).name}</span>${extra}<br>${badge(r)}${S.notes[r.no]&&S.notes[r.no].s?" "+stars(S.notes[r.no].s):""}</div><span class="muted">›</span></button></div>`;
 const fold=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const hay=r=>(r._h=r._h||fold([pad(r.no),String(r.no),r.name,r.apply,...r.ing].join(" ")));
 const plural=n=>S.lang==="es"?`${n} receta${n===1?"":"s"}`:`${n} recipe${n===1?"":"s"}`;
@@ -431,58 +476,54 @@ const sizeTxt=oz=>S.lang==="es"?(oz>=128?`${+(oz/128).toFixed(1)} gal`:oz>=32?`$
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let installEvt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(tab==="recipes"&&!open)draw()});
 addEventListener("appinstalled",()=>{S.noBanner=true;save();draw()});
-function savingsCard(){const m=S.made||{n:0,saved:0};return `<div class="save"><div class="k">${L("SAVED BY MAKING IT YOURSELF","AHORRADO AL HACERLO TÚ MISMO")}</div><div class="amt glowtext">${usd(m.saved)}</div>
-  <p>${m.n?L(`${m.n} batch${m.n===1?"":"es"} made. Tap “I made this” on a recipe to keep counting.`,`${m.n} tanda${m.n===1?"":"s"} hecha${m.n===1?"":"s"}. Toca “La hice” en una receta para seguir contando.`):L("Make your first batch to start counting","Haz tu primera tanda para empezar a contar")}</p></div>`}
 function banner(){if(S.noBanner||standalone())return "";return `<div class="inst"><span class="ii">${ic("install")}</span><div style="flex:1"><b>${L("Put DIY Cleaners on your Home Screen","Pon DIY Cleaners en tu pantalla de inicio")}</b>
   <p>${L("No app store needed: it's a web app. On iPhone, tap Share, then Add to Home Screen. On Android, tap ⋮, then Install app.","No necesitas tienda de apps: es una app web. En iPhone, toca Compartir y luego Agregar a inicio. En Android, toca ⋮ y luego Instalar app.")}</p>${installEvt?`<button class="btn primary" style="margin-top:8px;padding:7px 14px" data-install>${L("Install DIY Cleaners","Instalar DIY Cleaners")}</button>`:""}</div>
   <button class="x" data-nobanner aria-label="${L("Dismiss","Cerrar")}">✕</button></div>`}
-function costCard(r){if(r.cost==null)return "";const sv=r.store-r.cost,good=sv>=0.05;
+function costCard(r){if(r.cost==null)return "";const f=scF(r);r=Object.assign({},r,{cost:r.cost*f,store:r.store*f,batch:r.batch*f});const sv=r.store-r.cost,good=sv>=0.05;
   return `<div class="card cost"><div class="sec" style="margin:0"><div class="k">${L("COST","COSTO")}</div><div>
   <div class="grid"><div><span class="muted small">${L("Make it","Hazlo tú")} (${sizeTxt(r.batch)})</span><span class="big" style="display:block">${L("about","aprox.")} ${usd(Math.max(r.cost,0.01))}</span></div>
   <div><span class="muted small">${esc(r.replaces[0].toUpperCase()+r.replaces.slice(1))}</span><span class="big" style="display:block">${L("about","aprox.")} ${usd(r.store)}</span></div></div>
   <div class="small">${good?L(`You save about <b>${usd(sv)}</b> a batch.`,`Ahorras aprox. <b>${usd(sv)}</b> por tanda.`):L("Store-bought costs about the same or less for this one, so make it for the ingredients, not the savings.","Esta cuesta más o menos lo mismo o menos en la tienda, así que hazla por los ingredientes, no por el ahorro.")}</div>
-  ${good?`<button class="btn primary noprint" style="margin-top:10px" data-made="${r.no}">${L("I made this · add","La hice · sumar")} ${usd(sv)} ${L("to my savings","a mis ahorros")}</button>`:""}
   <div class="muted small" style="margin-top:8px">${L("Estimate from typical US prices","Estimación con precios típicos de EE. UU.")} (${D.prices.as_of}). ${L("Your prices will vary.","Tus precios pueden variar.")}</div></div></div></div>`}
-function matches(){const t=fold(q.trim());return D.recipes.filter(r=>(!cat||r.cat===cat)&&(!t||t.split(/\s+/).every(w=>hay(r).includes(w))))}
+function matches(){const t=fold(q.trim());return ALL().filter(r=>(!cat||r.cat===cat)&&(!t||t.split(/\s+/).every(w=>hay(r).includes(w))))}
 function catGrid(rs,attr){return `<div class="cats">${D.categories.filter(c=>rs.some(r=>r.cat===c.id)).map(c=>{const n=rs.filter(r=>r.cat===c.id).length;
   return `<button class="catcard" ${attr(c.id)}><span class="ce">${ic(c.id)}</span><span class="n">${n}</span><b>${c.name}</b><span class="muted small">${plural(n)}</span></button>`}).join("")}</div>`}
-function grid(){return catGrid(D.recipes,id=>`data-cat="${id}"`)}
-function listHTML(){if(!cat&&!q.trim())return grid();const rs=matches();return (rs.slice(0,limit).map(r=>card(r)).join("")||`<p class="muted">${L("No recipes match","Ninguna receta coincide con")} “${esc(q)}”.</p>`)+
+function grid(){return catGrid(ALL(),id=>`data-cat="${id}"`)}
+function listHTML(){if(!cat&&!q.trim())return grid();const sb=cat?"":storeBlock(),sp=sb?new Set(storeRecipes(storeHit(q)).map(r=>r.no)):new Set(),rs=matches().filter(r=>!sp.has(r.no));return sb+(rs.slice(0,limit).map(r=>card(r)).join("")||(sb?"":`<p class="muted">${L("No recipes match","Ninguna receta coincide con")} “${esc(q)}”.</p>`))+
   (rs.length>limit?`<button class="btn wide" data-more>${L("Show more","Ver más")} (${L(`${rs.length-limit} left`,`quedan ${rs.length-limit}`)})</button>`:"")}
 function list(){
   const c=cat&&catOf(cat);
-  return (c?`<button class="back" data-cat="">‹ ${L("Categories","Categorías")}</button><h2 style="margin:2px 0 10px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px">${ic(c.id)}</span>${c.name} <span class="muted small">· ${D.recipes.filter(r=>r.cat===cat).length}</span></h2>`
-   :`<div class="hero"><h2>${L("Make it yourself","Hazlo tú mismo")}</h2><p>${L("Everyday products, with ingredients you can say out loud.","Productos de todos los días, con ingredientes que puedes pronunciar.")}</p></div>${banner()}${savingsCard()}<div class="note danger small">${L(`<b>Never mix bleach with vinegar,</b> ammonia, alcohol, peroxide or any other cleaner. Bleach mixes only with water.`,`<b>Nunca mezcles el cloro con vinagre,</b> amoníaco, alcohol, agua oxigenada ni ningún otro limpiador. El cloro solo se mezcla con agua.`)} <a href="#safety" data-tab="safety">${L("Never-mix chart","Tabla de lo que nunca se mezcla")}</a></div>`)+
+  return (c?`<button class="back" data-cat="">‹ ${L("Categories","Categorías")}</button><h2 style="margin:2px 0 10px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px">${ic(c.id)}</span>${c.name} <span class="muted small">· ${ALL().filter(r=>r.cat===cat).length}</span></h2>`
+   :`<div class="hero"><h2>${L("Make it yourself","Hazlo tú mismo")}</h2><p>${L("Everyday products, with ingredients you can say out loud.","Productos de todos los días, con ingredientes que puedes pronunciar.")}</p></div>${banner()}${savingsCard()}${todayCard()}<div class="note danger small">${L(`<b>Never mix bleach with vinegar,</b> ammonia, alcohol, peroxide or any other cleaner. Bleach mixes only with water.`,`<b>Nunca mezcles el cloro con vinagre,</b> amoníaco, alcohol, agua oxigenada ni ningún otro limpiador. El cloro solo se mezcla con agua.`)} <a href="#safety" data-tab="safety">${L("Never-mix chart","Tabla de lo que nunca se mezcla")}</a></div>`)+
   `<input class="search" id="q" type="search" placeholder="${c?L(`Search ${c.name}`,`Buscar en ${c.name}`):L(`Search all ${D.recipes.length} recipes`,`Buscar en las ${D.recipes.length} recetas`)}" value="${esc(q)}" aria-label="${L("Search recipes","Buscar recetas")}">
-  <div id="list" style="margin-top:10px">${listHTML()}</div>`;
+  ${c?"":storeChips()}<div id="list" style="margin-top:10px">${listHTML()}</div>`;
 }
 function detail(r){
   const c=catOf(r.cat),fav=S.saved.includes(r.no);
   const row=(k,v)=>`<div class="sec"><div class="k">${k}</div><div>${v}</div></div>`;
   return `<button class="back" data-back>‹ ${L("Back","Volver")}</button>
-  <div class="card"><div class="rc" style="cursor:default"><div class="emo">${ic(r.cat)}</div><div class="t"><span class="muted small">#${pad(r.no)} · ${c.name}</span><h2 style="margin:2px 0;font-size:1.2rem">${esc(r.name)}</h2>${badge(r)}</div>
+  <div class="card"><div class="rc" style="cursor:default"><div class="emo">${ic(r.cat)}</div><div class="t"><span class="muted small">${r.mine?L("My recipe","Mi receta"):"#"+pad(r.no)} · ${c.name}</span><h2 style="margin:2px 0;font-size:1.2rem">${esc(r.name)}</h2>${badge(r)}</div>
   <button class="fav noprint" data-fav="${r.no}" aria-label="${fav?L("Remove from saved","Quitar de guardadas"):L("Save","Guardar")}">${fav?"♥":"♡"}</button></div>
-  <p class="small muted" style="margin:8px 0 0">${G(r.germ)[1]}</p></div>
+  <p class="small muted" style="margin:8px 0 0">${r.mine?L("Your own recipe, kept on this device. DIY Cleaners hasn't tested it, and it makes no germ-kill claim. Test a hidden spot first.","Tu propia receta, guardada en este dispositivo. DIY Cleaners no la ha probado y no promete eliminar gérmenes. Prueba primero en un lugar escondido."):G(r.germ)[1]}</p></div>
   ${r.germ==="disinfects"||r.germ==="sanitizes"?`<div class="note danger small">${L("<b>Bleach mixes only with water.</b> Never add vinegar, lemon, ammonia, alcohol, peroxide or any other cleaner.","<b>El cloro solo se mezcla con agua.</b> Nunca le agregues vinagre, limón, amoníaco, alcohol, agua oxigenada ni ningún otro limpiador.")}</div>`:""}
-  <div class="card">
-  ${row(L("INGREDIENTS","INGREDIENTES"),`<ul style="margin:0">${r.ing.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)}
+  ${scaler(r)}<div class="card">
+  ${row(L("INGREDIENTS","INGREDIENTES"),`<ul style="margin:0">${r.ing.map(i=>`<li>${esc(scaleIng(i,scF(r)))}</li>`).join("")}</ul>`)}
   ${row(L("PREPARE","PREPARACIÓN"),esc(r.prepare))}${row(L("APPLY","CÓMO APLICAR"),esc(r.apply))}
-  ${row(L("LIMITS","LÍMITES"),`<ul style="margin:0">${r.limits.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)}
+  ${r.mine?"":row(L("LIMITS","LÍMITES"),`<ul style="margin:0">${r.limits.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)}
   ${row(L("STORAGE","CÓMO GUARDAR"),esc(r.storage))}</div>
-  ${costCard(r)}
-  <div class="noprint" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-tab="safety"><span class="bi">${ic("nevermix")}</span>${L("Never-mix chart","Tabla de lo que nunca se mezcla")}</button></div>
-  <p class="small muted">${r.src==="book"?L("From VYBEON Clean: 250 DIY Household Cleaning Recipes.","Del libro VYBEON Clean: 250 DIY Household Cleaning Recipes."):L("From the DIY Cleaners recipe library.","De la biblioteca de recetas de DIY Cleaners.")} ${L("Test a hidden spot first and label every container with contents and date.","Prueba primero en un lugar escondido y etiqueta cada recipiente con su contenido y la fecha.")}</p>
-  <div class="printbar noprint"><button class="btn primary wide" onclick="window.print()"><span class="bi">${ic("print")}</span>${L("Print this recipe","Imprimir esta receta")}</button>
-  <button class="btn wide noprint" data-report="${r.no}"><span class="bi">${ic("nevermix")}</span>${L("Report a problem with this recipe","Reportar un problema con esta receta")}</button></div>`;
+  ${costCard(r)}${madeCard(r)}${notesCard(r)}
+  <div class="noprint" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-tab="safety"><span class="bi">${ic("nevermix")}</span>${L("Never-mix chart","Tabla de lo que nunca se mezcla")}</button>${shopBtn(r)}${(r.needs||[]).includes("eo")?`<button class="btn" data-tab="oils"><span class="bi">${ic("drop")}</span>${L("Essential oil helper","Ayuda con aceites esenciales")}</button>`:""}${r.mine?`<button class="btn" data-editr="${r.no}"><span class="bi">${ic("pen")}</span>${L("Edit my recipe","Editar mi receta")}</button>`:`<button class="btn" data-copyr="${r.no}"><span class="bi">${ic("pen")}</span>${L("Make my own version","Hacer mi versión")}</button>`}</div>
+  <p class="small muted">${r.mine?"":r.src==="book"?L("From VYBEON Clean: 250 DIY Household Cleaning Recipes.","Del libro VYBEON Clean: 250 DIY Household Cleaning Recipes."):L("From the DIY Cleaners recipe library.","De la biblioteca de recetas de DIY Cleaners.")} ${L("Test a hidden spot first and label every container with contents and date.","Prueba primero en un lugar escondido y etiqueta cada recipiente con su contenido y la fecha.")}</p>
+  ${shareBar(r)}<div class="printbar noprint" style="margin-top:0">${r.mine?"":`<button class="btn wide noprint" data-report="${r.no}"><span class="bi">${ic("nevermix")}</span>${L("Report a problem with this recipe","Reportar un problema con esta receta")}</button>`}</div>`;
 }
 function pantry(){
-  const have=new Set(S.have),ok=D.recipes.filter(r=>r.needs.length&&r.needs.every(n=>have.has(n))),near=D.recipes.filter(r=>!ok.includes(r)&&r.needs.filter(n=>!have.has(n)).length===1);
+  const have=new Set(S.have),ok=ALL().filter(r=>r.needs.length&&r.needs.every(n=>have.has(n))),near=ALL().filter(r=>!ok.includes(r)&&r.needs.filter(n=>!have.has(n)).length===1);
   const nm=Object.fromEntries(PANTRY.map(p=>[p[0],PN(p[0])])),PR=Object.fromEntries(D.prices.items.map(p=>[p.key,p]));
   const needLine=r=>`<br><span class="small" style="color:var(--warn)">${L("Need","Falta")}: ${r.needs.filter(n=>!have.has(n)).map(n=>nm[n]).join(", ")}</span>`;
   if(pc){const [kind,id]=pc.split(":"),c=catOf(id),rs=(kind==="ok"?ok:near).filter(r=>r.cat===id);
     return `<button class="back" data-pc="">‹ ${L("What can I make?","¿Qué puedo hacer?")}</button><h2 style="margin:2px 0 4px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px">${ic(id)}</span>${c.name} <span class="muted small">· ${rs.length}</span></h2>
     <p class="small muted" style="margin:0">${kind==="ok"?L("You can make these now","Puedes hacerlas ya"):L("One ingredient away","Te falta un ingrediente")}</p>${rs.map(r=>card(r,kind==="ok"?"":needLine(r))).join("")||`<p class="muted small">${L("Nothing here now. Go back and tick more ingredients.","Por ahora no hay nada aquí. Regresa y marca más ingredientes.")}</p>`}`}
-  return `<h2 style="margin-top:6px">${L("What do you have?","¿Qué tienes?")}</h2><p class="small muted">${L("Tick what's in your cupboard. Water is always assumed. Prices are typical US prices","Marca lo que tienes en tu alacena. Siempre se da por hecho que tienes agua. Los precios son típicos de EE. UU.")} (${D.prices.as_of}).</p>
+  return `${row("cart",L("Shopping list","Lista de compras"),L(`${shopLeft()} to buy · add missing ingredients from any recipe`,`${shopLeft()} por comprar · agrega lo que falta desde cualquier receta`),'data-tab="shop"')}<h2 style="margin-top:6px">${L("What do you have?","¿Qué tienes?")}</h2><p class="small muted">${L("Tick what's in your cupboard. Water is always assumed. Prices are typical US prices","Marca lo que tienes en tu alacena. Siempre se da por hecho que tienes agua. Los precios son típicos de EE. UU.")} (${D.prices.as_of}).</p>
   <div class="pantry">${PANTRY.map(([k,v])=>`<label${k==="ammonia"?' class="amm"':""}><input type="checkbox" data-have="${k}" ${have.has(k)?"checked":""}> <span>${PN(k)}${k==="ammonia"?" ⚠":""}${PR[k]?`<span class="price">${usd(PR[k].price)} · ${PR[k].size}</span>`:""}</span></label>`).join("")}</div>
   <h2>${L("You can make now","Puedes hacer ya")} <span class="muted small">· ${ok.length}</span></h2>${ok.length?catGrid(ok,id=>`data-pc="ok:${id}"`):`<p class="muted small">${L("Tick a few ingredients to see recipes.","Marca algunos ingredientes para ver recetas.")}</p>`}
   ${near.length?`<h2>${L("One ingredient away","Te falta un ingrediente")} <span class="muted small">· ${near.length}</span></h2>`+catGrid(near,id=>`data-pc="near:${id}"`):""}`;
@@ -533,7 +574,6 @@ function safetyES(){
   <div style="display:flex;gap:8px"><button class="btn primary" style="flex:1" data-accept>Sí, acepto</button><button class="btn" style="flex:1;justify-content:center" data-decline>No acepto</button></div></div>`
   :`<p class="small muted">Aceptaste estas advertencias el ${new Date(S.accepted).toLocaleDateString("es-US")}.</p>`}`;
 }
-function saved(){const rs=D.recipes.filter(r=>S.saved.includes(r.no));return `<h2 style="margin-top:6px">${L("Saved recipes","Recetas guardadas")}</h2>${rs.map(r=>card(r)).join("")||`<p class="muted">${L("Tap ♡ on a recipe to keep it here.","Toca ♡ en una receta para guardarla aquí.")}</p>`}`}
 const row=(icon,title,sub,attr)=>`<div class="card"><${attr.startsWith("href")?"a":"button"} class="rc" ${attr} style="text-decoration:none"><div class="emo">${ic(icon)}</div><div class="t"><b>${title}</b><span class="muted small">${sub}</span></div><span class="muted">›</span></${attr.startsWith("href")?"a":"button"}></div>`;
 function settings(){return `<h2 style="margin-top:6px">${L("Settings","Ajustes")}</h2>
   ${DONATE_URL?row("coffee",L("Buy me a coffee","Invítame un café"),L("Support the developer with a small tip","Apoya al desarrollador con una pequeña propina"),`href="${DONATE_URL}" target="_blank" rel="noopener" data-donate`):""}
@@ -547,7 +587,7 @@ function settings(){return `<h2 style="margin-top:6px">${L("Settings","Ajustes")
   ${row("nevermix",L("Report a problem","Reportar un problema"),L("Sends it straight to the VYBEON team","Llega directo al equipo VYBEON"),'data-report=""')}
   ${row("safety",L("Safety warnings","Advertencias de seguridad"),L("Read the never-mix chart again","Vuelve a leer lo que nunca se mezcla"),'data-tab="safety"')}
   ${row("about",L("About","Acerca de"),L(`Version ${VERSION}, recipe sources and what's new`,`Versión ${VERSION}, fuentes de las recetas y novedades`),'data-tab="about"')}
-  ${savingsCard()}<button class="btn wide" style="justify-content:center" data-reset>${resetArm?L("Tap again to reset savings to $0.00","Toca otra vez para reiniciar los ahorros a $0.00"):L("Reset savings","Reiniciar ahorros")}</button>
+  ${savingsCard()}<button class="btn wide" style="justify-content:center" data-reset>${resetArm?L("Tap again to reset savings and impact to zero","Toca otra vez para reiniciar ahorros e impacto a cero"):L("Reset savings and impact","Reiniciar ahorros e impacto")}</button>
   ${S.noBanner&&!standalone()?`<button class="btn wide" style="justify-content:center;margin-top:8px" data-showbanner>${L("Show the Home Screen tip again","Mostrar otra vez el aviso de la pantalla de inicio")}</button>`:""}`}
 let resetArm=false;
 function help(){return `<button class="back" data-tab="settings">‹ ${L("Settings","Ajustes")}</button><h2 style="margin-top:4px">${L("Help","Ayuda")}</h2>`+
@@ -564,7 +604,7 @@ function about(){const m=D.merge,cnt=g=>D.recipes.filter(r=>r.germ===g).length;
   <span class="muted">${D.recipes.filter(r=>r.src==="book").length} from <i>VYBEON Clean: 250 DIY Household Cleaning Recipes</i>, plus ${m.library_kept.length} from the DIY Cleaners library. ${m.duplicates.length} library recipes matched book recipes and were combined. ${m.left_out.length} left out for safety.</span></div>
   <h2>What's new</h2>${CHANGES.map(([v,t],i)=>`<div class="card small"><span class="badge ${i?"g-cleans":"g-disinfects"}" style="margin:0 8px 0 0">${v}</span>${t}</div>`).join("")}
   <h2>Prices</h2><p class="small muted">${D.prices.note} Ingredient prices are as of ${D.prices.as_of}. Store-bought comparisons use typical ready-to-use prices per ounce for each kind of product, or a diluted store concentrate for bucket and soak-size batches. ${D.recipes.filter(r=>r.cost!=null).length} of ${D.recipes.length} recipes have a cost estimate; the rest use “label amount” products or tools only.</p>
-  <h2>Privacy</h2><p class="small">Everything you save stays in this browser on this device, including the coffee reminder counters. Nothing is sent anywhere.</p>
+  <h2>Privacy</h2><p class="small">Everything you save stays in this browser on this device, including your own recipes, shopping list, routine, batches, ratings and notes, and the coffee reminder counters. Nothing is sent anywhere unless you choose to share a recipe or list.</p>
   <p class="small muted">Homemade cleaners aren't lab-tested. This app is general household information, not medical, veterinary or professional advice. Follow product labels and manufacturer instructions.</p>
   <p class="small muted" style="text-align:center">© 2026 Michael Gaylan (VYBEON). All rights reserved.</p>
   <p class="small muted" style="text-align:center">Version ${VERSION} · Build ${BUILD} · <a href="${REPO}" target="_blank" rel="noopener">Source on GitHub</a></p>`}
@@ -579,7 +619,7 @@ function aboutES(m,cnt){
   <span class="muted">${D.recipes.filter(r=>r.src==="book").length} del libro <i>VYBEON Clean: 250 DIY Household Cleaning Recipes</i>, más ${m.library_kept.length} de la biblioteca de DIY Cleaners. ${m.duplicates.length} recetas de la biblioteca coincidían con recetas del libro y se combinaron. ${m.left_out.length} se excluyó por seguridad.</span></div>
   <h2>Novedades</h2>${CHANGES_ES.map(([v,t],i)=>`<div class="card small"><span class="badge ${i?"g-cleans":"g-disinfects"}" style="margin:0 8px 0 0">${v}</span>${t}</div>`).join("")}
   <h2>Precios</h2><p class="small muted">${D.prices.note} Los precios de los ingredientes son de ${D.prices.as_of}. Las comparaciones con productos de tienda usan precios típicos por onza de productos listos para usar de cada tipo, o un concentrado de tienda diluido para tandas de cubeta o de remojo. ${D.recipes.filter(r=>r.cost!=null).length} de ${D.recipes.length} recetas tienen un costo estimado; las demás usan productos en “cantidad de la etiqueta” o solo herramientas.</p>
-  <h2>Privacidad</h2><p class="small">Todo lo que guardas se queda en este navegador, en este dispositivo, incluidos los contadores del recordatorio de café. No se envía nada a ningún lado.</p>
+  <h2>Privacidad</h2><p class="small">Todo lo que guardas se queda en este navegador, en este dispositivo, incluidas tus propias recetas, lista de compras, rutina, tandas, calificaciones y notas, y los contadores del recordatorio de café. No se envía nada a ningún lado, salvo que tú decidas compartir una receta o lista.</p>
   <h2>Traducción</h2><p class="small muted">Las recetas y las advertencias se tradujeron del inglés. Si algo no se entiende o parece incorrecto, usa Reportar un problema.</p>
   <p class="small muted">Los limpiadores caseros no se prueban en laboratorio. Esta app es información general para el hogar, no consejo médico, veterinario ni profesional. Sigue las etiquetas de los productos y las instrucciones de los fabricantes.</p>
   <p class="small muted" style="text-align:center">© 2026 Michael Gaylan (VYBEON). Todos los derechos reservados.</p>
@@ -603,6 +643,322 @@ function dnShow(kind){dnClose();const el=document.createElement("div"),app=L("DI
   document.body.appendChild(el);if(kind==="cup")setTimeout(()=>{if(el.isConnected)el.remove()},20000)}
 function dnCard(){if(document.querySelector(".dn"))return;setTimeout(()=>{if(tab==="recipes"&&!open&&!cat&&!q.trim()&&!amm&&askOk("card")){dnMark("card");dnShow("card")}},4000)}
 function dnCup(){if(askOk("cup")){dnMark("cup");setTimeout(()=>dnShow("cup"),900)}}
+/* ===== 1.8.0 (MAKE-036..045): my recipes, share, shopping list, batch scaler, essential oil helper,
+   cleaning routine, make-again reminders, impact tracker, ratings and notes, store-product search.
+   Everything here is kept in this browser (S); nothing is sent anywhere. ===== */
+Object.assign(IC,{
+ cart:'<path d="M3 4h2.5l2.2 11h10.6l2-7.5H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2.2 2.2 4.3-4.3"/>',
+ pen:'<path d="M4 20l1-4.2L16.2 4.6a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19z"/><path d="M14.5 6.3l3.2 3.2"/>',
+ share:'<path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/>',
+ drop:'<path d="M12 3.2c3.6 4.3 6 7.7 6 10.8a6 6 0 0 1-12 0c0-3.1 2.4-6.5 6-10.8z"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.4 2.6"/>',
+ leaf:'<path d="M5 19c0-8 5.5-13.5 15-14-.4 9.6-6 15-14 15"/><path d="M5 19c3-4 6-6.5 9.5-8.5"/>',
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+ flask:'<path d="M9.5 3.5h5M10.5 3.5v5.2L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L13.5 8.7V3.5"/><path d="M7.5 14h9"/>',
+ scale:'<path d="M4 12h16"/><path d="M7 8.5L4 12l3 3.5M17 8.5l3 3.5-3 3.5"/>',
+ swap:'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>'});
+/* ---- shared helpers ---- */
+const ALL=()=>D.recipes.concat(S.mine);
+const findR=no=>ALL().find(x=>x.no===+no);
+const enR=no=>(D_EN&&D_EN.recipes.find(x=>x.no===+no))||S.mine.find(x=>x.no===+no);
+const needsOf=r=>PANTRY.filter(([k,,re])=>r.ing.some(i=>!/optional/i.test(i)&&re.test(i.toLowerCase()))).map(p=>p[0]);
+S.mine=(S.mine||[]).filter(r=>r&&r.no);S.mine.forEach(r=>{r.needs=needsOf(r)});
+S.shop=S.shop||[];S.notes=S.notes||{};S.batches=S.batches||[];S.made=Object.assign({n:0,saved:0,oz:0,bottles:0,free:0},S.made||{});
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const dayN=s=>Math.round(new Date(s+"T12:00:00")/DAY);
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const fmtD=s=>new Date(s+"T12:00:00").toLocaleDateString(S.lang==="es"?"es-US":"en-US",{month:"short",day:"numeric"});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const SUBTABS={mine:"saved",edit:"saved",shop:"saved",routine:"saved",batches:"saved",oils:"saved",notes:"saved",import:"saved"};
+function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.className="show";clearTimeout(e._t);e._t=setTimeout(()=>e.className="",2600)}
+const hdr=(back,title,icon)=>`<button class="back" data-tab="${back}">‹ ${back==="saved"?L("My stuff","Lo mío"):L("Back","Volver")}</button><h2 style="margin:2px 0 8px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;flex:none">${ic(icon)}</span>${title}</h2>`;
+const KLBL=t=>`<div class="k" style="font-size:.7rem;font-weight:800;letter-spacing:1.2px;color:var(--muted);margin:14px 0 6px">${t}</div>`;
+
+/* ---- MAKE-036 never-mix check for any recipe a person writes or imports (English and Spanish words) ---- */
+function mixCheck(lines){const t=fold(lines.join(" \n "));const has=re=>re.test(t);
+  const bleach=/\bbleach\b|\bcloro\b|lejia|hipoclorito/.test(t.replace(/oxygen bleach|blanqueador con oxigeno|percarbonat\w*/g,""));
+  const acid=has(/vinegar|vinagre|lemon|limon|\blime|\blima|citric|citrico|\bacid|\bacido/),amm=has(/ammonia|amoniaco/),alc=has(/alcohol|vodka/),per=has(/peroxide|peroxido|agua oxigenada/);
+  const out=[];
+  if(bleach&&acid)out.push(L("Bleach + vinegar, lemon or any acid makes chlorine gas.","Cloro + vinagre, limón o cualquier ácido produce gas cloro."));
+  if(bleach&&amm)out.push(L("Bleach + ammonia makes chloramine gas.","Cloro + amoníaco produce gas de cloramina."));
+  if(bleach&&alc)out.push(L("Bleach + rubbing alcohol makes chloroform.","Cloro + alcohol produce cloroformo."));
+  if(bleach&&per)out.push(L("Bleach + hydrogen peroxide reacts violently.","Cloro + agua oxigenada reacciona con violencia."));
+  if(per&&/vinegar|vinagre/.test(t))out.push(L("Hydrogen peroxide + vinegar in one bottle makes corrosive peracetic acid.","Agua oxigenada + vinagre en la misma botella produce ácido peracético corrosivo."));
+  if(has(/drain cleaner|destapa/)&&(bleach||acid||amm))out.push(L("Never add anything to a drain cleaner.","Nunca le agregues nada a un destapacaños."));
+  return out}
+
+/* ---- MAKE-042 use-by window from each recipe's English storage text (0 = mix fresh, nothing to track) ---- */
+function useDays(no){const d=useDays0(no);return d>1?d:0}
+function useDays0(no){const r=enR(no);if(!r)return 0;if(r.mine)return +r.ud||0;const s=r.storage.toLowerCase();
+  if(/mix fresh daily|fresh each day/.test(s))return 1;if(/mix fresh weekly/.test(s))return 7;
+  if(/mix fresh|nothing to store|use immediately|just before use|mix only the amount/.test(s))return 0;
+  if(/every few days/.test(s))return 3;if(/2 to 3 days/.test(s))return 2;if(/indefinitely|loads/.test(s))return 0;
+  const m=s.match(/(\d+)\s*(?:to \d+\s*)?(day|week|month|year)s?\b/);return m?+m[1]*{day:1,week:7,month:30,year:365}[m[2]]:0}
+const batchOf=no=>S.batches.find(b=>b.no===+no);
+const bLeft=b=>b.days?dayN(addDays(b.at,b.days))-dayN(today()):null;
+const bDue=b=>b.days&&bLeft(b)<=(b.days>=7?2:0);
+const dueBatches=()=>S.batches.filter(b=>bDue(b)&&findR(b.no));
+
+/* ---- MAKE-039 batch size scaler ---- */
+const UN={tsp:[1,"teaspoon","teaspoons","cucharadita","cucharaditas"],tbsp:[3,"tablespoon","tablespoons","cucharada","cucharadas"],cup:[48,"cup","cups","taza","tazas"],
+ pint:[96,"pint","pints","pinta","pintas"],quart:[192,"quart","quarts","cuarto de galón","cuartos de galón"],gallon:[768,"gallon","gallons","galón","galones"]};
+const UNRE=/^(teaspoons?|tsp|tablespoons?|tbsp|cups?|pints?|quarts?|gallons?|cucharaditas?|cdtas?|cucharadas?|cdas?|tazas?|pintas?|cuartos? de gal[oó]n|gal[oó]n|galones|drops?|gotas?|oz|ounces?|onzas?|ml|lemons?|limes?|oranges?|lim[oó]n|limones|naranjas?)\b/i;
+const unitKey=u=>{u=u.toLowerCase();return /^(teaspoon|tsp|cucharadita|cdta)/.test(u)?"tsp":/^(tablespoon|tbsp|cucharada|cda)/.test(u)?"tbsp":/^(cup|taza)/.test(u)?"cup":/^(pint)/.test(u)?"pint":/^cuarto|^quart/.test(u)?"quart":/^(gallon|gal)/.test(u)?"gallon":null};
+const pnum=s=>s.trim().split(/\s+/).reduce((a,p)=>a+(p.includes("/")?(+p.split("/")[0])/(+p.split("/")[1]):+p),0);
+function nice(n){if(n>=10)return String(Math.round(n));const w=Math.floor(n),f=n-w,F=[[0,""],[1/8,"1/8"],[1/4,"1/4"],[1/3,"1/3"],[1/2,"1/2"],[2/3,"2/3"],[3/4,"3/4"],[1,""]];
+  const b=F.reduce((a,c)=>Math.abs(c[0]-f)<Math.abs(a[0]-f)?c:a);const W=b[0]===1?w+1:w;return (W?W+(b[1]?" ":""):"")+(b[1]||(W?"":"1/8"))}
+function scaleIng(line,f){if(f===1)return line;const NUM="(\\d+(?:\\.\\d+)?(?:\\s+\\d+\\/\\d+)?|\\d+\\/\\d+)";
+  const m=line.match(new RegExp("^"+NUM+"(?:\\s*(?:to|a|-)\\s*"+NUM+")?\\s+"));if(!m)return line;const rest=line.slice(m[0].length),um=rest.match(UNRE);if(!um)return line;
+  const es=/[áéíóúñ]|^(cuchar|cdt|cda|taza|pinta|cuarto|gal[oó]n|galones|gota|onza|lim[oó]n|limones|naranja)/i.test(um[1]),a=pnum(m[1])*f,b=m[2]?pnum(m[2])*f:null,k=unitKey(um[1]);
+  const after=rest.slice(um[0].length);
+  if(k){const tsp=a*UN[k][0],big=UN[k][0]>=192;const pick=tsp>=768&&big?"gallon":tsp>=192&&big?"quart":tsp>=12?"cup":tsp>=3?"tbsp":"tsp";const v=tsp/UN[pick][0],v2=b!=null?b*UN[k][0]/UN[pick][0]:null;
+    const plural=(v2??v)>1;return `${nice(v)}${v2!=null?(es?" a ":" to ")+nice(v2):""} ${UN[pick][(es?3:1)+(plural?1:0)]}${after}`}
+  const u=um[1],drop=/^(drop|gota)/i.test(u),r=x=>drop?String(Math.max(1,Math.round(x))):nice(x),many=(b??a)>1;
+  let uu=u;if(many){if(/^(drop|lemon|lime|orange|gota|naranja)$/i.test(u))uu=u+"s";else if(/^lim[oó]n$/i.test(u))uu="limones"}
+  return `${r(a)}${b!=null?(es?" a ":" to ")+r(b):""} ${uu}${after}`}
+let sc={no:0,f:1,oz:0};
+const scF=r=>sc.no===r.no?sc.f:1;
+function scaler(r){const f=scF(r),en=enR(r.no),base=r.batch||(en&&en.batch);const opt=[[.5,"½×"],[1,"1×"],[2,"2×"],[3,"3×"]];
+  return `<div class="card noprint scl"><div class="sec" style="margin:0"><div class="k">${L("BATCH SIZE","TAMAÑO")}</div><div>
+  <div class="chips2">${opt.map(([v,t])=>`<button class="chip2${f===v&&!sc.oz?" on":""}" data-scale="${v}">${t}</button>`).join("")}</div>
+  ${base?`<div class="chips2" style="margin-top:8px">${[8,16,32,128].map(oz=>`<button class="chip2${sc.no===r.no&&sc.oz===oz?" on":""}" data-scoz="${oz}">${oz===128?"1 gal":oz+" oz"}</button>`).join("")}
+   <label class="small muted" style="display:flex;align-items:center;gap:6px">${L("or","o")} <input id="scoz" type="number" inputmode="decimal" min="1" max="640" class="search mini" value="${sc.no===r.no&&sc.oz&&![8,16,32,128].includes(sc.oz)?sc.oz:""}" placeholder="oz" aria-label="${L("Custom bottle size in ounces","Tamaño de botella en onzas")}"> oz</label></div>
+   <div class="small muted" style="margin-top:6px">${L("Original batch","Tanda original")}: ${sizeTxt(base)}${f!==1?` · ${L("now","ahora")} ${sizeTxt(base*f)}`:""}</div>`:""}
+  ${f!==1?`<div class="small" style="margin-top:6px;color:var(--warn)">${L(`Amounts are ${+f.toFixed(2)}×. Steps are written for the original size, so use a container that fits.`,`Cantidades ×${+f.toFixed(2)}. Los pasos están escritos para el tamaño original; usa un recipiente adecuado.`)}</div>`:""}
+  </div></div></div>`}
+
+/* ---- MAKE-043 impact + MAKE-042 batch log: one tap logs a batch ---- */
+function logBatch(r){const f=scF(r),en=enR(r.no)||r,oz=(en.batch||16)*f,sv=r.cost!=null?Math.max(0,r.store-r.cost)*f:0,m=S.made;
+  m.n++;m.saved=Math.round((m.saved+sv)*100)/100;m.oz=Math.round((m.oz+oz)*10)/10;m.bottles=Math.round((m.bottles+oz/32)*100)/100;
+  if(!(r.needs||[]).some(k=>k==="bleach"||k==="borax"||k==="ammonia"))m.free++;
+  const days=useDays(r.no);S.batches=S.batches.filter(b=>b.no!==r.no);if(days)S.batches.push({no:r.no,at:today(),days,f});save();return {sv,days}}
+function impactRow(){const m=S.made;if(!m.n)return "";const b=m.bottles<10?m.bottles.toFixed(1).replace(/\.0$/,""):Math.round(m.bottles);
+  return `<div class="impact"><div><b>${b}</b><span>${L("store bottles skipped","botellas de tienda evitadas")}</span></div><div><b>${Math.round(m.oz)}</b><span>${L("oz mixed at home","oz hechas en casa")}</span></div><div><b>${m.free}</b><span>${L("batches with no bleach, ammonia or borax","tandas sin cloro, amoníaco ni bórax")}</span></div></div>`}
+function savingsCard(){const m=S.made;return `<div class="save"><div class="k">${L("SAVED BY MAKING IT YOURSELF","AHORRADO AL HACERLO TÚ MISMO")}</div><div class="amt glowtext">${usd(m.saved)}</div>
+  <p>${m.n?L(`${m.n} batch${m.n===1?"":"es"} made. Tap “I made a batch” on a recipe to keep counting.`,`${m.n} tanda${m.n===1?"":"s"} hecha${m.n===1?"":"s"}. Toca “Hice una tanda” en una receta para seguir contando.`):L("Make your first batch to start counting","Haz tu primera tanda para empezar a contar")}</p>${impactRow()}</div>`}
+function madeCard(r){const b=batchOf(r.no),d=useDays(r.no),f=scF(r),sv=r.cost!=null?Math.max(0,r.store-r.cost)*f:0;
+  const st=b?(b.days?(bLeft(b)<0?`<span style="color:var(--bad)">${L(`Made ${fmtD(b.at)}. Past its use-by date (${fmtD(addDays(b.at,b.days))}): time for a fresh batch.`,`Hecha el ${fmtD(b.at)}. Ya pasó su fecha (${fmtD(addDays(b.at,b.days))}): toca hacer una tanda nueva.`)}</span>`
+    :L(`Made ${fmtD(b.at)} · use by ${fmtD(addDays(b.at,b.days))} (${bLeft(b)} day${bLeft(b)===1?"":"s"} left)`,`Hecha el ${fmtD(b.at)} · usar antes del ${fmtD(addDays(b.at,b.days))} (quedan ${bLeft(b)} día${bLeft(b)===1?"":"s"})`)):""):"";
+  return `<div class="card noprint"><div class="sec" style="margin:0"><div class="k">${L("MADE IT?","¿LA HICISTE?")}</div><div>
+  <button class="btn primary" data-made="${r.no}">${ic("flask",1).replace('class="ic"','class="ic" style="width:22px;height:22px"')}${L("I made a batch","Hice una tanda")}${sv>=0.05?` · ${L("save","ahorro")} ${usd(sv)}`:""}</button>
+  <div class="small muted" style="margin-top:8px" id="madest">${st||(d?L(`Keeps about ${d} day${d===1?"":"s"}. We'll remind you in the app when it's time to make more.`,`Dura unos ${d} día${d===1?"":"s"}. Te avisaremos en la app cuando toque hacer más.`):L("Mix this one fresh each time, so there's no batch to track. It still counts toward your savings and impact.","Esta se prepara fresca cada vez, así que no hay tanda que seguir. Igual cuenta para tus ahorros e impacto."))}</div></div></div></div>`}
+
+/* ---- MAKE-044 ratings and notes ---- */
+const stars=n=>n?`<span class="stars" aria-label="${n}/5">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span>`:"";
+function notesCard(r){const n=S.notes[r.no]||{};return `<div class="card noprint"><div class="sec" style="margin:0"><div class="k">${L("MY RATING","MI CALIFICACIÓN")}</div><div>
+  <div class="starbar" role="radiogroup" aria-label="${L("Rate this recipe","Califica esta receta")}">${[1,2,3,4,5].map(i=>`<button data-star="${i}" data-sr="${r.no}" role="radio" aria-checked="${n.s===i}" aria-label="${i}/5" class="${(n.s||0)>=i?"on":""}">★</button>`).join("")}</div>
+  <textarea id="rnote" data-nr="${r.no}" class="search" rows="2" style="margin-top:8px;resize:vertical" placeholder="${L("My notes, e.g. worked great on grout","Mis notas, p. ej. funcionó muy bien en las juntas")}">${esc(n.t||"")}</textarea>
+  <div class="small muted">${L("Saved on this device as you type.","Se guarda en este dispositivo mientras escribes.")}</div></div></div></div>`}
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="rnote"){const no=t.dataset.nr,n=S.notes[no]||{};n.t=t.value.slice(0,1000);if(!n.t&&!n.s)delete S.notes[no];else S.notes[no]=n;save()}
+  if(t.id==="scoz"){const v=+t.value,r=findR(open),en=r&&(enR(r.no)||r);if(r&&en.batch&&v>0){clearTimeout(t._t);t._t=setTimeout(()=>{sc={no:r.no,f:Math.round(v/en.batch*100)/100,oz:v};redrawRecipe()},500)}}
+  if(t.id==="eooz"){const v=+t.value;if(v>0){eo.oz=v;const o=$("#eoout");if(o)o.innerHTML=eoOut()}}});
+
+/* ---- MAKE-037 share a recipe ---- */
+const link=h=>location.origin+location.pathname+"#"+h;
+function shareText(r){const g=r.mine?L("MY RECIPE","MI RECETA"):G(r.germ)[0],f=scF(r);
+  return `${r.name} (${g})\n\n${L("Ingredients","Ingredientes")}${f!==1?` (${+f.toFixed(2)}×)`:""}:\n${r.ing.map(i=>"• "+scaleIng(i,f)).join("\n")}\n\n${L("Prepare","Preparación")}: ${r.prepare}\n${L("Apply","Cómo aplicar")}: ${r.apply}\n${(r.limits||[]).length?L("Limits","Límites")+": "+r.limits.join(" ")+"\n":""}${L("Storage","Cómo guardar")}: ${r.storage}\n\n${L("Never mix bleach with vinegar, ammonia, alcohol, peroxide or any other cleaner.","Nunca mezcles el cloro con vinagre, amoníaco, alcohol, agua oxigenada ni otro limpiador.")}\n${L("From DIY Cleaners","De DIY Cleaners")}: ${r.mine?shareLink(r):link(pad(r.no))}`}
+const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+const shareLink=r=>link("share="+b64u(JSON.stringify({n:r.name,c:r.cat,i:r.ing,p:r.prepare,a:r.apply,s:r.storage,u:r.ud||0})));
+function shareOut(title,text,url){if(navigator.share){navigator.share(url?{title,text,url}:{title,text}).catch(()=>{});return}copyText(text+(url&&!text.includes(url)?"\n"+url:""));toast(L("Copied. Paste it into a message or email.","Copiado. Pégalo en un mensaje o correo."))}
+function shareBar(r){return `<div class="printbar noprint"><button class="btn primary wide" data-share="${r.no}"><span class="bi">${ic("share")}</span>${L("Share this recipe","Compartir esta receta")}</button>
+  <div style="display:flex;gap:8px"><button class="btn wide" style="justify-content:center" data-copylink="${r.no}">${L("Copy link","Copiar enlace")}</button>
+  <button class="btn wide" style="justify-content:center" onclick="window.print()"><span class="bi">${ic("print")}</span>${L("Print or save PDF","Imprimir o PDF")}</button></div></div>`}
+
+/* ---- MAKE-038 shopping list ---- */
+function shopAdd(keys,no){let n=0;keys.forEach(k=>{const it=S.shop.find(x=>x.k===k);if(it){if(no&&!it.from.includes(no))it.from.push(no);it.d=false}else{S.shop.push({id:uid(),k,from:no?[no]:[],d:false});n++}});save();return n}
+const shopLeft=()=>S.shop.filter(x=>!x.d).length;
+function shop(){const PR=Object.fromEntries(D.prices.items.map(p=>[p.key,p])),left=S.shop.filter(x=>!x.d),tot=left.reduce((a,x)=>a+(x.k&&PR[x.k]?PR[x.k].price:0),0);
+  const item=x=>`<label class="shopi${x.d?" done":""}"><input type="checkbox" data-shop="${x.id}" ${x.d?"checked":""}><span style="flex:1"><b>${esc(x.k?PN(x.k):x.t)}</b>${x.k&&PR[x.k]?`<span class="price">${usd(PR[x.k].price)} · ${PR[x.k].size}</span>`:""}
+   ${x.from.length?`<span class="muted small" style="display:block">${L("For","Para")}: ${x.from.map(n=>{const r=findR(n);return r?esc(r.name):""}).filter(Boolean).join(", ")}</span>`:""}</span><button class="x" data-shopdel="${x.id}" aria-label="${L("Remove","Quitar")}">✕</button></label>`;
+  return hdr("saved",L("Shopping list","Lista de compras"),"cart")+
+  `<p class="small muted" style="margin:0 0 8px">${L("Open a recipe and tap “Add missing to my shopping list”. Items from several recipes are combined.","Abre una receta y toca “Agregar lo que falta a mi lista”. Lo de varias recetas se junta en una sola lista.")}</p>
+  <div style="display:flex;gap:8px"><input id="shopnew" class="search" placeholder="${L("Add an item, e.g. spray bottles","Agrega algo, p. ej. botellas atomizadoras")}" maxlength="80"><button class="btn primary" data-shopadd>${L("Add","Agregar")}</button></div>
+  <div class="card" style="padding:6px 10px">${S.shop.length?left.map(item).join("")+S.shop.filter(x=>x.d).map(item).join(""):`<p class="muted small">${L("Your list is empty.","Tu lista está vacía.")}</p>`}</div>
+  ${tot?`<p class="small muted">${L("About","Aprox.")} ${usd(tot)} ${L("for the items still to buy, at typical US prices","por lo que falta comprar, con precios típicos de EE. UU.")} (${D.prices.as_of}).</p>`:""}
+  ${S.shop.length?`<div class="printbar"><button class="btn primary wide" data-shopshare><span class="bi">${ic("share")}</span>${L("Share or copy the list","Compartir o copiar la lista")}</button>
+  ${S.shop.some(x=>x.d)?`<button class="btn wide" style="justify-content:center" data-shopbought>${L("Bought: move ticked items to my cupboard","Comprado: pasar lo marcado a mi alacena")}</button>`:""}</div>`:""}`}
+function shopBtn(r){const have=new Set(S.have),miss=(r.needs||[]).filter(k=>!have.has(k));if(!(r.needs||[]).length)return "";
+  return `<button class="btn" data-shopr="${r.no}"><span class="bi">${ic("cart")}</span>${miss.length?L(`Add missing to my shopping list (${miss.length})`,`Agregar lo que falta a mi lista (${miss.length})`):L("Add ingredients to my shopping list","Agregar ingredientes a mi lista")}</button>`}
+
+/* ---- MAKE-040 essential oil dilution helper ---- */
+let eo={oz:16,p:.1};
+const EOSTR=[[.1,"Light scent for cleaning sprays","Aroma suave para sprays de limpieza"],[.25,"Stronger scent for cleaning sprays","Aroma más fuerte para sprays de limpieza"],[.5,"Kids' items or sensitive skin (max)","Cosas de niños o piel sensible (máx.)"],[1,"Hand soap or anything on skin (max)","Jabón de manos o algo que toca la piel (máx.)"]];
+function eoOut(){const d=Math.max(1,Math.round(eo.oz*600*eo.p/100));return `<div class="amt glowtext">${d}</div><div>${L(`drop${d===1?"":"s"} of essential oil for ${+eo.oz.toFixed(1)} oz at ${eo.p}%`,`gota${d===1?"":"s"} de aceite esencial para ${+eo.oz.toFixed(1)} oz al ${eo.p}%`)}</div>`}
+function oils(){return hdr("saved",L("Essential oil helper","Ayuda con aceites esenciales"),"drop")+
+  `<p class="small muted" style="margin:0">${L("Essential oils add scent. They don't disinfect, and less is safer.","Los aceites esenciales dan aroma. No desinfectan, y menos es más seguro.")}</p>
+  ${KLBL(L("BOTTLE SIZE","TAMAÑO DE LA BOTELLA"))}<div class="chips2">${[2,4,8,16,32].map(o=>`<button class="chip2${eo.oz===o?" on":""}" data-eooz="${o}">${o} oz</button>`).join("")}
+  <label class="small muted" style="display:flex;align-items:center;gap:6px">${L("or","o")} <input id="eooz" type="number" inputmode="decimal" min="1" max="640" class="search mini" placeholder="oz" value="${[2,4,8,16,32].includes(eo.oz)?"":eo.oz}"> oz</label></div>
+  ${KLBL(L("WHAT IS IT FOR?","¿PARA QUÉ ES?"))}<div class="chips2">${EOSTR.map(([p,e,s])=>`<button class="chip2${eo.p===p?" on":""}" data-eop="${p}">${L(e,s)} · ${p}%</button>`).join("")}</div>
+  <div class="save" style="margin-top:14px" id="eoout">${eoOut()}</div>
+  <p class="small muted">${L("Based on about 20 drops per mL (600 per oz). Droppers vary, so round down. Add oils to soap or alcohol first, then water, and shake before each use.","Con base en unas 20 gotas por mL (600 por oz). Los goteros varían, así que redondea hacia abajo. Mezcla el aceite primero con el jabón o el alcohol, luego el agua, y agita antes de cada uso.")}</p>
+  <div class="note danger small"><b>${L("Pets","Mascotas")}:</b> ${L("cats, birds and small animals are very sensitive. Tea tree (melaleuca), pennyroyal, wintergreen, sweet birch, pine, cinnamon, clove, peppermint, eucalyptus, citrus and ylang ylang can poison pets. Don't use oils in pet areas or on anything pets touch, lick or sleep on, and don't diffuse near them. If a pet is exposed, call ASPCA Animal Poison Control: (888) 426-4435.","los gatos, las aves y los animales pequeños son muy sensibles. El árbol de té (melaleuca), el poleo, la gaulteria, el abedul dulce, el pino, la canela, el clavo, la menta, el eucalipto, los cítricos y el ylang ylang pueden envenenar a las mascotas. No uses aceites en áreas de mascotas ni en nada que toquen, laman o donde duerman, y no los difundas cerca de ellas. Si una mascota se expone, llama a ASPCA Animal Poison Control: (888) 426-4435.")}</div>
+  <div class="note danger small"><b>${L("Kids","Niños")}:</b> ${L("no essential oils on or near babies under 3 months. Avoid peppermint and eucalyptus near the faces of children under 6, and wintergreen or birch for young children. Keep bottles locked away: swallowing even a small amount is a poisoning emergency. Poison Help: 1-800-222-1222.","nada de aceites esenciales sobre o cerca de bebés menores de 3 meses. Evita la menta y el eucalipto cerca de la cara de niños menores de 6 años, y la gaulteria o el abedul con niños pequeños. Guarda los frascos bajo llave: tragar incluso un poco es una emergencia. Poison Help: 1-800-222-1222.")}</div>
+  <ul class="small"><li>${L("Never put undiluted oil on skin. Stop if anyone gets a rash, headache or cough.","Nunca pongas aceite sin diluir en la piel. Suspende si alguien tiene sarpullido, dolor de cabeza o tos.")}</li>
+  <li>${L("Citrus oils can mark stone, plastic and finishes; test a hidden spot.","Los aceites cítricos pueden manchar piedra, plástico y acabados; prueba en un lugar escondido.")}</li>
+  <li>${L("Pregnant, asthma or a health condition? Check with a doctor first.","¿Embarazo, asma o alguna condición? Consulta primero con un médico.")}</li></ul>`}
+
+/* ---- MAKE-041 cleaning routine ---- */
+const STARTER=[["Wipe kitchen counters","Limpiar las encimeras",1,1],["After-shower mist","Rociar la regadera",2,35],["Sponges and dishcloths","Esponjas y trapos",3,23],["Clean mirrors and glass","Limpiar espejos y vidrios",7,77],
+ ["Clean the toilet","Limpiar el inodoro",7,30],["Mop the floors","Trapear los pisos",7,51],["Freshen the drains","Refrescar los desagües",7,232],["Microwave steam clean","Limpiar el microondas al vapor",14,7],["Wipe out the fridge","Limpiar el refrigerador",30,16]];
+S.routine=S.routine||null;
+const tName=t=>t.k!=null?L(STARTER[t.k][0],STARTER[t.k][1]):t.n;
+const tLeft=t=>t.last?dayN(addDays(t.last,t.ev))-dayN(today()):0;
+const dueTasks=()=>(S.routine||[]).filter(t=>tLeft(t)<=0);
+const EVERY=[[1,"Every day","Cada día"],[2,"Every 2 days","Cada 2 días"],[3,"Every 3 days","Cada 3 días"],[7,"Every week","Cada semana"],[14,"Every 2 weeks","Cada 2 semanas"],[30,"Every month","Cada mes"],[90,"Every 3 months","Cada 3 meses"]];
+const evTxt=n=>{const e=EVERY.find(x=>x[0]===n);return e?L(e[1],e[2]):L(`Every ${n} days`,`Cada ${n} días`)};
+let addTask=false;
+function routine(){const R=S.routine;
+  if(!R)return hdr("saved",L("Cleaning routine","Rutina de limpieza"),"cal")+`<p class="small">${L("Keep track of what needs cleaning and when, with the recipe to use for each job. Start with a suggested routine and change it any time.","Lleva el control de qué hay que limpiar y cuándo, con la receta para cada tarea. Empieza con una rutina sugerida y cámbiala cuando quieras.")}</p>
+   <div class="card small">${STARTER.map(s=>`<div>• ${L(s[0],s[1])} · <span class="muted">${evTxt(s[2])}</span></div>`).join("")}</div>
+   <div class="printbar"><button class="btn primary wide" data-rtstart>${L("Use this routine","Usar esta rutina")}</button><button class="btn wide" style="justify-content:center" data-rtblank>${L("Start with an empty list","Empezar con una lista vacía")}</button></div>`;
+  const srt=[...R].sort((a,b)=>tLeft(a)-tLeft(b)),due=srt.filter(t=>tLeft(t)<=0),later=srt.filter(t=>tLeft(t)>0),best=R.reduce((a,t)=>Math.max(a,t.st||0),0),wk=R.reduce((a,t)=>a+(t.h||[]).filter(d=>dayN(today())-dayN(d)<7).length,0);
+  const row=t=>{const l=tLeft(t),r=t.no&&findR(t.no);return `<div class="card task${l<=0?" due":""}"><button class="tick${t.last===today()?" on":""}" data-tdone="${t.id}" aria-label="${L("Mark done","Marcar hecha")}">✓</button>
+   <div style="flex:1;min-width:0"><b>${esc(tName(t))}</b><span class="muted small" style="display:block">${evTxt(t.ev)} · ${!t.last?L("not done yet","aún no se hace"):l<0?`<span style="color:var(--bad)">${L(`${-l} day${l===-1?"":"s"} late`,`${-l} día${l===-1?"":"s"} de retraso`)}</span>`:l===0?`<span style="color:var(--warn)">${L("due today","toca hoy")}</span>`:L(`next ${fmtD(addDays(t.last,t.ev))}`,`próxima ${fmtD(addDays(t.last,t.ev))}`)}${t.st>1?` · 🔥 ${t.st}`:""}</span>
+   ${r?`<button class="linkb small" data-open="${r.no}">${L("Use","Usa")}: ${esc(r.name)} ›</button>`:""}</div>
+   <div class="tacts"><button class="x" data-tics="${t.id}" aria-label="${L("Add to my calendar","Agregar a mi calendario")}" title="${L("Add to my calendar","Agregar a mi calendario")}">${ic("cal")}</button><button class="x" data-tdel="${t.id}" aria-label="${L("Remove task","Quitar tarea")}">✕</button></div></div>`};
+  return hdr("saved",L("Cleaning routine","Rutina de limpieza"),"cal")+
+  `<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><span class="muted small">${L("Due now","Pendientes")}</span><b>${due.length}</b></div><div class="stat"><span class="muted small">${L("Done this week","Hechas esta semana")}</span><b>${wk}</b></div><div class="stat"><span class="muted small">${L("Best streak","Mejor racha")}</span><b>${best?"🔥 "+best:"–"}</b></div></div>
+  ${due.length?`<h2 style="font-size:1rem">${L("Due now","Pendientes")}</h2>${due.map(row).join("")}`:`<p class="note small oknote">${L("All caught up. Nice work!","Todo al día. ¡Buen trabajo!")}</p>`}
+  ${later.length?`<h2 style="font-size:1rem">${L("Coming up","Próximas")}</h2>${later.map(row).join("")}`:""}
+  ${addTask?taskForm():`<button class="btn wide" style="justify-content:center;margin-top:8px" data-taddopen>+ ${L("Add a task","Agregar una tarea")}</button>`}
+  ${R.length?`<button class="btn wide" style="justify-content:center;margin-top:8px" data-icsall><span class="bi">${ic("cal")}</span>${L("Add all reminders to my calendar","Agregar todos los recordatorios a mi calendario")}</button>`:""}
+  <p class="small muted">${L("Tap ✓ when a job is done; tap it again the same day to undo. Doing a job on time (up to a day late) grows its 🔥 streak. Reminders show here and on the Recipes page. For phone alerts, tap the calendar button to add a repeating 9 AM reminder to your calendar app.","Toca ✓ cuando termines una tarea; tócalo otra vez el mismo día para deshacer. Hacer una tarea a tiempo (hasta un día tarde) aumenta su racha 🔥. Los recordatorios aparecen aquí y en la página de Recetas. Para alertas en el teléfono, toca el botón del calendario para agregar un recordatorio repetido a las 9 AM en tu app de calendario.")}</p>`}
+function taskForm(){return `<div class="card"><label class="small muted" for="tname">${L("Task","Tarea")}</label><input id="tname" class="search" maxlength="60" placeholder="${L("e.g. Wipe the stovetop","p. ej. Limpiar la estufa")}">
+  <label class="small muted" for="tev" style="display:block;margin-top:8px">${L("How often","Cada cuánto")}</label><select id="tev" class="search">${EVERY.map(([n,e,s])=>`<option value="${n}"${n===7?" selected":""}>${L(e,s)}</option>`).join("")}</select>
+  <label class="small muted" for="trec" style="display:block;margin-top:8px">${L("Recipe to use (optional)","Receta a usar (opcional)")}</label><select id="trec" class="search"><option value="">${L("None","Ninguna")}</option>${ALL().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<option value="${r.no}">${esc(r.name)}</option>`).join("")}</select>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" style="flex:1" data-tadd>${L("Add task","Agregar tarea")}</button><button class="btn" style="flex:1;justify-content:center" data-taddcancel>${L("Cancel","Cancelar")}</button></div></div>`}
+function taskDone(t){const td=today();if(t.last===td&&t.prev!==undefined){t.last=t.prev.last;t.st=t.prev.st;t.h=(t.h||[]).slice(0,-1);delete t.prev;save();return false}
+  t.prev={last:t.last,st:t.st||0};t.st=t.last&&dayN(td)-dayN(addDays(t.last,t.ev))<=1?(t.st||0)+1:1;t.last=td;t.h=[...(t.h||[]),td].slice(-60);save();return true}
+function ics(tasks){const st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),esc2=s=>String(s).replace(/([,;\\])/g,"\\$1");
+  const ev=t=>{const r=t.no&&findR(t.no),start=(t.last?addDays(t.last,t.ev):addDays(today(),1)).replace(/-/g,"");
+   return ["BEGIN:VEVENT",`UID:${t.id}@diy-cleaners`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${start}`,`RRULE:FREQ=DAILY;INTERVAL=${t.ev}`,`SUMMARY:${esc2(tName(t))}`,
+    `DESCRIPTION:${esc2(r?L("Use","Usa")+": "+r.name+" · "+link(pad(r.no)):"DIY Cleaners")}`,"BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:PT9H",`DESCRIPTION:${esc2(tName(t))}`,"END:VALARM","END:VEVENT"].join("\r\n")};
+  const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VYBEON//DIY Cleaners//EN","CALSCALE:GREGORIAN",...tasks.map(ev),"END:VCALENDAR"].join("\r\n")+"\r\n";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar"}));a.download=(tasks.length===1?tName(tasks[0]).replace(/[^\w\- ]+/g,"").trim()||"task":"DIY Cleaners routine")+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+
+/* ---- MAKE-042 batches page ---- */
+function batches(){const bs=S.batches.filter(b=>findR(b.no)).sort((a,b)=>bLeft(a)-bLeft(b));
+  return hdr("saved",L("My batches","Mis tandas"),"flask")+`<p class="small muted" style="margin:0 0 6px">${L("Each time you tap “I made a batch”, the date is saved here with how long that recipe keeps. When it runs out, you'll get a nudge to make a fresh one.","Cada vez que tocas “Hice una tanda”, la fecha se guarda aquí con lo que dura esa receta. Cuando se acabe su tiempo, te avisaremos para hacer una nueva.")}</p>
+  ${bs.map(b=>{const r=findR(b.no),l=bLeft(b),pct=Math.max(0,Math.min(100,100*(b.days-l)/b.days));return `<div class="card"><button class="rc" data-open="${r.no}" style="padding:0"><div class="emo">${ic(r.cat)}</div><div class="t"><b>${esc(r.name)}</b>
+   <span class="small" style="color:${l<0?"var(--bad)":l<=2?"var(--warn)":"var(--muted)"}">${L(`Made ${fmtD(b.at)}`,`Hecha el ${fmtD(b.at)}`)} · ${l<0?L("past its use-by date","ya pasó su fecha"):l===0?L("use by today","úsala hoy"):L(`${l} day${l===1?"":"s"} left`,`quedan ${l} día${l===1?"":"s"}`)}</span>
+   <span class="bbar"><i style="width:${pct}%;background:${l<0?"var(--bad)":l<=2?"var(--warn)":"var(--ok)"}"></i></span></div></button>
+   <div style="display:flex;gap:8px;margin-top:8px"><button class="btn primary" style="flex:1" data-again="${r.no}">${L("I made a fresh batch","Hice una tanda nueva")}</button><button class="btn" style="flex:1;justify-content:center" data-bdone="${r.no}">${L("Used it up","Ya la terminé")}</button></div></div>`}).join("")||`<p class="muted small">${L("No batches yet. Open a recipe and tap “I made a batch”.","Aún no hay tandas. Abre una receta y toca “Hice una tanda”.")}</p>`}`}
+
+/* ---- MAKE-036 my recipes: list, editor, import from a shared link ---- */
+let ed=null,edErr=[],incoming=null;
+function mine(){return hdr("saved",L("My recipes","Mis recetas"),"pen")+`<button class="btn primary wide" style="justify-content:center" data-newr>+ ${L("Write a new recipe","Escribir una receta nueva")}</button>
+  <p class="small muted">${L("Your recipes stay on this device and show up in search, categories and What can I make?. Tip: open any recipe and tap “Make my own version” to start from it.","Tus recetas se quedan en este dispositivo y aparecen en la búsqueda, las categorías y ¿Qué puedo hacer?. Consejo: abre cualquier receta y toca “Hacer mi versión” para empezar desde ella.")}</p>
+  ${S.mine.map(r=>card(r)).join("")||`<p class="muted small">${L("No recipes of your own yet.","Aún no tienes recetas propias.")}</p>`}`}
+function editor(){const r=ed||{};const ta=(id,lbl,v,rows,ph="")=>`<label class="small muted" for="${id}" style="display:block;margin-top:10px">${lbl}</label><textarea id="${id}" class="search" rows="${rows}" maxlength="1500" placeholder="${ph}">${esc(v||"")}</textarea>`;
+  return `<button class="back" data-tab="mine">‹ ${L("My recipes","Mis recetas")}</button><h2 style="margin:2px 0 6px">${r.no?L("Edit my recipe","Editar mi receta"):L("New recipe","Receta nueva")}</h2>
+  ${edErr.length?`<div class="note danger small"><b>${L("This mix isn't safe, so it can't be saved:","Esta mezcla no es segura, así que no se puede guardar:")}</b><ul style="margin:6px 0 0">${edErr.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
+  <label class="small muted" for="ename">${L("Name","Nombre")}</label><input id="ename" class="search" maxlength="80" value="${esc(r.name||"")}" placeholder="${L("e.g. Lavender linen spray","p. ej. Spray de lavanda para ropa de cama")}">
+  <label class="small muted" for="ecat" style="display:block;margin-top:10px">${L("Category","Categoría")}</label><select id="ecat" class="search">${D.categories.map(c=>`<option value="${c.id}"${(r.cat||"surfaces")===c.id?" selected":""}>${c.name}</option>`).join("")}</select>
+  ${ta("eing",L("Ingredients, one per line, with amounts","Ingredientes, uno por línea, con cantidades"),(r.ing||[]).join("\n"),5,L("2 cups water\n1/2 teaspoon dish soap","2 tazas de agua\n1/2 cucharadita de jabón lavaplatos"))}
+  ${ta("eprep",L("How to make it","Cómo prepararla"),r.prepare,2)}${ta("eapply",L("How to use it","Cómo usarla"),r.apply,2)}${ta("estore",L("Storage","Cómo guardarla"),r.storage,2)}
+  <label class="small muted" for="eud" style="display:block;margin-top:10px">${L("Use within","Usar dentro de")}</label><select id="eud" class="search">${[[0,"Mix fresh each time","Prepararla fresca cada vez"],[7,"1 week","1 semana"],[14,"2 weeks","2 semanas"],[30,"1 month","1 mes"],[90,"3 months","3 meses"],[180,"6 months","6 meses"]].map(([n,e,s])=>`<option value="${n}"${(+r.ud||0)===n?" selected":""}>${L(e,s)}</option>`).join("")}</select>
+  <p class="small muted">${L("Every recipe you save is checked against the never-mix list first. Your own recipes make no germ-kill claim.","Cada receta que guardas se revisa primero contra la lista de lo que nunca se mezcla. Tus recetas no prometen eliminar gérmenes.")}</p>
+  <div class="printbar"><button class="btn primary wide" data-esave>${L("Save recipe","Guardar receta")}</button>${r.no?`<button class="btn wide" style="justify-content:center" data-edel="${r.no}">${delArm?L("Tap again to delete","Toca otra vez para borrar"):L("Delete this recipe","Borrar esta receta")}</button>`:""}</div>`}
+let delArm=false;
+function edRead(){const v=id=>($("#"+id)?.value||"").trim();return {name:v("ename").slice(0,80),cat:v("ecat"),ing:v("eing").split(/\n+/).map(s=>s.trim()).filter(Boolean).slice(0,40),prepare:v("eprep"),apply:v("eapply"),storage:v("estore"),ud:+v("eud")||0}}
+function edSave(){const x=edRead();if(!x.name||!x.ing.length){toast(L("Add a name and at least one ingredient.","Agrega un nombre y al menos un ingrediente."));ed=Object.assign({},ed,x);return}
+  edErr=mixCheck([...x.ing,x.prepare,x.apply]);if(edErr.length){ed=Object.assign({},ed,x);draw();scrollTo(0,0);return}
+  let r=ed&&ed.no&&S.mine.find(m=>m.no===ed.no);if(!r){r={no:Math.max(1000,...S.mine.map(m=>m.no))+1,mine:1,germ:"cleans",limits:[],created:today()};S.mine.push(r)}
+  Object.assign(r,x,{storage:x.storage||L("Label the bottle with contents and date.","Etiqueta la botella con el contenido y la fecha.")});r.needs=needsOf(r);r._h=null;save();ed=null;go("#"+pad(r.no));toast(L("Recipe saved on this device.","Receta guardada en este dispositivo."))}
+function importView(){const x=incoming;if(!x)return mine();const warn=mixCheck([...x.ing,x.prepare,x.apply]);
+  return `<button class="back" data-tab="saved">‹ ${L("My stuff","Lo mío")}</button><h2 style="margin:2px 0 6px">${L("Someone shared a recipe with you","Alguien compartió una receta contigo")}</h2>
+  <div class="card"><b>${esc(x.name)}</b><span class="muted small" style="display:block">${catOf(x.cat).name} · ${L("not checked by DIY Cleaners","no revisada por DIY Cleaners")}</span>
+  <ul class="small">${x.ing.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><p class="small"><b>${L("Prepare","Preparación")}:</b> ${esc(x.prepare)}<br><b>${L("Apply","Cómo aplicar")}:</b> ${esc(x.apply)}</p></div>
+  ${warn.length?`<div class="note danger small"><b>${L("Don't make this. It mixes chemicals that should never go together:","No la prepares. Mezcla productos que nunca deben ir juntos:")}</b><ul style="margin:6px 0 0">${warn.map(w=>`<li>${w}</li>`).join("")}</ul></div>`
+   :`<button class="btn primary wide" style="justify-content:center" data-import>${L("Save to my recipes","Guardar en mis recetas")}</button>`}`}
+function parseShare(h){try{const j=JSON.parse(unb64u(h));const s=v=>String(v||"").slice(0,1500);
+  return {name:s(j.n).slice(0,80)||L("Shared recipe","Receta compartida"),cat:D_EN&&!D_EN.categories.some(c=>c.id===j.c)?"surfaces":String(j.c||"surfaces"),ing:(Array.isArray(j.i)?j.i:[]).map(s).filter(Boolean).slice(0,40),prepare:s(j.p),apply:s(j.a),storage:s(j.s),ud:+j.u||0}}catch(e){return null}}
+
+/* ---- MAKE-045 search by store product ---- */
+const STOREP=[["glass","Glass cleaner","Limpiavidrios","glass cleaner|window|windex|mirror|limpiavidrios|vidrio|ventana|espejo",r=>/glass cleaner/.test(r.replaces||"")],
+ ["apc","All-purpose cleaner","Limpiador multiusos","all purpose|all-purpose|multi-surface|multi surface|409|mr clean|multiuso|multi-superficie",r=>/all-purpose|kitchen spray/.test(r.replaces||"")],
+ ["degrease","Degreaser","Desengrasante","degreaser|grease|desengras|grasa",r=>/degreas|grease|greasy/i.test(r.name)],
+ ["bath","Bathroom cleaner","Limpiador de baño","bathroom|tub and tile|tile cleaner|shower cleaner|scrubbing bubbles|soft scrub|comet|baño|azulejo|regadera",r=>/bathroom cleaner/.test(r.replaces||"")],
+ ["toilet","Toilet bowl cleaner","Limpiador de inodoro","toilet|inodoro|excusado|taza del baño",r=>/toilet/i.test(r.name)],
+ ["laundry","Laundry detergent","Detergente para ropa","laundry detergent|laundry soap|tide|gain|detergente|jabon para ropa",r=>/laundry soap|detergent booster|laundry powder/i.test(r.name)],
+ ["stain","Stain remover","Quitamanchas","stain remover|oxiclean|shout|spray n wash|quitamanchas|manchas de ropa",r=>/laundry stain remover/.test(r.replaces||"")],
+ ["soft","Fabric softener","Suavizante de telas","fabric softener|softener|dryer sheet|downy|bounce|suavizante",r=>/softener|dryer/i.test(r.name)],
+ ["odor","Air freshener / odor spray","Aromatizante / quitaolores","air freshener|odor|febreze|room spray|deodoriz|aromatizante|ambientador|olor",r=>/odor eliminator/.test(r.replaces||"")],
+ ["carpet","Carpet and upholstery cleaner","Limpiador de alfombras y tapicería","carpet|upholstery|rug|resolve|alfombra|tapiceria|sillon|sofa",r=>/upholstery and carpet/.test(r.replaces||"")],
+ ["pet","Pet stain and odor cleaner","Limpiador de manchas de mascotas","pet stain|pet odor|nature's miracle|natures miracle|mascota",r=>/pet stain/.test(r.replaces||"")],
+ ["bugs","Bug spray","Insecticida","bug spray|insect|raid|ant spray|ant killer|roach|insecticida|hormiga|cucaracha|bicho",r=>/insect spray/.test(r.replaces||"")||r.cat==="pests"],
+ ["dish","Dish soap / dishwasher detergent","Lavaplatos / detergente de lavavajillas","dish soap|dishwasher|dawn|cascade|finish|lavaplatos|lavavajillas",r=>/dish soap|dishwasher detergent/i.test(r.name)],
+ ["hand","Hand soap","Jabón de manos","hand soap|softsoap|jabon de manos",r=>/hand soap/i.test(r.name)],
+ ["drain","Drain cleaner","Destapacaños","drain|drano|destapa|desague|cano",r=>/drain/i.test(r.name)],
+ ["oven","Oven cleaner","Limpiador de horno","oven|easy-off|easy off|horno",r=>/oven/i.test(r.name)],
+ ["rust","Rust remover","Quitaóxido","rust|clr|oxido|herrumbre",r=>/rust/i.test(r.name)],
+ ["polish","Metal or furniture polish","Pulidor de metales o muebles","polish|pledge|brasso|pulidor|pulir",r=>/polish/i.test(r.name)],
+ ["disinf","Disinfectant (Lysol, Clorox spray)","Desinfectante (Lysol, Clorox)","disinfect|lysol|clorox|sanitiz|desinfect|higieniz",r=>r.germ==="disinfects"||r.germ==="sanitizes"]];
+function storeHit(qq){const t=fold(qq.trim());if(t.length<3)return null;return STOREP.find(p=>p[3].split("|").some(w=>t.includes(w)||(t.length>=4&&w.startsWith(t))))||null}
+const storeRecipes=p=>D.recipes.filter(r=>p[4](enR(r.no)||r));
+function storeChips(){return `<div class="swap"><span class="small muted">${L("Replace a store product","Reemplaza un producto de tienda")}:</span><div class="chips2 scroll">${STOREP.slice(0,12).map(p=>`<button class="chip2" data-storep="${p[0]}">${L(p[1],p[2])}</button>`).join("")}</div></div>`}
+function storeBlock(){const p=storeHit(q);if(!p)return "";const rs=storeRecipes(p);if(!rs.length)return "";
+  return `<div class="card swaphit"><b>${L(`Instead of store-bought ${p[1].toLowerCase()}`,`En vez de ${p[2].toLowerCase()} de tienda`)}</b><span class="muted small" style="display:block">${L(`${rs.length} DIY recipe${rs.length===1?"":"s"} that do the same job`,`${rs.length} receta${rs.length===1?"":"s"} caseras que hacen lo mismo`)}</span></div>${rs.slice(0,40).map(r=>card(r)).join("")}`}
+
+/* ---- Hub: the Saved tab is now "My stuff" ---- */
+function saved(){const rs=ALL().filter(r=>S.saved.includes(r.no)),dt=dueTasks().length,db=dueBatches().length,nn=Object.keys(S.notes).length;
+  const tile=(t,icon,title,n,sub)=>`<button class="catcard" data-tab="${t}"><span class="ce">${ic(icon)}</span>${n?`<span class="n">${n}</span>`:""}<b>${title}</b><span class="muted small">${sub}</span></button>`;
+  return `<h2 style="margin-top:6px">${L("My stuff","Lo mío")}</h2><div class="cats">
+  ${tile("routine","cal",L("Cleaning routine","Rutina de limpieza"),dt,S.routine?L(`${dt} due now`,`${dt} pendiente${dt===1?"":"s"}`):L("Set one up","Crea una"))}
+  ${tile("shop","cart",L("Shopping list","Lista de compras"),shopLeft(),L(`${shopLeft()} to buy`,`${shopLeft()} por comprar`))}
+  ${tile("batches","flask",L("My batches","Mis tandas"),db,db?L(`${db} to make again`,`${db} por rehacer`):L(`${S.batches.length} tracked`,`${S.batches.length} en seguimiento`))}
+  ${tile("mine","pen",L("My recipes","Mis recetas"),S.mine.length,L("Write your own","Escribe las tuyas"))}
+  ${tile("notes","star",L("Ratings and notes","Calificaciones y notas"),nn,L(`${nn} recipe${nn===1?"":"s"}`,`${nn} receta${nn===1?"":"s"}`))}
+  ${tile("oils","drop",L("Essential oil helper","Aceites esenciales"),0,L("Drops for your bottle","Gotas para tu botella"))}</div>
+  <h2 style="margin-top:14px">${L("Saved recipes","Recetas guardadas")}</h2>${rs.map(r=>card(r)).join("")||`<p class="muted">${L("Tap ♡ on a recipe to keep it here.","Toca ♡ en una receta para guardarla aquí.")}</p>`}`}
+function notesPage(){const rs=ALL().filter(r=>S.notes[r.no]).sort((a,b)=>(S.notes[b.no].s||0)-(S.notes[a.no].s||0));
+  return hdr("saved",L("Ratings and notes","Calificaciones y notas"),"star")+(rs.map(r=>card(r,S.notes[r.no].t?`<span class="small" style="display:block;font-style:italic">“${esc(S.notes[r.no].t.slice(0,140))}”</span>`:"")).join("")||`<p class="muted small">${L("Open a recipe to rate it and add notes.","Abre una receta para calificarla y agregar notas.")}</p>`)}
+function todayCard(){const dt=dueTasks(),db=dueBatches();if(!dt.length&&!db.length)return "";
+  return `<div class="card today"><span class="ti">${ic("cal")}</span><div style="flex:1"><b>${L("Today","Hoy")}</b>
+  ${dt.length?`<button class="linkb" data-tab="routine">${L(`${dt.length} cleaning task${dt.length===1?"":"s"} due: ${dt.slice(0,2).map(tName).join(", ")}${dt.length>2?"…":""}`,`${dt.length} tarea${dt.length===1?"":"s"} pendiente${dt.length===1?"":"s"}: ${dt.slice(0,2).map(tName).join(", ")}${dt.length>2?"…":""}`)} ›</button>`:""}
+  ${db.length?`<button class="linkb" data-tab="batches">${L(`Time to make again: ${db.map(b=>findR(b.no).name).slice(0,2).join(", ")}`,`Toca rehacer: ${db.map(b=>findR(b.no).name).slice(0,2).join(", ")}`)} ›</button>`:""}</div></div>`}
+function navBadge(){const n=dueTasks().length+dueBatches().length,b=$('nav button[data-tab="saved"]');if(b){let d=b.querySelector(".dot");if(n&&!d){d=document.createElement("span");d.className="dot";b.appendChild(d)}if(d){if(n)d.textContent=n;else d.remove()}}
+  try{if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+function redrawRecipe(){const y=scrollY;draw();scrollTo(0,y)}
+
+/* ---- clicks for the new features (after the safety gate check) ---- */
+function clicks2(k,d,e){
+  if(d.scale){const r=findR(open);sc={no:r.no,f:+d.scale,oz:0};redrawRecipe();return true}
+  if(d.scoz){const r=findR(open),en=enR(r.no)||r;sc={no:r.no,f:Math.round(+d.scoz/en.batch*100)/100,oz:+d.scoz};redrawRecipe();return true}
+  if(d.made){const r=findR(d.made),{sv,days}=logBatch(r);dnCup();toast(sv>=0.05?L(`Batch logged · ${usd(sv)} saved · total ${usd(S.made.saved)}`,`Tanda registrada · ${usd(sv)} ahorrado · total ${usd(S.made.saved)}`):L("Batch logged. Nice!","Tanda registrada. ¡Bien!"));redrawRecipe();return true}
+  if(d.again){const r=findR(d.again);logBatch(r);toast(L("Fresh batch logged.","Tanda nueva registrada."));draw();return true}
+  if(d.bdone){S.batches=S.batches.filter(b=>b.no!==+d.bdone);save();draw();return true}
+  if(d.star){const no=d.sr,n=S.notes[no]||{};n.s=n.s===+d.star?0:+d.star;if(!n.s&&!n.t)delete S.notes[no];else S.notes[no]=n;save();
+    document.querySelectorAll(".starbar button").forEach(b=>{b.classList.toggle("on",(n.s||0)>=+b.dataset.star);b.setAttribute("aria-checked",n.s===+b.dataset.star)});return true}
+  if(d.share){const r=findR(d.share);shareOut(r.name,shareText(r),r.mine?shareLink(r):link(pad(r.no)));return true}
+  if(d.copylink){const r=findR(d.copylink);copyText(r.mine?shareLink(r):link(pad(r.no)));toast(L("Link copied.","Enlace copiado."));return true}
+  if(d.shopr){const r=findR(d.shopr),have=new Set(S.have),miss=r.needs.filter(x=>!have.has(x));shopAdd(miss.length?miss:r.needs,r.no);toast(L(`Added to your shopping list (${shopLeft()} to buy).`,`Agregado a tu lista (${shopLeft()} por comprar).`));navBadge();return true}
+  if(d.shopadd!==undefined){const i=$("#shopnew"),t=(i&&i.value||"").trim().slice(0,80);if(t){const pk=PANTRY.find(p=>fold(PN(p[0]))===fold(t)||fold(p[1])===fold(t));if(pk)shopAdd([pk[0]]);else{S.shop.push({id:uid(),t,from:[],d:false});save()}draw();$("#shopnew")&&$("#shopnew").focus()}return true}
+  if(d.shopdel){S.shop=S.shop.filter(x=>x.id!==d.shopdel);save();draw();return true}
+  if(d.shopshare!==undefined){const t=L("Shopping list","Lista de compras")+":\n"+S.shop.filter(x=>!x.d).map(x=>"☐ "+(x.k?PN(x.k):x.t)).join("\n")+"\n\n"+L("From DIY Cleaners","De DIY Cleaners");shareOut(L("Shopping list","Lista de compras"),t);return true}
+  if(d.shopbought!==undefined){const ks=S.shop.filter(x=>x.d&&x.k).map(x=>x.k);S.have=[...new Set([...S.have,...ks.filter(k=>k!=="ammonia")])];S.shop=S.shop.filter(x=>!x.d);save();toast(L("Moved to your cupboard.","Pasado a tu alacena."));draw();return true}
+  if(d.eooz){eo.oz=+d.eooz;draw();return true}
+  if(d.eop){eo.p=+d.eop;draw();return true}
+  if(d.rtstart!==undefined){S.routine=STARTER.map((s,i)=>({id:uid(),k:i,ev:s[2],no:s[3],last:addDays(today(),Math.min(i,s[2]-1)-s[2]),st:0,h:[]}))/* spread the first due dates over the coming days */;save();draw();return true}
+  if(d.rtblank!==undefined){S.routine=[];addTask=true;save();draw();return true}
+  if(d.tdone){const t=S.routine.find(x=>x.id===d.tdone);const did=taskDone(t);if(did)toast(t.st>1?L(`Done · 🔥 ${t.st} in a row`,`Hecha · 🔥 ${t.st} seguidas`):L("Done. Nice work!","Hecha. ¡Buen trabajo!"));draw();navBadge();return true}
+  if(d.tdel){S.routine=S.routine.filter(x=>x.id!==d.tdel);save();draw();return true}
+  if(d.tics){ics([S.routine.find(x=>x.id===d.tics)]);return true}
+  if(d.icsall!==undefined){ics(S.routine);return true}
+  if(d.taddopen!==undefined){addTask=true;draw();$("#tname")&&$("#tname").focus();return true}
+  if(d.taddcancel!==undefined){addTask=false;draw();return true}
+  if(d.tadd!==undefined){const n=($("#tname").value||"").trim().slice(0,60);if(!n){$("#tname").focus();return true}S.routine.push({id:uid(),n,ev:+$("#tev").value||7,no:+$("#trec").value||0,last:null,st:0,h:[]});addTask=false;save();draw();return true}
+  if(d.newr!==undefined){ed=null;edErr=[];go("#edit");return true}
+  if(d.copyr){const r=findR(d.copyr);ed={name:L("My ","Mi ")+r.name,cat:r.cat,ing:r.ing.map(i=>scaleIng(i,scF(r))),prepare:r.prepare,apply:r.apply,storage:r.storage,ud:useDays(r.no)};edErr=[];go("#edit");return true}
+  if(d.editr){const r=S.mine.find(m=>m.no===+d.editr);ed=Object.assign({},r);edErr=[];delArm=false;go("#edit");return true}
+  if(d.esave!==undefined){edSave();return true}
+  if(d.edel){if(delArm){const no=+d.edel;S.mine=S.mine.filter(m=>m.no!==no);S.saved=S.saved.filter(x=>x!==no);S.batches=S.batches.filter(b=>b.no!==no);delete S.notes[no];save();delArm=false;ed=null;go("#mine")}
+    else{ed=Object.assign({},ed,edRead());delArm=true;draw();setTimeout(()=>{if(delArm){delArm=false;if(tab==="edit"){ed=Object.assign({},ed,edRead());draw()}}},4000)}return true}
+  if(d.import!==undefined){const x=incoming;if(!x||mixCheck([...x.ing,x.prepare,x.apply]).length)return true;const r=Object.assign({no:Math.max(1000,...S.mine.map(m=>m.no))+1,mine:1,germ:"cleans",limits:[],created:today()},x);r.needs=needsOf(r);S.mine.push(r);save();incoming=null;go("#"+pad(r.no));toast(L("Saved to your recipes.","Guardada en tus recetas."));return true}
+  if(d.storep){const p=STOREP.find(x=>x[0]===d.storep);q=L(p[1],p[2]).split(" (")[0].toLowerCase();cat=null;limit=60;draw();const i=$("#q");i&&i.scrollIntoView({block:"start"});return true}
+  return false}
+
 /* Overlays: safety gate (MAKE-013) and ammonia warning (MAKE-017) */
 function overlay(){const o=$("#ov");let h="";
   const es=S.lang==="es";
@@ -658,9 +1014,9 @@ function scue(){const b=$("#scue"),a=$("#accept");if(scueIO){scueIO.disconnect()
   b.classList.remove("off");
   if("IntersectionObserver" in window){scueIO=new IntersectionObserver(es=>b.classList.toggle("off",es[0].isIntersecting),{rootMargin:"0px 0px -140px 0px"});scueIO.observe(a)}}
 function draw(){
-  if(!D)return;const r=open&&D.recipes.find(x=>x.no===open);
-  $("#app").innerHTML=r?detail(r):tab==="pantry"?pantry():tab==="safety"?safety():tab==="saved"?saved():tab==="settings"?settings():tab==="help"?help():tab==="about"?about():tab==="report"?reportView():list();
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",!open&&b.dataset.tab===tab));
+  if(!D)return;const r=open&&findR(open);
+  $("#app").innerHTML=r?detail(r):tab==="pantry"?pantry():tab==="safety"?safety():tab==="saved"?saved():tab==="settings"?settings():tab==="help"?help():tab==="about"?about():tab==="report"?reportView():tab==="mine"?mine():tab==="edit"?editor():tab==="shop"?shop():tab==="routine"?routine():tab==="batches"?batches():tab==="oils"?oils():tab==="notes"?notesPage():tab==="import"?importView():list();
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",!open&&b.dataset.tab===(SUBTABS[tab]||tab)));navBadge();
   const qi=$("#q");if(qi)qi.oninput=e=>{q=e.target.value;limit=60;$("#list").innerHTML=listHTML()};
   document.querySelectorAll("details.help").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll("details.help").forEach(o=>{if(o!==d)o.open=false})}));
   bubbles();overlay();scue();
@@ -668,14 +1024,14 @@ function draw(){
 }
 function go(hash){history.pushState({},"",hash);fromHash();scrollTo(0,0)}
 document.addEventListener("click",e=>{
-  const k=e.target.closest("[data-open],[data-tab],[data-cat],[data-pc],[data-back],[data-fav],[data-more],[data-theme],[data-gate-ok],[data-gate-again],[data-accept],[data-decline],[data-amm],[data-made],[data-nobanner],[data-showbanner],[data-install],[data-reset],[data-report],[data-report-back],[data-rtype],[data-rsend],[data-rcopy],[data-lang],[data-bg],[data-bgcat],[data-donate],[data-dnclose],[data-dnnever]");if(!k)return;const d=k.dataset;
+  const k=e.target.closest("[data-open],[data-tab],[data-cat],[data-pc],[data-back],[data-fav],[data-more],[data-theme],[data-gate-ok],[data-gate-again],[data-accept],[data-decline],[data-amm],[data-made],[data-nobanner],[data-showbanner],[data-install],[data-reset],[data-report],[data-report-back],[data-rtype],[data-rsend],[data-rcopy],[data-lang],[data-bg],[data-bgcat],[data-donate],[data-dnclose],[data-dnnever],[data-scale],[data-scoz],[data-made],[data-again],[data-bdone],[data-star],[data-share],[data-copylink],[data-shopr],[data-shopadd],[data-shopdel],[data-shopshare],[data-shopbought],[data-eooz],[data-eop],[data-rtstart],[data-rtblank],[data-tdone],[data-tdel],[data-tics],[data-icsall],[data-taddopen],[data-taddcancel],[data-tadd],[data-newr],[data-copyr],[data-editr],[data-esave],[data-edel],[data-import],[data-storep]");if(!k)return;const d=k.dataset;
   if(d.donate!==undefined){S.dn.tap=Date.now();save();dnClose();return}
   if(d.dnclose!==undefined){dnClose();return}
   if(d.dnnever!==undefined){S.dn.never=true;save();dnClose();return}
   if(d.lang){setLang(d.lang);return}
   if(d.gateOk!==undefined){gate="safety";go("#safety");return}
   if(d.gateAgain!==undefined){gate="popup";overlay();return}
-  if(d.accept!==undefined){S.accepted=new Date().toISOString();save();gate=null;go("#recipes");return}
+  if(d.accept!==undefined){S.accepted=new Date().toISOString();save();gate=null;go(incoming?"#import":"#recipes");return}
   if(d.decline!==undefined){gate="declined";overlay();return}
   if(d.amm){amm=false;if(d.amm==="yes"){S.have=[...new Set([...S.have,"ammonia"])];save();draw()}else overlay();return}
   if(d.report!==undefined){reportCtx=d.report?+d.report:null;reportType="";reportFrom=location.hash||"#recipes";go("#report");return}
@@ -690,6 +1046,7 @@ document.addEventListener("click",e=>{
       .catch(()=>{copyText("Cleaners — "+x.title+"\n\n"+x.body);reportStatus("warn",L("Couldn't send it just now. The report was copied to your clipboard — please paste it into an email to us.","No se pudo enviar en este momento. El reporte se copió a tu portapapeles; por favor pégalo en un correo para nosotros."))})
       .finally(()=>{if(k){k.disabled=false;k.textContent=L("Send report","Enviar reporte")}});return}
   if(gate&&!d.open&&d.tab!=="safety"&&d.back===undefined)return;
+  if(clicks2(k,d,e))return;
   if(d.open){go("#"+pad(d.open));return}
   if(d.tab){e.preventDefault();if(d.tab==="recipes"&&tab==="recipes"&&!open){cat=null;q=""}if(d.tab==="pantry")pc=null;go("#"+d.tab);return}
   if(d.cat!==undefined){if(d.cat)drop(k,e);cat=d.cat||null;q="";limit=60;setTimeout(()=>{draw();scrollTo(0,0)},d.cat?140:0);return}
@@ -700,22 +1057,23 @@ document.addEventListener("click",e=>{
   if(d.bg!==undefined){S.bg=d.bg;save();applyBg();const cur=$("#bgcur");if(cur)cur.outerHTML=bgCur();
     document.querySelectorAll(".bgc").forEach(b=>{const on=b.dataset.bg===S.bg;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});if(d.bg&&bgCat)setTimeout(()=>bgClose(),380);return}
   if(d.theme){S.theme=d.theme;save();applyTheme();document.querySelectorAll(".th").forEach(b=>b.classList.toggle("on",b.dataset.theme===S.theme));bubbles();return}
-  if(d.made){const r=D.recipes.find(x=>x.no===+d.made),sv=Math.max(0,r.store-r.cost);S.made={n:(S.made?.n||0)+1,saved:Math.round(((S.made?.saved||0)+sv)*100)/100};save();
-    dnCup();k.textContent=L(`Added ${usd(sv)} · total ${usd(S.made.saved)}`,`Se sumaron ${usd(sv)} · total ${usd(S.made.saved)}`);k.disabled=true;setTimeout(()=>{k.disabled=false;k.textContent=L(`I made this · add ${usd(sv)} to my savings`,`La hice · sumar ${usd(sv)} a mis ahorros`)},2200);return}
   if(d.nobanner!==undefined){S.noBanner=true;save();draw();return}
   if(d.showbanner!==undefined){S.noBanner=false;save();go("#recipes");return}
   if(d.install!==undefined){if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;draw()})}return}
-  if(d.reset!==undefined){if(resetArm){S.made={n:0,saved:0};save();resetArm=false}else{resetArm=true;setTimeout(()=>{resetArm=false;if(tab==="settings")draw()},4000)}draw();return}
+  if(d.reset!==undefined){if(resetArm){S.made={n:0,saved:0,oz:0,bottles:0,free:0};save();resetArm=false}else{resetArm=true;setTimeout(()=>{resetArm=false;if(tab==="settings")draw()},4000)}draw();return}
   if(d.fav){const n=+d.fav;S.saved=S.saved.includes(n)?S.saved.filter(x=>x!==n):[...S.saved,n];save();draw()}
 });
-document.addEventListener("change",e=>{const h=e.target.dataset.have;if(!h)return;
+document.addEventListener("change",e=>{const sh=e.target.dataset.shop;if(sh){const it=S.shop.find(x=>x.id===sh);if(it){it.d=e.target.checked;save();setTimeout(draw,180)}return}
+  const h=e.target.dataset.have;if(!h)return;
   if(h==="ammonia"&&e.target.checked){e.target.checked=false;amm=true;overlay();return}
   S.have=e.target.checked?[...new Set([...S.have,h])]:S.have.filter(x=>x!==h);save();draw()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&amm){amm=false;overlay()}});
-const TABS=["recipes","pantry","safety","saved","settings","help","about","report"];
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&amm){amm=false;overlay()}if(e.key==="Enter"&&e.target.id==="shopnew"){e.preventDefault();const b=$("[data-shopadd]");b&&b.click()}});
+const TABS=["recipes","pantry","safety","saved","settings","help","about","report","mine","edit","shop","routine","batches","oils","notes","import"];
 function fromHash(){let h=location.hash.slice(1);if(h==="menu")h="settings";
+  if(h.startsWith("share=")){incoming=parseShare(h.slice(6));history.replaceState({},"","#import");h="import"}
+  if(h!=="edit"){edErr=[];delArm=false}
   if(gate==="safety"&&h!=="safety"){history.replaceState({},"","#safety");h="safety"}
-  if(/^\d{3}$/.test(h)){open=+h}else{open=null;if(TABS.includes(h))tab=h;else if(!h)tab="recipes"}draw()}
+  if(/^\d{3,4}$/.test(h)){if(open!==+h)sc={no:0,f:1,oz:0};open=+h}else{open=null;if(TABS.includes(h))tab=h;else if(!h)tab="recipes"}draw()}
 addEventListener("popstate",fromHash);addEventListener("resize",()=>{document.querySelectorAll(".bub").forEach(b=>b._p=null);bubbles()});
 /* Language (MAKE-031): English recipes always load (pantry matching uses the English ingredient text);
    the Spanish file has the same structure and recipe numbers, and is loaded the first time Spanish is picked. */
@@ -723,7 +1081,7 @@ function staticText(){document.documentElement.lang=S.lang==="es"?"es":"en";
   document.title=L("DIY Cleaners — safe homemade cleaning recipes","DIY Cleaners — recetas seguras de limpiadores caseros");
   $(".bar .tag").textContent=L("SAFE CLEANERS YOU MIX AT HOME","LIMPIADORES SEGUROS CASEROS");
   $('.rb[data-tab="help"]').setAttribute("aria-label",L("Help","Ayuda"));$('.rb[data-tab="settings"]').setAttribute("aria-label",L("Settings","Ajustes"));
-  const NL={recipes:["Recipes","Recetas"],pantry:["What can I make?","¿Qué puedo hacer?"],safety:["Safety","Seguridad"],saved:["Saved","Guardadas"]};
+  const NL={recipes:["Recipes","Recetas"],pantry:["What can I make?","¿Qué puedo hacer?"],safety:["Safety","Seguridad"],saved:["My stuff","Lo mío"]};
   document.querySelectorAll("nav button").forEach(b=>{const n=NL[b.dataset.tab];if(!n)return;let t=b.querySelector(".nl");if(!t){[...b.childNodes].forEach(c=>{if(c.nodeType===3)c.remove()});t=document.createElement("span");t.className="nl";b.appendChild(t)}t.textContent=L(n[0],n[1])})}
 const loadErr=()=>{$("#app").innerHTML=`<p>${L("Couldn't load recipes. Check your connection and reload.","No se pudieron cargar las recetas. Revisa tu conexión y vuelve a cargar.")}</p>`};
 function loadES(){return D_ES?Promise.resolve(D_ES):fetch("data/recipes.es.json").then(r=>r.json()).then(j=>{const nd=Object.fromEntries(D_EN.recipes.map(r=>[r.no,r.needs]));
