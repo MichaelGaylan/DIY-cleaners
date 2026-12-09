@@ -4,7 +4,15 @@
 - [ ] MAKE-032 · Report emails show "Bootleggers Kitchen" as sender · Infra · S · added 2026-11-27 — the app already sends from_name "DIY Cleaners" (since 1.4.0), so Web3Forms is overriding it with the account name. In the Web3Forms dashboard (app.web3forms.com), open the DIY Cleaners access key/form settings and change its name or From Name to "DIY Cleaners"; if there is no per-form option, change the account name in Account settings, or contact Web3Forms support
 
 ## 🔵 Build list
-(empty)
+- [ ] MAKE-036 · Add your own recipes: create, edit and save personal recipes on the device (seen in DIYFormula, Homemade) · Feature · M · added 2026-12-09
+- [ ] MAKE-037 · Share a recipe as text, link or PDF, not just print (seen in DIYFormula) · Feature · S · added 2026-12-09
+- [ ] MAKE-038 · Shopping list: tick missing ingredients and get one combined list (seen in EWG Healthy Living lists) · Feature · M · added 2026-12-09
+- [ ] MAKE-039 · Batch size scaler: half, double or a custom bottle size, amounts recalculated (seen in Dilution Toolbox, Soaper) · Feature · M · added 2026-12-09
+- [ ] MAKE-040 · Essential oil dilution helper: drops for a bottle size and strength, with pet and kid cautions (seen in Dilution Toolbox, Essential Oil Blending Tool) · Feature · M · added 2026-12-09
+- [ ] MAKE-041 · Cleaning routine and reminders: rooms or tasks due, linked to the recipe to use, with streaks (seen in Tody, Sweepy, Spark Cleaning, Plastnofy) · Feature · L · added 2026-12-09
+- [ ] MAKE-042 · "Make again" reminders: "made on" date per batch and a nudge when its use-by window ends (not seen in competitors) · Feature · M · added 2026-12-09
+- [ ] MAKE-043 · Impact tracker: plastic bottles and chemicals avoided, next to money saved (seen in Plastnofy) · Feature · M · added 2026-12-09
+- [ ] MAKE-044 · Ratings and notes on recipes, e.g. "worked great on grout" (common in recipe apps) · Feature · S · added 2026-12-09
 
 ## 🟡 Hold
 
@@ -80,4 +88,4 @@
 - MAKE-002 · Recipe library built into VYBEON-make v1.4.0 · UI — wrong repo, overwrote an existing app; reverted (commit df9fb8b)
 
 ---
-Next free ID: MAKE-036
+Next free ID: MAKE-045
