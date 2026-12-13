@@ -29,4 +29,4 @@ Static site. Open `index.html` through any static server, or publish with GitHub
 Homemade cleaners aren't lab-tested. Spot-test, label everything, and keep it out of reach of children and pets.
 
 ---
-© 2026 Michael Gaylan (VYBEON). All rights reserved.
+Software © 2026 Gaelstone. All rights reserved. Proprietary, see [LICENSE](LICENSE).

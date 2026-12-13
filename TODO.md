@@ -9,6 +9,9 @@
 ## 🟡 Hold
 
 ## 🟣 Done
+### DIY Cleaners 1.8.1 · build 2026.12.13-1
+- [x] MAKE-046 · Copyright line now "Software © 2026 Gaelstone. All rights reserved." (About in English and Spanish, HTML header, packed-build banner, README) and a proprietary all-rights-reserved LICENSE file modeled on restaurant-app's; the app has no admin, staff or public property/tenant pages, so no owner-name variant was needed · Docs · S · added 2026-12-13
+- [x] MAKE-047 · Same Gaelstone copyright and LICENSE applied to the separate VYBEON Make app (repo VYBEON-make, 1.7.4); logged in that repo's TODO.md · Docs · S · added 2026-12-13
 ### DIY Cleaners 1.8.0 · build 2026.12.09-1
 - [x] MAKE-036 · Add your own recipes: My stuff → My recipes → Write a new recipe, or "Make my own version" on any recipe; edit and delete; every save runs a never-mix check (bleach + acid/ammonia/alcohol/peroxide, peroxide + vinegar, anything + drain cleaner, English and Spanish words) and an unsafe mix can't be saved; own recipes show in search, categories and What can I make?, marked MY RECIPE, no germ-kill claim · Feature · M · added 2026-12-09
 - [x] MAKE-037 · Share a recipe: Share this recipe (phone share sheet, or copies text + link), Copy link, Print or save PDF; sharing your own recipe sends a link that opens an import screen in DIY Cleaners (never-mix checked again before it can be saved) · Feature · S · added 2026-12-09
@@ -93,4 +96,4 @@
 - MAKE-002 · Recipe library built into VYBEON-make v1.4.0 · UI — wrong repo, overwrote an existing app; reverted (commit df9fb8b)
 
 ---
-Next free ID: MAKE-046
+Next free ID: MAKE-048
