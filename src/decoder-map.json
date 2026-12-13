@@ -4,7 +4,7 @@
   "readable_source": "src/index.html",
   "packing": "The app <script> body is the readable source's <script> body, UTF-8 then base64, stored as window.__A and run with indirect eval. CSS is whitespace-minified; HTML is unchanged.",
   "decode": "atob(__A) -> UTF-8 bytes -> text  (Python: base64.b64decode(__A).decode('utf-8'))",
-  "source_sha256": "68f6c78cf7807d4586a28ad433b00d5a541bd31e25ab6b7e6cd44dad35ebf23e",
-  "version": "1.8.0",
-  "build": "2026.12.09-1"
+  "source_sha256": "783173abe7f4e78e2b01967f5f18b6919a1cf51961c9361c5a425d2f64f552cd",
+  "version": "1.8.1",
+  "build": "2026.12.13-1"
 }

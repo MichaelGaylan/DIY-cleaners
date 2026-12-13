@@ -12,7 +12,7 @@ cmin=re.sub(r'/\*.*?\*/','',css,flags=re.S)
 cmin=re.sub(r'\s*\n\s*','',cmin); cmin=re.sub(r';\}','}',cmin); cmin=re.sub(r'\s{2,}',' ',cmin)
 b64=base64.b64encode(js.encode('utf-8')).decode()
 ver=re.search(r'const VERSION="([^"]+)",BUILD="([^"]+)"',js)
-boot=('/* DIY Cleaners © 2026 Michael Gaylan (VYBEON). All rights reserved. '
+boot=('/* DIY Cleaners · Software © 2026 Gaelstone. All rights reserved. '
  'Published build is packed; readable source and the decoder map are kept privately in the GitHub repo and are not served here. */\n'
  'var __A="'+b64+'";(0,eval)(new TextDecoder().decode(Uint8Array.from(atob(__A),function(c){return c.charCodeAt(0)})));')
 out=s.replace(cm.group(0),'<style>'+cmin+'</style>').replace(m.group(0),'<script>\n'+boot+'</script>\n</body>')
